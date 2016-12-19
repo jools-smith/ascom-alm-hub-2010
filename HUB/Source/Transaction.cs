@@ -1,0 +1,94 @@
+﻿using AscomEntitlementHub.Interface;
+using System;
+using System.Collections.Generic;
+using System.Reflection;
+
+namespace AscomEntitlementHub
+{
+    public class TransactionElement
+    {
+        public DateTime Time { get; set; }
+        public String Action { get; set; }
+        public Object Cargo { get; set; }
+    }
+
+    public class Transaction
+    {
+        public Dictionary<String, Object> Context = new Dictionary<String, Object>();
+        public Guid Id { get; private set; }
+        public DateTime Start { get; private set; }
+        public DateTime Stop { get; private set; }
+        public List<TransactionElement> Actions { get; private set; }
+        public QueueType Endpoint { get; set; }
+
+        public Transaction()
+        {
+            Id = Guid.NewGuid();
+            Start = DateTime.Now;
+            Actions = new List<TransactionElement>();
+        }
+
+        public Transaction(MethodBase method, params object[] parameters) : this()
+        {
+            var mps = method.GetParameters();
+
+            Context["context"] = method.Name;
+
+            if (parameters != null && parameters.Length > 0)
+            {
+                int i = 0;
+                foreach (var parameter in parameters)
+                {
+                    Context[mps[i++].Name] = parameter;
+                }
+            }
+
+            Context["full-context"] = new string[] { method.Module.Name, method.DeclaringType.FullName, method.Name };
+        }
+
+        public Transaction append(String action, Object cargo)
+        {
+            Actions.Add(new TransactionElement
+            {
+                Time = DateTime.Now,//getTime(),
+                Action = action,
+                Cargo = cargo
+            });
+            return this;
+        }
+
+        public FNOODResponse complete(FNOODResponse response)
+        {
+            append("complete", response);
+
+            switch(response.Status)
+            {
+                case FNOODResponseType.SUCCESS:
+                    Endpoint = QueueType.SUCCESS;
+                    break;
+                case FNOODResponseType.FAILURE:
+                    Endpoint = QueueType.FAIL;
+                    break;
+                default:
+                    Endpoint = QueueType.ERROR;
+                    break;
+            }
+
+            return response;
+        }
+
+        public T complete<T>(T response)
+        {
+            append("complete", response);
+
+            return response;
+        }
+        public void post()
+        {
+            Stop = DateTime.Now; //getTime();
+
+            Global.Queues.post(Endpoint, new Label(Start, Context["context"]), this);
+        }
+
+    }
+}

@@ -1,0 +1,2941 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:intf="urn:v1.webservices.operations.flexnet.com" xmlns:apachesoap="http://xml.apache.org/xml-soap" xmlns:wsdlsoap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:impl="urn:v1.webservices.operations.flexnet.com" targetNamespace="urn:v1.webservices.operations.flexnet.com" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema xmlns="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="urn:v1.webservices.operations.flexnet.com">
+      <xsd:simpleType name="VersionFormatType">
+        <xsd:restriction base="xsd:NMTOKEN">
+          <xsd:enumeration value="FIXED" />
+          <xsd:enumeration value="DATE_BASED" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:simpleType name="DupGroupType">
+        <xsd:restriction base="xsd:NMTOKEN">
+          <xsd:enumeration value="NO_OVERRIDE" />
+          <xsd:enumeration value="GROUPMASK" />
+          <xsd:enumeration value="NONE" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:simpleType name="GroupMaskType">
+        <xsd:restriction base="xsd:NMTOKEN">
+          <xsd:enumeration value="USER" />
+          <xsd:enumeration value="HOST" />
+          <xsd:enumeration value="DISPLAY" />
+          <xsd:enumeration value="VENDOR" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:complexType name="groupMaskDataType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="option" type="impl:GroupMaskType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="dupGroupDataType">
+        <xsd:sequence>
+          <xsd:element name="dupGroupOption" type="impl:DupGroupType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="groupMask" type="impl:groupMaskDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="featureOverrideParamsType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="vendorString" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="notice" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="serialNumber" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="dupGroup" type="impl:dupGroupDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="featureDataType">
+        <xsd:sequence>
+          <xsd:element name="featureName" type="xsd:string" />
+          <xsd:element name="versionFormat" type="impl:VersionFormatType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="version" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="description" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="featureOverrideParams" type="impl:featureOverrideParamsType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="createFeatureRequestType">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="feature" type="impl:featureDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="createFeatureRequest" type="impl:createFeatureRequestType" />
+      <xsd:simpleType name="StatusType">
+        <xsd:restriction base="xsd:NMTOKEN">
+          <xsd:enumeration value="SUCCESS" />
+          <xsd:enumeration value="FAILURE" />
+          <xsd:enumeration value="PARTIAL_FAILURE" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:complexType name="StatusInfoType">
+        <xsd:sequence>
+          <xsd:element name="status" type="impl:StatusType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="reason" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="failedFeatureDataType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="feature" type="impl:featureDataType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="reason" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="failedFeatureDataListType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="failedFeature" type="impl:failedFeatureDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="createdFeatureDataType">
+        <xsd:sequence>
+          <xsd:element name="recordRefNo" type="xsd:string" />
+          <xsd:element name="uniqueId" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="createdFeatureDataListType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="createdFeature" type="impl:createdFeatureDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="createFeatureResponseType">
+        <xsd:sequence>
+          <xsd:element name="statusInfo" type="impl:StatusInfoType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="failedData" type="impl:failedFeatureDataListType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="responseData" type="impl:createdFeatureDataListType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="createFeatureResponse" type="impl:createFeatureResponseType" />
+      <xsd:complexType name="featurePKType">
+        <xsd:sequence>
+          <xsd:element name="name" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="version" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="featureIdentifierType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="uniqueId" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="primaryKeys" type="impl:featurePKType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="updateFeatureDataType">
+        <xsd:sequence>
+          <xsd:element name="featureIdentifier" type="impl:featureIdentifierType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="featureName" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="versionFormat" type="impl:VersionFormatType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="version" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="description" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="featureOverrideParams" type="impl:featureOverrideParamsType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="updateFeatureRequestType">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="feature" type="impl:updateFeatureDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="updateFeatureRequest" type="impl:updateFeatureRequestType" />
+      <xsd:complexType name="failedUpdateFeatureDataType">
+        <xsd:sequence>
+          <xsd:element name="featureIdentifier" type="impl:featureIdentifierType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="reason" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="failedUpdateFeatureDataListType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="failedFeature" type="impl:failedUpdateFeatureDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="updateFeatureResponseType">
+        <xsd:sequence>
+          <xsd:element name="statusInfo" type="impl:StatusInfoType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="failedData" type="impl:failedUpdateFeatureDataListType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="updateFeatureResponse" type="impl:updateFeatureResponseType" />
+      <xsd:complexType name="deleteFeatureDataType">
+        <xsd:sequence>
+          <xsd:element name="featureIdentifier" type="impl:featureIdentifierType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="deleteFeatureRequestType">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="feature" type="impl:deleteFeatureDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="deleteFeatureRequest" type="impl:deleteFeatureRequestType" />
+      <xsd:complexType name="failedDeleteFeatureDataType">
+        <xsd:sequence>
+          <xsd:element name="featureIdentifier" type="impl:featureIdentifierType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="reason" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="failedDeleteFeatureDataListType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="failedFeature" type="impl:failedDeleteFeatureDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="deleteFeatureResponseType">
+        <xsd:sequence>
+          <xsd:element name="statusInfo" type="impl:StatusInfoType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="failedData" type="impl:failedDeleteFeatureDataListType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="deleteFeatureResponse" type="impl:deleteFeatureResponseType" />
+      <xsd:simpleType name="simpleSearchType">
+        <xsd:restriction base="xsd:NMTOKEN">
+          <xsd:enumeration value="STARTS_WITH" />
+          <xsd:enumeration value="CONTAINS" />
+          <xsd:enumeration value="ENDS_WITH" />
+          <xsd:enumeration value="EQUALS" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:complexType name="SimpleQueryType">
+        <xsd:sequence>
+          <xsd:element name="value" type="xsd:string" />
+          <xsd:element name="searchType" type="impl:simpleSearchType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="VersionFormatQueryType">
+        <xsd:sequence>
+          <xsd:element name="value" type="impl:VersionFormatType" />
+          <xsd:element name="searchType" type="impl:simpleSearchType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:simpleType name="StateType">
+        <xsd:restriction base="xsd:NMTOKEN">
+          <xsd:enumeration value="DRAFT" />
+          <xsd:enumeration value="ACTIVE" />
+          <xsd:enumeration value="INACTIVE" />
+          <xsd:enumeration value="DEPLOYED" />
+          <xsd:enumeration value="OBSOLETE" />
+          <xsd:enumeration value="TEST" />
+          <xsd:enumeration value="ON_HOLD" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:complexType name="StateQueryType">
+        <xsd:sequence>
+          <xsd:element name="value" type="impl:StateType" />
+          <xsd:element name="searchType" type="impl:simpleSearchType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:simpleType name="datedSearchType">
+        <xsd:restriction base="xsd:NMTOKEN">
+          <xsd:enumeration value="BEFORE" />
+          <xsd:enumeration value="AFTER" />
+          <xsd:enumeration value="ON" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:complexType name="DateQueryType">
+        <xsd:sequence>
+          <xsd:element name="value" type="xsd:date" />
+          <xsd:element name="searchType" type="impl:datedSearchType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="featureQueryParametersType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="featureName" nillable="true" type="impl:SimpleQueryType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="version" nillable="true" type="impl:SimpleQueryType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="versionFormat" nillable="true" type="impl:VersionFormatQueryType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="description" nillable="true" type="impl:SimpleQueryType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="state" nillable="true" type="impl:StateQueryType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="creationDate" nillable="true" type="impl:DateQueryType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="lastModifiedDate" nillable="true" type="impl:DateQueryType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="getFeatureCountRequestType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="queryParams" type="impl:featureQueryParametersType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="getFeatureCountRequest" type="impl:getFeatureCountRequestType" />
+      <xsd:complexType name="getCountResponseDataType">
+        <xsd:sequence>
+          <xsd:element name="count" type="xsd:integer" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="getFeatureCountResponseType">
+        <xsd:sequence>
+          <xsd:element name="statusInfo" type="impl:StatusInfoType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="responseData" type="impl:getCountResponseDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="getFeatureCountResponse" type="impl:getFeatureCountResponseType" />
+      <xsd:complexType name="getFeaturesQueryRequestType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="queryParams" type="impl:featureQueryParametersType" />
+          <xsd:element name="pageNumber" type="xsd:integer" />
+          <xsd:element name="batchSize" type="xsd:integer" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="getFeaturesQueryRequest" type="impl:getFeaturesQueryRequestType" />
+      <xsd:complexType name="featureQueryDataType">
+        <xsd:sequence>
+          <xsd:element name="uniqueId" type="xsd:string" />
+          <xsd:element name="featureName" type="xsd:string" />
+          <xsd:element name="versionFormat" type="impl:VersionFormatType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="version" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="description" type="xsd:string" />
+          <xsd:element name="state" type="impl:StateType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="featureOverrideParams" type="impl:featureOverrideParamsType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="getFeaturesQueryResponseDataType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="feature" type="impl:featureQueryDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="getFeaturesQueryResponseType">
+        <xsd:sequence>
+          <xsd:element name="statusInfo" type="impl:StatusInfoType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="responseData" type="impl:getFeaturesQueryResponseDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="getFeaturesQueryResponse" type="impl:getFeaturesQueryResponseType" />
+      <xsd:complexType name="featureStateDataType">
+        <xsd:sequence>
+          <xsd:element name="featureIdentifier" type="impl:featureIdentifierType" />
+          <xsd:element name="stateToSet" type="impl:StateType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="setFeatureStateRequestType">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="feature" type="impl:featureStateDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="setFeatureStateRequest" type="impl:setFeatureStateRequestType" />
+      <xsd:complexType name="failedFeatureStateDataType">
+        <xsd:sequence>
+          <xsd:element name="feature" type="impl:featureStateDataType" />
+          <xsd:element name="reason" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="failedFeatureStateDataListType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="failedFeature" type="impl:failedFeatureStateDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="setFeatureStateResponseType">
+        <xsd:sequence>
+          <xsd:element name="statusInfo" type="impl:StatusInfoType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="failedData" type="impl:failedFeatureStateDataListType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="setFeatureStateResponse" type="impl:setFeatureStateResponseType" />
+      <xsd:complexType name="featureIdentifierWithCountDataType">
+        <xsd:sequence>
+          <xsd:element name="featureIdentifier" type="impl:featureIdentifierType" />
+          <xsd:element name="count" type="xsd:positiveInteger" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="featuresListType">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="feature" type="impl:featureIdentifierWithCountDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="createFeatureBundleDataType">
+        <xsd:sequence>
+          <xsd:element name="name" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="description" type="xsd:string" />
+          <xsd:element name="features" type="impl:featuresListType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="createFeatureBundleRequestType">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="featureBundle" type="impl:createFeatureBundleDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="createFeatureBundleRequest" type="impl:createFeatureBundleRequestType" />
+      <xsd:complexType name="failedFeatureBundleDataType">
+        <xsd:sequence>
+          <xsd:element name="featureBundle" type="impl:createFeatureBundleDataType" />
+          <xsd:element name="reason" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="failedFeatureBundleDataListType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="failedFeatureBundle" type="impl:failedFeatureBundleDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="correlationDataType">
+        <xsd:sequence>
+          <xsd:element name="recordRefNo" type="xsd:string" />
+          <xsd:element name="uniqueId" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="createdFeatureBundleDataListType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="createdFeatureBundle" type="impl:correlationDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="createFeatureBundleResponseType">
+        <xsd:sequence>
+          <xsd:element name="statusInfo" type="impl:StatusInfoType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="failedData" type="impl:failedFeatureBundleDataListType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="responseData" type="impl:createdFeatureBundleDataListType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="createFeatureBundleResponse" type="impl:createFeatureBundleResponseType" />
+      <xsd:complexType name="featureBundlePKType">
+        <xsd:sequence>
+          <xsd:element name="name" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="featureBundleIdentifierType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="uniqueId" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="primaryKeys" type="impl:featureBundlePKType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:simpleType name="CollectionOperationType">
+        <xsd:restriction base="xsd:NMTOKEN">
+          <xsd:enumeration value="REPLACE" />
+          <xsd:enumeration value="ADD" />
+          <xsd:enumeration value="DELETE" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:complexType name="updateFeaturesListType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="feature" type="impl:featureIdentifierWithCountDataType" />
+          <xsd:element name="opType" type="impl:CollectionOperationType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="updateFeatureBundleDataType">
+        <xsd:sequence>
+          <xsd:element name="featureBundleIdentifier" type="impl:featureBundleIdentifierType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="name" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="description" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="features" type="impl:updateFeaturesListType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="updateFeatureBundleRequestType">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="featureBundle" type="impl:updateFeatureBundleDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="updateFeatureBundleRequest" type="impl:updateFeatureBundleRequestType" />
+      <xsd:complexType name="failedUpdateFeatureBundleDataType">
+        <xsd:sequence>
+          <xsd:element name="featureBundle" type="impl:updateFeatureBundleDataType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="reason" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="failedUpdateFeatureBundleDataListType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="failedFeatureBundle" type="impl:failedUpdateFeatureBundleDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="updateFeatureBundleResponseType">
+        <xsd:sequence>
+          <xsd:element name="statusInfo" type="impl:StatusInfoType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="failedData" type="impl:failedUpdateFeatureBundleDataListType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="updateFeatureBundleResponse" type="impl:updateFeatureBundleResponseType" />
+      <xsd:complexType name="deleteFeatureBundleDataType">
+        <xsd:sequence>
+          <xsd:element name="featureBundleIdentifier" type="impl:featureBundleIdentifierType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="deleteFeatureBundleRequestType">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="featureBundle" type="impl:deleteFeatureBundleDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="deleteFeatureBundleRequest" type="impl:deleteFeatureBundleRequestType" />
+      <xsd:complexType name="failedDeleteFeatureBundleDataType">
+        <xsd:sequence>
+          <xsd:element name="featureBundleIdentifier" type="impl:featureBundleIdentifierType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="reason" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="failedDeleteFeatureBundleDataListType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="failedFeatureBundle" type="impl:failedDeleteFeatureBundleDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="deleteFeatureBundleResponseType">
+        <xsd:sequence>
+          <xsd:element name="statusInfo" type="impl:StatusInfoType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="failedData" type="impl:failedDeleteFeatureBundleDataListType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="deleteFeatureBundleResponse" type="impl:deleteFeatureBundleResponseType" />
+      <xsd:complexType name="featureBundleQueryParametersType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="name" nillable="true" type="impl:SimpleQueryType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="description" nillable="true" type="impl:SimpleQueryType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="state" nillable="true" type="impl:StateQueryType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="creationDate" nillable="true" type="impl:DateQueryType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="lastModifiedDate" nillable="true" type="impl:DateQueryType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="getFeatureBundleCountRequestType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="queryParams" type="impl:featureBundleQueryParametersType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="getFeatureBundleCountRequest" type="impl:getFeatureBundleCountRequestType" />
+      <xsd:complexType name="getFeatureBundleCountResponseType">
+        <xsd:sequence>
+          <xsd:element name="statusInfo" type="impl:StatusInfoType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="responseData" type="impl:getCountResponseDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="getFeatureBundleCountResponse" type="impl:getFeatureBundleCountResponseType" />
+      <xsd:complexType name="getFeatureBundlesQueryRequestType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="queryParams" type="impl:featureBundleQueryParametersType" />
+          <xsd:element name="pageNumber" type="xsd:integer" />
+          <xsd:element name="batchSize" type="xsd:integer" />
+          <xsd:element name="returnContainedObjects" type="xsd:boolean" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="getFeatureBundlesQueryRequest" type="impl:getFeatureBundlesQueryRequestType" />
+      <xsd:complexType name="featureBundleQueryDataType">
+        <xsd:sequence>
+          <xsd:element name="uniqueId" type="xsd:string" />
+          <xsd:element name="name" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="description" type="xsd:string" />
+          <xsd:element name="state" type="impl:StateType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="features" type="impl:featuresListType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="getFeatureBundlesQueryResponseDataType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="featureBundle" type="impl:featureBundleQueryDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="getFeatureBundlesQueryResponseType">
+        <xsd:sequence>
+          <xsd:element name="statusInfo" type="impl:StatusInfoType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="responseData" type="impl:getFeatureBundlesQueryResponseDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="getFeatureBundlesQueryResponse" type="impl:getFeatureBundlesQueryResponseType" />
+      <xsd:complexType name="featureBundleStateDataType">
+        <xsd:sequence>
+          <xsd:element name="featureBundleIdentifier" type="impl:featureBundleIdentifierType" />
+          <xsd:element name="stateToSet" type="impl:StateType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="setFeatureBundleStateRequestType">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="featureBundle" type="impl:featureBundleStateDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="setFeatureBundleStateRequest" type="impl:setFeatureBundleStateRequestType" />
+      <xsd:complexType name="failedFeatureBundleStateDataType">
+        <xsd:sequence>
+          <xsd:element name="featureBundle" type="impl:featureBundleStateDataType" />
+          <xsd:element name="reason" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="failedFeatureBundleStateDataListType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="failedFeatureBundle" type="impl:failedFeatureBundleStateDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="setFeatureBundleStateResponseType">
+        <xsd:sequence>
+          <xsd:element name="statusInfo" type="impl:StatusInfoType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="failedData" type="impl:failedFeatureBundleStateDataListType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="setFeatureBundleStateResponse" type="impl:setFeatureBundleStateResponseType" />
+      <xsd:complexType name="licenseTechnologyPKType">
+        <xsd:sequence>
+          <xsd:element name="name" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="licenseTechnologyIdentifierType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="uniqueId" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="primaryKeys" type="impl:licenseTechnologyPKType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="licenseGeneratorPKType">
+        <xsd:sequence>
+          <xsd:element name="name" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="licenseGeneratorIdentifierType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="uniqueId" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="primaryKeys" type="impl:licenseGeneratorPKType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="packagePropertiesDataType">
+        <xsd:sequence>
+          <xsd:element name="name" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="version" type="xsd:string" />
+          <xsd:element name="versionFormat" type="impl:VersionFormatType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="featureBundleIdentifierWithCountDataType">
+        <xsd:sequence>
+          <xsd:element name="featureBundleIdentifier" type="impl:featureBundleIdentifierType" />
+          <xsd:element name="count" type="xsd:positiveInteger" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="featureBundlesListType">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="featureBundle" type="impl:featureBundleIdentifierWithCountDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="licenseModelPKType">
+        <xsd:sequence>
+          <xsd:element name="name" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="licenseModelIdentifierType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="uniqueId" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="primaryKeys" type="impl:licenseModelPKType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="licenseModelsListType">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="licenseModel" type="impl:licenseModelIdentifierType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="trustedKeyPKType">
+        <xsd:sequence>
+          <xsd:element name="keyName" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="trustedKeyIdentifierType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="uniqueId" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="primaryKeys" type="impl:trustedKeyPKType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="partNumberPKType">
+        <xsd:sequence>
+          <xsd:element name="partId" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="partNumberIdentifierWithModelType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="uniqueId" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="primaryKeys" type="impl:partNumberPKType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="licenseModel" type="impl:licenseModelIdentifierType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="partNumbersListType">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="partNumber" type="impl:partNumberIdentifierWithModelType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="hostTypePKType">
+        <xsd:sequence>
+          <xsd:element name="name" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="hostTypeListType">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="hostType" type="impl:hostTypePKType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="attributeDescriptorType">
+        <xsd:sequence>
+          <xsd:element name="attributeName" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="stringValue" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="dateValue" type="xsd:date" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="booleanValue" type="xsd:boolean" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="integerValue" type="xsd:integer" />
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="arrayValue" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="attributeDescriptorDataType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="attribute" type="impl:attributeDescriptorType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="createProductDataType">
+        <xsd:sequence>
+          <xsd:element name="productName" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="version" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="description" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="licenseTechnology" type="impl:licenseTechnologyIdentifierType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="licenseGenerator" type="impl:licenseGeneratorIdentifierType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="packageProperties" type="impl:packagePropertiesDataType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="features" type="impl:featuresListType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="featureBundles" type="impl:featureBundlesListType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="licenseModels" type="impl:licenseModelsListType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="trustedKey" type="impl:trustedKeyIdentifierType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="virtualTrustedKey" type="impl:trustedKeyIdentifierType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="partNumbers" type="impl:partNumbersListType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="hostType" type="impl:hostTypePKType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="hostTypes" type="impl:hostTypeListType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="usedOnDevice" type="xsd:boolean" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="productCategory" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="customAttributes" type="impl:attributeDescriptorDataType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="allowDownloadObsoleteFrInAdmin" type="xsd:boolean" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="allowDownloadObsoleteFrInPortal" type="xsd:boolean" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="productAttributes" type="impl:attributeDescriptorDataType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="startDate" type="xsd:date" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="endDate" type="xsd:date" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="upgradeEmailTemplateVarName" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="createProductRequestType">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="product" type="impl:createProductDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="createProductRequest" type="impl:createProductRequestType" />
+      <xsd:complexType name="failedProductDataType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="product" type="impl:createProductDataType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="reason" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="failedProductDataListType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="failedProduct" type="impl:failedProductDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="createdProductDataType">
+        <xsd:sequence>
+          <xsd:element name="recordRefNo" type="xsd:string" />
+          <xsd:element name="uniqueId" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="createdProductDataListType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="createdProduct" type="impl:createdProductDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="createProductResponseType">
+        <xsd:sequence>
+          <xsd:element name="statusInfo" type="impl:StatusInfoType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="failedData" type="impl:failedProductDataListType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="responseData" type="impl:createdProductDataListType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="createProductResponse" type="impl:createProductResponseType" />
+      <xsd:complexType name="productPKType">
+        <xsd:sequence>
+          <xsd:element name="name" type="xsd:string" />
+          <xsd:element name="version" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="productIdentifierType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="uniqueId" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="primaryKeys" type="impl:productPKType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="updateFeatureBundlesListType">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="featureBundle" type="impl:featureBundleIdentifierWithCountDataType" />
+          <xsd:element name="opType" type="impl:CollectionOperationType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="updatePartNumbersListType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="partNumber" type="impl:partNumberIdentifierWithModelType" />
+          <xsd:element name="opType" type="impl:CollectionOperationType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="updateLicenseModelsListType">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="licenseModelIdentifiers" type="impl:licenseModelIdentifierType" />
+          <xsd:element name="opType" type="impl:CollectionOperationType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="updateHostTypeListType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="hostType" type="impl:hostTypePKType" />
+          <xsd:element name="opType" type="impl:CollectionOperationType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="updateProductDataType">
+        <xsd:sequence>
+          <xsd:element name="productIdentifier" type="impl:productIdentifierType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="name" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="version" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="description" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="licenseGenerator" type="impl:licenseGeneratorIdentifierType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="packageProperties" type="impl:packagePropertiesDataType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="features" type="impl:updateFeaturesListType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="featureBundles" type="impl:updateFeatureBundlesListType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="partNumbers" type="impl:updatePartNumbersListType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="licenseModels" type="impl:updateLicenseModelsListType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="trustedKey" type="impl:trustedKeyIdentifierType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="virtualTrustedKey" type="impl:trustedKeyIdentifierType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="hostType" type="impl:hostTypePKType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="hostTypes" type="impl:updateHostTypeListType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="usedOnDevice" type="xsd:boolean" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="productCategory" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="customAttributes" type="impl:attributeDescriptorDataType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="allowDownloadObsoleteFrInAdmin" type="xsd:boolean" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="allowDownloadObsoleteFrInPortal" type="xsd:boolean" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="productAttributes" type="impl:attributeDescriptorDataType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="startDate" type="xsd:date" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="endDate" type="xsd:date" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="upgradeEmailTemplateVarName" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="updateProductRequestType">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="product" type="impl:updateProductDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="updateProductRequest" type="impl:updateProductRequestType" />
+      <xsd:complexType name="failedUpdateProductDataType">
+        <xsd:sequence>
+          <xsd:element name="product" type="impl:updateProductDataType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="reason" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="failedUpdateProductDataListType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="failedProduct" type="impl:failedUpdateProductDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="updateProductResponseType">
+        <xsd:sequence>
+          <xsd:element name="statusInfo" type="impl:StatusInfoType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="failedData" type="impl:failedUpdateProductDataListType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="updateProductResponse" type="impl:updateProductResponseType" />
+      <xsd:complexType name="deleteProductDataType">
+        <xsd:sequence>
+          <xsd:element name="productIdentifier" type="impl:productIdentifierType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="deleteProductRequestType">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="product" type="impl:deleteProductDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="deleteProductRequest" type="impl:deleteProductRequestType" />
+      <xsd:complexType name="failedDeleteProductDataType">
+        <xsd:sequence>
+          <xsd:element name="productIdentifier" type="impl:productIdentifierType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="reason" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="failedDeleteProductDataListType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="failedProduct" type="impl:failedDeleteProductDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="deleteProductResponseType">
+        <xsd:sequence>
+          <xsd:element name="statusInfo" type="impl:StatusInfoType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="failedData" type="impl:failedDeleteProductDataListType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="deleteProductResponse" type="impl:deleteProductResponseType" />
+      <xsd:complexType name="prodCustomAttributeQueryType">
+        <xsd:sequence>
+          <xsd:element name="attributeName" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="stringValue" type="impl:SimpleQueryType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="prodCustomAttributesQueryListType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="attribute" type="impl:prodCustomAttributeQueryType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="productQueryParametersType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="productName" nillable="true" type="impl:SimpleQueryType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="version" nillable="true" type="impl:SimpleQueryType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="description" nillable="true" type="impl:SimpleQueryType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="partNumber" nillable="true" type="impl:SimpleQueryType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="state" nillable="true" type="impl:StateQueryType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="creationDate" nillable="true" type="impl:DateQueryType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="lastModifiedDate" nillable="true" type="impl:DateQueryType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="licenseTechnology" type="impl:SimpleQueryType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="hostType" nillable="true" type="impl:SimpleQueryType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="usedOnDevice" nillable="true" type="xsd:boolean" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="productAttributes" type="impl:prodCustomAttributesQueryListType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="getProductCountRequestType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="queryParams" type="impl:productQueryParametersType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="getProductCountRequest" type="impl:getProductCountRequestType" />
+      <xsd:complexType name="getProductCountResponseType">
+        <xsd:sequence>
+          <xsd:element name="statusInfo" type="impl:StatusInfoType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="responseData" type="impl:getCountResponseDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="getProductCountResponse" type="impl:getProductCountResponseType" />
+      <xsd:complexType name="getProductsQueryRequestType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="queryParams" type="impl:productQueryParametersType" />
+          <xsd:element name="pageNumber" type="xsd:integer" />
+          <xsd:element name="batchSize" type="xsd:integer" />
+          <xsd:element name="returnContainedObjects" type="xsd:boolean" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="getProductsQueryRequest" type="impl:getProductsQueryRequestType" />
+      <xsd:complexType name="productQueryDataType">
+        <xsd:sequence>
+          <xsd:element name="uniqueId" type="xsd:string" />
+          <xsd:element name="productName" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="version" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="description" type="xsd:string" />
+          <xsd:element name="state" type="impl:StateType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="licenseTechnology" type="impl:licenseTechnologyIdentifierType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="licenseGenerator" type="impl:licenseGeneratorIdentifierType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="packageProperties" type="impl:packagePropertiesDataType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="features" type="impl:featuresListType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="featureBundles" type="impl:featureBundlesListType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="licenseModels" type="impl:licenseModelsListType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="trustedKey" type="impl:trustedKeyIdentifierType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="virtualTrustedKey" type="impl:trustedKeyIdentifierType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="partNumbers" type="impl:partNumbersListType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="hostType" type="impl:hostTypePKType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="hostTypes" type="impl:hostTypeListType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="usedOnDevice" type="xsd:boolean" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="productCategory" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="customAttributes" type="impl:attributeDescriptorDataType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="allowDownloadObsoleteFrInAdmin" type="xsd:boolean" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="allowDownloadObsoleteFrInPortal" type="xsd:boolean" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="creationDate" type="xsd:dateTime" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="lastModifiedDate" type="xsd:dateTime" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="productAttributes" type="impl:attributeDescriptorDataType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="startDate" type="xsd:date" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="endDate" type="xsd:date" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="upgradeEmailTemplateVarName" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="getProductsQueryResponseDataType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="product" type="impl:productQueryDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="getProductsQueryResponseType">
+        <xsd:sequence>
+          <xsd:element name="statusInfo" type="impl:StatusInfoType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="responseData" type="impl:getProductsQueryResponseDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="getProductsQueryResponse" type="impl:getProductsQueryResponseType" />
+      <xsd:complexType name="createProductCategoryDataType">
+        <xsd:sequence>
+          <xsd:element name="name" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="description" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="createProductCategoryRequestType">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="productCategory" type="impl:createProductCategoryDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="createProductCategoryRequest" type="impl:createProductCategoryRequestType" />
+      <xsd:complexType name="failedProductCategoryDataType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="productCategory" type="impl:createProductCategoryDataType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="reason" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="failedProductCategoryDataListType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="failedProductCategory" type="impl:failedProductCategoryDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="createdProductCategoryDataType">
+        <xsd:sequence>
+          <xsd:element name="recordRefNo" type="xsd:string" />
+          <xsd:element name="uniqueId" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="createdProductCategoryDataListType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="createdProductCatgory" type="impl:createdProductCategoryDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="createProductCategoryResponseType">
+        <xsd:sequence>
+          <xsd:element name="statusInfo" type="impl:StatusInfoType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="failedData" type="impl:failedProductCategoryDataListType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="responseData" type="impl:createdProductCategoryDataListType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="createProductCategoryResponse" type="impl:createProductCategoryResponseType" />
+      <xsd:complexType name="getProductCategoriesRequestType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="pageNumber" type="xsd:integer" />
+          <xsd:element name="batchSize" type="xsd:integer" />
+          <xsd:element name="returnContainedObjects" type="xsd:boolean" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="getProductCategoriesRequest" type="impl:getProductCategoriesRequestType" />
+      <xsd:simpleType name="AttributeDataType">
+        <xsd:restriction base="xsd:NMTOKEN">
+          <xsd:enumeration value="TEXT" />
+          <xsd:enumeration value="BOOLEAN" />
+          <xsd:enumeration value="NUMBER" />
+          <xsd:enumeration value="DATE" />
+          <xsd:enumeration value="MULTI_VALUED_TEXT" />
+          <xsd:enumeration value="LONGTEXT" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:complexType name="valueType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="value" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="categoryAttributeDataType">
+        <xsd:sequence>
+          <xsd:element name="attributeName" type="xsd:string" />
+          <xsd:element name="isRequired" type="xsd:boolean" />
+          <xsd:element name="dataType" type="impl:AttributeDataType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="maxLength" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="validValues" type="impl:valueType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="categoryAttributesDataType">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="categoryAttribute" type="impl:categoryAttributeDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="productCategoryDataType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="uniqueId" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="name" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="description" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="categoryAttributes" type="impl:categoryAttributesDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="getProductCategoriesResponseDataType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="productCategory" type="impl:productCategoryDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="getProductCategoriesResponseType">
+        <xsd:sequence>
+          <xsd:element name="statusInfo" type="impl:StatusInfoType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="responseData" type="impl:getProductCategoriesResponseDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="getProductCategoriesResponse" type="impl:getProductCategoriesResponseType" />
+      <xsd:complexType name="userPKType">
+        <xsd:sequence>
+          <xsd:element name="firstName" type="xsd:string" />
+          <xsd:element name="lastName" type="xsd:string" />
+          <xsd:element name="emailAddress" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="phoneNumber" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="userIdentifierType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="uniqueId" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="userName" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="primaryKeys" type="impl:userPKType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="handleProductCategoriesToUserRequestType">
+        <xsd:sequence>
+          <xsd:element name="user" type="impl:userIdentifierType" />
+          <xsd:element maxOccurs="unbounded" name="productCategory" type="impl:productCategoryDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="assignProductCategoriesToUserRequest" type="impl:handleProductCategoriesToUserRequestType" />
+      <xsd:complexType name="handleProductCategoriesToUserResponseType">
+        <xsd:sequence>
+          <xsd:element name="statusInfo" type="impl:StatusInfoType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="assignProductCategoriesToUserResponse" type="impl:handleProductCategoriesToUserResponseType" />
+      <xsd:element name="removeProductCategoriesFromUserRequest" type="impl:handleProductCategoriesToUserRequestType" />
+      <xsd:element name="removeProductCategoriesFromUserResponse" type="impl:handleProductCategoriesToUserResponseType" />
+      <xsd:complexType name="getUsersForProductCategoryRequestType">
+        <xsd:sequence>
+          <xsd:element name="productCategory" type="impl:productCategoryDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="getUsersForProductCategoryRequest" type="impl:getUsersForProductCategoryRequestType" />
+      <xsd:complexType name="getUsersForProductCategoryResponseDataType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="user" type="impl:userIdentifierType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="getUsersForProductCategoryResponseType">
+        <xsd:sequence>
+          <xsd:element name="statusInfo" type="impl:StatusInfoType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="userData" type="impl:getUsersForProductCategoryResponseDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="getUsersForProductCategoryResponse" type="impl:getUsersForProductCategoryResponseType" />
+      <xsd:complexType name="organizationPKType">
+        <xsd:sequence>
+          <xsd:element name="name" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="organizationIdentifierType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="uniqueId" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="primaryKeys" type="impl:organizationPKType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="handleProductCategoryToOrgRequestType">
+        <xsd:sequence>
+          <xsd:element name="org" type="impl:organizationIdentifierType" />
+          <xsd:element maxOccurs="unbounded" name="productCategory" type="impl:productCategoryDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="assignProductCategoriesToOrgRequest" type="impl:handleProductCategoryToOrgRequestType" />
+      <xsd:complexType name="handleProductCategoryToOrgResponseType">
+        <xsd:sequence>
+          <xsd:element name="statusInfo" type="impl:StatusInfoType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="assignProductCategoriesToOrgResponse" type="impl:handleProductCategoryToOrgResponseType" />
+      <xsd:element name="removeProductCategoriesFromOrgRequest" type="impl:handleProductCategoryToOrgRequestType" />
+      <xsd:element name="removeProductCategoriesFromOrgResponse" type="impl:handleProductCategoryToOrgResponseType" />
+      <xsd:complexType name="productStateDataType">
+        <xsd:sequence>
+          <xsd:element name="productIdentifier" type="impl:productIdentifierType" />
+          <xsd:element name="stateToSet" type="impl:StateType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="setProductStateRequestType">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="product" type="impl:productStateDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="setProductStateRequest" type="impl:setProductStateRequestType" />
+      <xsd:complexType name="failedProductStateDataType">
+        <xsd:sequence>
+          <xsd:element name="product" type="impl:productStateDataType" />
+          <xsd:element name="reason" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="failedProductStateDataListType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="failedProduct" type="impl:failedProductStateDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="setProductStateResponseType">
+        <xsd:sequence>
+          <xsd:element name="statusInfo" type="impl:StatusInfoType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="failedData" type="impl:failedProductStateDataListType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="setProductStateResponse" type="impl:setProductStateResponseType" />
+      <xsd:complexType name="partNumberIdentifierType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="uniqueId" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="primaryKeys" type="impl:partNumberPKType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="partNumbersSimpleListType">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="partNumber" type="impl:partNumberIdentifierType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="createMaintenanceDataType">
+        <xsd:sequence>
+          <xsd:element name="maintenanceName" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="version" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="description" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="allowUpgrades" type="xsd:boolean" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="allowUpsells" type="xsd:boolean" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="allowRenewals" type="xsd:boolean" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="partNumbers" type="impl:partNumbersSimpleListType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="createMaintenanceRequestType">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="maintenance" type="impl:createMaintenanceDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="createMaintenanceRequest" type="impl:createMaintenanceRequestType" />
+      <xsd:complexType name="failedMaintenanceDataType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="maintenance" type="impl:createMaintenanceDataType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="reason" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="failedMaintenanceDataListType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="failedMaintenance" type="impl:failedMaintenanceDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="createdMaintenaceDataType">
+        <xsd:sequence>
+          <xsd:element name="recordRefNo" type="xsd:string" />
+          <xsd:element name="uniqueId" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="createdMaintenanceDataListType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="createdMaintenance" type="impl:createdMaintenaceDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="createMaintenanceResponseType">
+        <xsd:sequence>
+          <xsd:element name="statusInfo" type="impl:StatusInfoType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="failedData" type="impl:failedMaintenanceDataListType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="responseData" type="impl:createdMaintenanceDataListType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="createMaintenanceResponse" type="impl:createMaintenanceResponseType" />
+      <xsd:complexType name="maintenancePKType">
+        <xsd:sequence>
+          <xsd:element name="name" type="xsd:string" />
+          <xsd:element name="version" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="maintenanceIdentifierType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="uniqueId" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="primaryKeys" type="impl:maintenancePKType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="updatePartNumbersSimpleListType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="partNumber" type="impl:partNumberIdentifierType" />
+          <xsd:element name="opType" type="impl:CollectionOperationType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="updateMaintenanceDataType">
+        <xsd:sequence>
+          <xsd:element name="maintenanceIdentifier" type="impl:maintenanceIdentifierType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="name" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="version" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="description" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="allowUpgrades" type="xsd:boolean" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="allowUpsells" type="xsd:boolean" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="allowRenewals" type="xsd:boolean" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="partNumbers" type="impl:updatePartNumbersSimpleListType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="updateMaintenanceRequestType">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="maintenance" type="impl:updateMaintenanceDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="updateMaintenanceRequest" type="impl:updateMaintenanceRequestType" />
+      <xsd:complexType name="failedUpdateMaintenanceDataType">
+        <xsd:sequence>
+          <xsd:element name="maintenance" type="impl:updateMaintenanceDataType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="reason" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="failedUpdateMaintenanceDataListType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="failedMaintenance" type="impl:failedUpdateMaintenanceDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="updateMaintenanceResponseType">
+        <xsd:sequence>
+          <xsd:element name="statusInfo" type="impl:StatusInfoType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="failedData" type="impl:failedUpdateMaintenanceDataListType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="updateMaintenanceResponse" type="impl:updateMaintenanceResponseType" />
+      <xsd:complexType name="deleteMaintenanceDataType">
+        <xsd:sequence>
+          <xsd:element name="maintenanceIdentifier" type="impl:maintenanceIdentifierType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="deleteMaintenanceRequestType">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="maintenance" type="impl:deleteMaintenanceDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="deleteMaintenanceRequest" type="impl:deleteMaintenanceRequestType" />
+      <xsd:complexType name="failedDeleteMaintenanceDataType">
+        <xsd:sequence>
+          <xsd:element name="maintenanceIdentifier" type="impl:maintenanceIdentifierType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="reason" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="failedDeleteMaintenanceDataListType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="failedMaintenance" type="impl:failedDeleteMaintenanceDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="deleteMaintenanceResponseType">
+        <xsd:sequence>
+          <xsd:element name="statusInfo" type="impl:StatusInfoType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="failedData" type="impl:failedDeleteMaintenanceDataListType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="deleteMaintenanceResponse" type="impl:deleteMaintenanceResponseType" />
+      <xsd:complexType name="maintenanceQueryParametersType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="maintenanceName" nillable="true" type="impl:SimpleQueryType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="version" nillable="true" type="impl:SimpleQueryType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="description" nillable="true" type="impl:SimpleQueryType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="partNumber" nillable="true" type="impl:SimpleQueryType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="state" nillable="true" type="impl:StateQueryType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="creationDate" nillable="true" type="impl:DateQueryType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="lastModifiedDate" nillable="true" type="impl:DateQueryType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="getMaintenanceCountRequestType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="queryParams" type="impl:maintenanceQueryParametersType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="getMaintenanceCountRequest" type="impl:getMaintenanceCountRequestType" />
+      <xsd:complexType name="getMaintenanceCountResponseType">
+        <xsd:sequence>
+          <xsd:element name="statusInfo" type="impl:StatusInfoType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="responseData" type="impl:getCountResponseDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="getMaintenanceCountResponse" type="impl:getMaintenanceCountResponseType" />
+      <xsd:complexType name="getMaintenanceQueryRequestType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="queryParams" type="impl:maintenanceQueryParametersType" />
+          <xsd:element name="pageNumber" type="xsd:integer" />
+          <xsd:element name="batchSize" type="xsd:integer" />
+          <xsd:element name="returnContainedObjects" type="xsd:boolean" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="getMaintenanceQueryRequest" type="impl:getMaintenanceQueryRequestType" />
+      <xsd:complexType name="maintenanceQueryDataType">
+        <xsd:sequence>
+          <xsd:element name="uniqueId" type="xsd:string" />
+          <xsd:element name="maintenanceName" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="version" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="description" type="xsd:string" />
+          <xsd:element name="state" type="impl:StateType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="allowUpgrades" type="xsd:boolean" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="allowUpsells" type="xsd:boolean" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="allowRenewals" type="xsd:boolean" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="partNumbers" type="impl:partNumbersSimpleListType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="getMaintenanceQueryResponseDataType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="maintenance" type="impl:maintenanceQueryDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="getMaintenanceQueryResponseType">
+        <xsd:sequence>
+          <xsd:element name="statusInfo" type="impl:StatusInfoType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="responseData" type="impl:getMaintenanceQueryResponseDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="getMaintenanceQueryResponse" type="impl:getMaintenanceQueryResponseType" />
+      <xsd:complexType name="maintenanceStateDataType">
+        <xsd:sequence>
+          <xsd:element name="maintenanceIdentifier" type="impl:maintenanceIdentifierType" />
+          <xsd:element name="stateToSet" type="impl:StateType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="setMaintenanceStateRequestType">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="maintenance" type="impl:maintenanceStateDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="setMaintenanceStateRequest" type="impl:setMaintenanceStateRequestType" />
+      <xsd:complexType name="failedMaintenanceStateDataType">
+        <xsd:sequence>
+          <xsd:element name="maintenance" type="impl:maintenanceStateDataType" />
+          <xsd:element name="reason" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="failedMaintenanceStateDataListType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="failedMaintenance" type="impl:failedMaintenanceStateDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="setMaintenanceStateResponseType">
+        <xsd:sequence>
+          <xsd:element name="statusInfo" type="impl:StatusInfoType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="failedData" type="impl:failedMaintenanceStateDataListType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="setMaintenanceStateResponse" type="impl:setMaintenanceStateResponseType" />
+      <xsd:complexType name="productIdentifierWithCountDataType">
+        <xsd:sequence>
+          <xsd:element name="productIdentifier" type="impl:productIdentifierType" />
+          <xsd:element name="count" type="xsd:positiveInteger" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="productsListType">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="product" type="impl:productIdentifierWithCountDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="createUniformSuiteDataType">
+        <xsd:sequence>
+          <xsd:element name="suiteName" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="version" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="description" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="licenseTechnology" type="impl:licenseTechnologyIdentifierType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="licenseGenerator" type="impl:licenseGeneratorIdentifierType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="packageProperties" type="impl:packagePropertiesDataType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="products" type="impl:productsListType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="licenseModels" type="impl:licenseModelsListType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="trustedKey" type="impl:trustedKeyIdentifierType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="virtualTrustedKey" type="impl:trustedKeyIdentifierType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="partNumbers" type="impl:partNumbersListType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="hostType" type="impl:hostTypePKType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="hostTypes" type="impl:hostTypeListType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="usedOnDevice" type="xsd:boolean" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="customAttributes" type="impl:attributeDescriptorDataType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="allowDownloadObsoleteFrInAdmin" type="xsd:boolean" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="allowDownloadObsoleteFrInPortal" type="xsd:boolean" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="productAttributes" type="impl:attributeDescriptorDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="createUniformSuiteRequestType">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="uniformSuite" type="impl:createUniformSuiteDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="createUniformSuiteRequest" type="impl:createUniformSuiteRequestType" />
+      <xsd:complexType name="failedUniformSuiteDataType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="uniformSuite" type="impl:createUniformSuiteDataType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="reason" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="failedUniformSuiteDataListType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="failedUniformSuite" type="impl:failedUniformSuiteDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="createdUniformSuiteDataType">
+        <xsd:sequence>
+          <xsd:element name="recordRefNo" type="xsd:string" />
+          <xsd:element name="uniqueId" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="createdUniformSuiteDataListType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="createdUniformSuite" type="impl:createdUniformSuiteDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="createUniformSuiteResponseType">
+        <xsd:sequence>
+          <xsd:element name="statusInfo" type="impl:StatusInfoType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="failedData" type="impl:failedUniformSuiteDataListType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="responseData" type="impl:createdUniformSuiteDataListType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="createUniformSuiteResponse" type="impl:createUniformSuiteResponseType" />
+      <xsd:complexType name="suitePKType">
+        <xsd:sequence>
+          <xsd:element name="name" type="xsd:string" />
+          <xsd:element name="version" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="suiteIdentifierType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="uniqueId" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="primaryKeys" type="impl:suitePKType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="updateProductsListType">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="productIdentifier" type="impl:productIdentifierWithCountDataType" />
+          <xsd:element name="opType" type="impl:CollectionOperationType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="updateUniformSuiteDataType">
+        <xsd:sequence>
+          <xsd:element name="suiteIdentifier" type="impl:suiteIdentifierType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="name" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="version" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="description" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="licenseGenerator" type="impl:licenseGeneratorIdentifierType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="packageProperties" type="impl:packagePropertiesDataType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="products" type="impl:updateProductsListType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="licenseModels" type="impl:updateLicenseModelsListType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="trustedKey" type="impl:trustedKeyIdentifierType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="virtualTrustedKey" type="impl:trustedKeyIdentifierType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="partNumbers" type="impl:updatePartNumbersListType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="hostType" type="impl:hostTypePKType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="hostTypes" type="impl:updateHostTypeListType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="usedOnDevice" type="xsd:boolean" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="customAttributes" type="impl:attributeDescriptorDataType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="allowDownloadObsoleteFrInAdmin" type="xsd:boolean" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="allowDownloadObsoleteFrInPortal" type="xsd:boolean" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="productAttributes" type="impl:attributeDescriptorDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="updateUniformSuiteRequestType">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="uniformSuite" type="impl:updateUniformSuiteDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="updateUniformSuiteRequest" type="impl:updateUniformSuiteRequestType" />
+      <xsd:complexType name="failedUpdateUniformSuiteDataType">
+        <xsd:sequence>
+          <xsd:element name="uniformSuite" type="impl:updateUniformSuiteDataType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="reason" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="failedUpdateUniformSuiteDataListType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="failedUniformSuite" type="impl:failedUpdateUniformSuiteDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="updateUniformSuiteResponseType">
+        <xsd:sequence>
+          <xsd:element name="statusInfo" type="impl:StatusInfoType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="failedData" type="impl:failedUpdateUniformSuiteDataListType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="updateUniformSuiteResponse" type="impl:updateUniformSuiteResponseType" />
+      <xsd:complexType name="deleteUniformSuiteDataType">
+        <xsd:sequence>
+          <xsd:element name="suiteIdentifier" type="impl:suiteIdentifierType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="deleteUniformSuiteRequestType">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="uniformSuite" type="impl:deleteUniformSuiteDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="deleteUniformSuiteRequest" type="impl:deleteUniformSuiteRequestType" />
+      <xsd:complexType name="failedDeleteUniformSuiteDataType">
+        <xsd:sequence>
+          <xsd:element name="suiteIdentifier" type="impl:suiteIdentifierType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="reason" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="failedDeleteUniformSuiteDataListType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="failedUniformSuite" type="impl:failedDeleteUniformSuiteDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="deleteUniformSuiteResponseType">
+        <xsd:sequence>
+          <xsd:element name="statusInfo" type="impl:StatusInfoType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="failedData" type="impl:failedDeleteUniformSuiteDataListType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="deleteUniformSuiteResponse" type="impl:deleteUniformSuiteResponseType" />
+      <xsd:complexType name="suiteCustomAttributeQueryType">
+        <xsd:sequence>
+          <xsd:element name="attributeName" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="stringValue" type="impl:SimpleQueryType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="suiteCustomAttributesQueryListType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="attribute" type="impl:suiteCustomAttributeQueryType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="suiteQueryParametersType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="suiteName" nillable="true" type="impl:SimpleQueryType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="version" nillable="true" type="impl:SimpleQueryType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="description" nillable="true" type="impl:SimpleQueryType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="partNumber" nillable="true" type="impl:SimpleQueryType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="state" nillable="true" type="impl:StateQueryType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="creationDate" nillable="true" type="impl:DateQueryType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="lastModifiedDate" nillable="true" type="impl:DateQueryType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="licenseTechnology" type="impl:SimpleQueryType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="hostType" nillable="true" type="impl:SimpleQueryType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="usedOnDevice" nillable="true" type="xsd:boolean" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="productAttributes" type="impl:suiteCustomAttributesQueryListType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="getUniformSuiteCountRequestType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="queryParams" type="impl:suiteQueryParametersType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="getUniformSuiteCountRequest" type="impl:getUniformSuiteCountRequestType" />
+      <xsd:complexType name="getUniformSuiteCountResponseType">
+        <xsd:sequence>
+          <xsd:element name="statusInfo" type="impl:StatusInfoType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="responseData" type="impl:getCountResponseDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="getUniformSuiteCountResponse" type="impl:getUniformSuiteCountResponseType" />
+      <xsd:complexType name="getUniformSuitesQueryRequestType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="queryParams" type="impl:suiteQueryParametersType" />
+          <xsd:element name="pageNumber" type="xsd:integer" />
+          <xsd:element name="batchSize" type="xsd:integer" />
+          <xsd:element name="returnContainedObjects" type="xsd:boolean" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="getUniformSuitesQueryRequest" type="impl:getUniformSuitesQueryRequestType" />
+      <xsd:complexType name="uniformSuiteQueryDataType">
+        <xsd:sequence>
+          <xsd:element name="uniqueId" type="xsd:string" />
+          <xsd:element name="suiteName" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="version" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="description" type="xsd:string" />
+          <xsd:element name="state" type="impl:StateType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="licenseTechnology" type="impl:licenseTechnologyIdentifierType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="licenseGenerator" type="impl:licenseGeneratorIdentifierType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="packageProperties" type="impl:packagePropertiesDataType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="products" type="impl:productsListType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="licenseModels" type="impl:licenseModelsListType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="trustedKey" type="impl:trustedKeyIdentifierType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="virtualTrustedKey" type="impl:trustedKeyIdentifierType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="partNumbers" type="impl:partNumbersListType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="hostType" type="impl:hostTypePKType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="hostTypes" type="impl:hostTypeListType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="usedOnDevice" type="xsd:boolean" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="productCategory" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="customAttributes" type="impl:attributeDescriptorDataType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="allowDownloadObsoleteFrInAdmin" type="xsd:boolean" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="allowDownloadObsoleteFrInPortal" type="xsd:boolean" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="creationDate" type="xsd:dateTime" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="lastModifiedDate" type="xsd:dateTime" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="productAttributes" type="impl:attributeDescriptorDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="getUniformSuitesQueryResponseDataType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="uniformSuite" type="impl:uniformSuiteQueryDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="getUniformSuitesQueryResponseType">
+        <xsd:sequence>
+          <xsd:element name="statusInfo" type="impl:StatusInfoType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="responseData" type="impl:getUniformSuitesQueryResponseDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="getUniformSuitesQueryResponse" type="impl:getUniformSuitesQueryResponseType" />
+      <xsd:complexType name="uniformSuiteStateDataType">
+        <xsd:sequence>
+          <xsd:element name="suiteIdentifier" type="impl:suiteIdentifierType" />
+          <xsd:element name="stateToSet" type="impl:StateType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="setUniformSuiteStateRequestType">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="suite" type="impl:uniformSuiteStateDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="setUniformSuiteStateRequest" type="impl:setUniformSuiteStateRequestType" />
+      <xsd:complexType name="failedUniformSuiteStateDataType">
+        <xsd:sequence>
+          <xsd:element name="suite" type="impl:uniformSuiteStateDataType" />
+          <xsd:element name="reason" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="failedUniformSuiteStateDataListType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="failedUniformSuite" type="impl:failedUniformSuiteStateDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="setUniformSuiteStateResponseType">
+        <xsd:sequence>
+          <xsd:element name="statusInfo" type="impl:StatusInfoType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="failedData" type="impl:failedUniformSuiteStateDataListType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="setUniformSuiteStateResponse" type="impl:setUniformSuiteStateResponseType" />
+      <xsd:complexType name="createPartNumberDataType">
+        <xsd:sequence>
+          <xsd:element name="partId" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="description" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="createPartNumberRequestType">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="partNumber" type="impl:createPartNumberDataType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="processSync" type="xsd:boolean" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="createPartNumberRequest" type="impl:createPartNumberRequestType" />
+      <xsd:complexType name="failedPartNumberDataType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="partNumber" type="impl:createPartNumberDataType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="reason" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="failedPartNumberDataListType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="failedPartNumber" type="impl:failedPartNumberDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="createdPartNumberDataType">
+        <xsd:sequence>
+          <xsd:element name="recordRefNo" type="xsd:string" />
+          <xsd:element name="uniqueId" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="createdPartNumberDataListType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="createdPartNumber" type="impl:createdPartNumberDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="createPartNumberResponseType">
+        <xsd:sequence>
+          <xsd:element name="statusInfo" type="impl:StatusInfoType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="failedData" type="impl:failedPartNumberDataListType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="responseData" type="impl:createdPartNumberDataListType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="createPartNumberResponse" type="impl:createPartNumberResponseType" />
+      <xsd:complexType name="deletePartNumberDataType">
+        <xsd:sequence>
+          <xsd:element name="partNumberIdentifier" type="impl:partNumberIdentifierType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="deletePartNumberRequestType">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="partNumber" type="impl:deletePartNumberDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="deletePartNumberRequest" type="impl:deletePartNumberRequestType" />
+      <xsd:complexType name="failedDeletePartNumberDataType">
+        <xsd:sequence>
+          <xsd:element name="partNumber" type="impl:partNumberIdentifierType" />
+          <xsd:element name="reason" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="failedDeletePartNumberDataListType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="failedPartNumber" type="impl:failedDeletePartNumberDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="deletePartNumberResponseType">
+        <xsd:sequence>
+          <xsd:element name="statusInfo" type="impl:StatusInfoType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="failedData" type="impl:failedDeletePartNumberDataListType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="deletePartNumberResponse" type="impl:deletePartNumberResponseType" />
+      <xsd:complexType name="partNumberQueryParametersType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="partId" type="impl:SimpleQueryType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="description" type="impl:SimpleQueryType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="productName" type="impl:SimpleQueryType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="licenseModel" type="impl:SimpleQueryType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="creationDate" type="impl:DateQueryType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="lastModifiedDate" type="impl:DateQueryType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="unmappedWithProduct" type="xsd:boolean" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="unmappedWithLicenseModel" type="xsd:boolean" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="getPartNumberCountRequestType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="queryParams" type="impl:partNumberQueryParametersType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="getPartNumberCountRequest" type="impl:getPartNumberCountRequestType" />
+      <xsd:complexType name="partNumberCountDataType">
+        <xsd:sequence>
+          <xsd:element name="count" type="xsd:integer" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="getPartNumberCountResponseType">
+        <xsd:sequence>
+          <xsd:element name="statusInfo" type="impl:StatusInfoType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="responseData" type="impl:partNumberCountDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="getPartNumberCountResponse" type="impl:getPartNumberCountResponseType" />
+      <xsd:complexType name="getPartNumbersQueryRequestType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="queryParams" type="impl:partNumberQueryParametersType" />
+          <xsd:element name="pageNumber" type="xsd:integer" />
+          <xsd:element name="batchSize" type="xsd:integer" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="getPartNumbersQueryRequest" type="impl:getPartNumbersQueryRequestType" />
+      <xsd:complexType name="partNumberDataType">
+        <xsd:sequence>
+          <xsd:element name="partNumberIdentifier" type="impl:partNumberIdentifierType" />
+          <xsd:element name="description" nillable="true" type="xsd:string" />
+          <xsd:element name="creationDate" nillable="true" type="xsd:date" />
+          <xsd:element name="lastModifiedDate" nillable="true" type="xsd:date" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="mappedProduct" type="impl:productIdentifierType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="mappedLicenseModel" type="impl:licenseModelIdentifierType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="partNumberDataListType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="partNumber" type="impl:partNumberDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="getPartNumbersQueryResponseType">
+        <xsd:sequence>
+          <xsd:element name="statusInfo" type="impl:StatusInfoType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="responseData" type="impl:partNumberDataListType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="getPartNumbersQueryResponse" type="impl:getPartNumbersQueryResponseType" />
+      <xsd:simpleType name="relationshipType">
+        <xsd:restriction base="xsd:NMTOKEN">
+          <xsd:enumeration value="RELATION_UNDEFINED" />
+          <xsd:enumeration value="PRODUCTION_VERSION_OF" />
+          <xsd:enumeration value="DEMO_OF" />
+          <xsd:enumeration value="UPGRADE_FROM" />
+          <xsd:enumeration value="UPGRADE_TO" />
+          <xsd:enumeration value="UPSELL_FROM" />
+          <xsd:enumeration value="UPSELL_TO" />
+          <xsd:enumeration value="IS_MAINTENANCE" />
+          <xsd:enumeration value="HAS_MAINTENANCE" />
+        </xsd:restriction>
+      </xsd:simpleType>
+      <xsd:complexType name="productRelationshipDataType">
+        <xsd:sequence>
+          <xsd:element name="productToRelate" type="impl:productIdentifierType" />
+          <xsd:element name="relatedProduct" type="impl:productIdentifierType" />
+          <xsd:element name="relation" type="impl:relationshipType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="updateProductRelationshipDataType">
+        <xsd:complexContent mixed="false">
+          <xsd:extension base="impl:productRelationshipDataType">
+            <xsd:sequence>
+              <xsd:element name="newRelation" type="impl:relationshipType" />
+            </xsd:sequence>
+          </xsd:extension>
+        </xsd:complexContent>
+      </xsd:complexType>
+      <xsd:complexType name="createProductRelationshipRequestType">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="relationship" type="impl:productRelationshipDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="createProductRelationshipRequest" type="impl:createProductRelationshipRequestType" />
+      <xsd:complexType name="failedProductRelationshipDataType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="relationship" type="impl:productRelationshipDataType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="reason" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="failedProductRelationshipDataListType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="failedRelationship" type="impl:failedProductRelationshipDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="createProductRelationshipResponseType">
+        <xsd:sequence>
+          <xsd:element name="statusInfo" type="impl:StatusInfoType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="failedData" type="impl:failedProductRelationshipDataListType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="createProductRelationshipResponse" type="impl:createProductRelationshipResponseType" />
+      <xsd:complexType name="updateProductRelationshipRequestType">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="relationship" type="impl:updateProductRelationshipDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="updateProductRelationshipRequest" type="impl:updateProductRelationshipRequestType" />
+      <xsd:complexType name="failedUpdateProductRelationshipDataType">
+        <xsd:sequence>
+          <xsd:element name="relationship" type="impl:updateProductRelationshipDataType" />
+          <xsd:element name="reason" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="failedUpdateProductRelationshipDataListType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="failedRelationship" type="impl:failedUpdateProductRelationshipDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="updateProductRelationshipResponseType">
+        <xsd:sequence>
+          <xsd:element name="statusInfo" type="impl:StatusInfoType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="failedData" type="impl:failedUpdateProductRelationshipDataListType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="updateProductRelationshipResponse" type="impl:updateProductRelationshipResponseType" />
+      <xsd:complexType name="deleteProductRelationshipRequestType">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="relationship" type="impl:productRelationshipDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="deleteProductRelationshipRequest" type="impl:deleteProductRelationshipRequestType" />
+      <xsd:complexType name="deleteProductRelationshipResponseType">
+        <xsd:sequence>
+          <xsd:element name="statusInfo" type="impl:StatusInfoType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="failedData" type="impl:failedProductRelationshipDataListType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="deleteProductRelationshipResponse" type="impl:deleteProductRelationshipResponseType" />
+      <xsd:complexType name="getProductRelationshipsRequestType">
+        <xsd:sequence>
+          <xsd:element name="productIdentifier" type="impl:productIdentifierType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="getProductRelationshipsRequest" type="impl:getProductRelationshipsRequestType" />
+      <xsd:complexType name="getProductRelationshipsResponseType">
+        <xsd:sequence>
+          <xsd:element name="statusInfo" type="impl:StatusInfoType" />
+          <xsd:element maxOccurs="unbounded" name="relationship" type="impl:productRelationshipDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="getProductRelationshipsResponse" type="impl:getProductRelationshipsResponseType" />
+      <xsd:complexType name="identifierQueryParametersType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="name" nillable="true" type="impl:SimpleQueryType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="getModelIdentifiersRequestType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="queryParams" type="impl:identifierQueryParametersType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="getModelIdentifiersRequest" type="impl:getModelIdentifiersRequestType" />
+      <xsd:complexType name="modelAttributesType">
+        <xsd:sequence>
+          <xsd:element name="needServerId" type="xsd:boolean" />
+          <xsd:element name="needNodeLockId" type="xsd:boolean" />
+          <xsd:element name="needCount" type="xsd:boolean" />
+          <xsd:element name="needOverdraftCount" type="xsd:boolean" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="licenseModelDetailsType">
+        <xsd:sequence>
+          <xsd:element name="licenseModelIdentifier" type="impl:licenseModelIdentifierType" />
+          <xsd:element name="licenseTechnology" type="impl:licenseTechnologyIdentifierType" />
+          <xsd:element name="attributeDetails" type="impl:modelAttributesType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="modelIdentifiersDataListType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="licenseModel" type="impl:licenseModelDetailsType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="getModelIdentifiersResponseType">
+        <xsd:sequence>
+          <xsd:element name="statusInfo" type="impl:StatusInfoType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="responseData" type="impl:modelIdentifiersDataListType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="getModelIdentifiersResponse" type="impl:getModelIdentifiersResponseType" />
+      <xsd:complexType name="getTransactionKeyIdentifiersRequestType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="queryParams" type="impl:identifierQueryParametersType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="getTransactionKeyIdentifiersRequest" type="impl:getTransactionKeyIdentifiersRequestType" />
+      <xsd:complexType name="transactionKeyIdentifiersDataListType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="transactionKeyIdentifier" type="impl:trustedKeyIdentifierType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="getTransactionKeyIdentifiersResponseType">
+        <xsd:sequence>
+          <xsd:element name="statusInfo" type="impl:StatusInfoType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="responseData" type="impl:transactionKeyIdentifiersDataListType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="getTransactionKeyIdentifiersResponse" type="impl:getTransactionKeyIdentifiersResponseType" />
+      <xsd:complexType name="organizationBasicDataType">
+        <xsd:sequence>
+          <xsd:element name="orgUnitId" type="xsd:string" />
+          <xsd:element name="displayName" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="createOrganizationRequestType">
+        <xsd:sequence>
+          <xsd:element maxOccurs="unbounded" name="organization" type="impl:organizationBasicDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="createOrganizationRequest" type="impl:createOrganizationRequestType" />
+      <xsd:complexType name="createdOrgDataType">
+        <xsd:sequence>
+          <xsd:element name="recordRefNo" type="xsd:string" />
+          <xsd:element name="uniqueId" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="createdOrgDataListType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="createdOrganization" type="impl:createdOrgDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="failedOrgDataType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="organization" type="impl:organizationBasicDataType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="reason" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="failedOrgDataListType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="failedOrganization" type="impl:failedOrgDataType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="createOrganizationResponseType">
+        <xsd:sequence>
+          <xsd:element name="statusInfo" type="impl:StatusInfoType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="responseData" type="impl:createdOrgDataListType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="failedData" type="impl:failedOrgDataListType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="createOrganizationResponse" type="impl:createOrganizationResponseType" />
+      <xsd:complexType name="licenseTechnologyQueryParametersType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="name" nillable="true" type="impl:SimpleQueryType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="getLicenseTechnologyQueryRequestType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="queryParams" type="impl:licenseTechnologyQueryParametersType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="getLicenseTechnologyQueryRequest" type="impl:getLicenseTechnologyQueryRequestType" />
+      <xsd:complexType name="licenseGeneratorsDetailsType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="licenseGeneratorIdentifier" type="impl:licenseGeneratorIdentifierType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="licenseTechnologyDetailsType">
+        <xsd:sequence>
+          <xsd:element name="licenseTechnologyIdentifier" type="impl:licenseTechnologyIdentifierType" />
+          <xsd:element name="licenseGenerators" type="impl:licenseGeneratorsDetailsType" />
+          <xsd:element name="hostTypes" type="impl:hostTypeListType" />
+          <xsd:element name="state" type="impl:StateType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="licenseTechnologyDataListType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="unbounded" name="licenseTechnology" type="impl:licenseTechnologyDetailsType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="getLicenseTechnologyQueryResponseType">
+        <xsd:sequence>
+          <xsd:element name="statusInfo" type="impl:StatusInfoType" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="responseData" type="impl:licenseTechnologyDataListType" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="getLicenseTechnologyQueryResponse" type="impl:getLicenseTechnologyQueryResponseType" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getFeatureCountResponse">
+    <wsdl:part name="getFeatureCountResponse" element="impl:getFeatureCountResponse" />
+  </wsdl:message>
+  <wsdl:message name="getFeatureBundleCountRequest">
+    <wsdl:part name="getFeatureBundleCountRequest" element="impl:getFeatureBundleCountRequest" />
+  </wsdl:message>
+  <wsdl:message name="getUniformSuiteCountResponse">
+    <wsdl:part name="getUniformSuiteCountResponse" element="impl:getUniformSuiteCountResponse" />
+  </wsdl:message>
+  <wsdl:message name="deleteUniformSuiteRequest">
+    <wsdl:part name="deleteUniformSuiteRequest" element="impl:deleteUniformSuiteRequest" />
+  </wsdl:message>
+  <wsdl:message name="getPartNumbersQueryRequest">
+    <wsdl:part name="getPartNumbersQueryRequest" element="impl:getPartNumbersQueryRequest" />
+  </wsdl:message>
+  <wsdl:message name="getFeatureBundlesQueryRequest">
+    <wsdl:part name="getFeatureBundlesQueryRequest" element="impl:getFeatureBundlesQueryRequest" />
+  </wsdl:message>
+  <wsdl:message name="deleteUniformSuiteResponse">
+    <wsdl:part name="deleteUniformSuiteResponse" element="impl:deleteUniformSuiteResponse" />
+  </wsdl:message>
+  <wsdl:message name="createProductRequest">
+    <wsdl:part name="createProductRequest" element="impl:createProductRequest" />
+  </wsdl:message>
+  <wsdl:message name="getUsersForProductCategoryResponse">
+    <wsdl:part name="getUsersForProductCategoryResponse" element="impl:getUsersForProductCategoryResponse" />
+  </wsdl:message>
+  <wsdl:message name="getProductRelationshipsResponse">
+    <wsdl:part name="getProductRelationshipsResponse" element="impl:getProductRelationshipsResponse" />
+  </wsdl:message>
+  <wsdl:message name="deleteFeatureRequest">
+    <wsdl:part name="deleteFeatureRequest" element="impl:deleteFeatureRequest" />
+  </wsdl:message>
+  <wsdl:message name="getPartNumbersQueryResponse">
+    <wsdl:part name="getPartNumbersQueryResponse" element="impl:getPartNumbersQueryResponse" />
+  </wsdl:message>
+  <wsdl:message name="createFeatureBundleResponse">
+    <wsdl:part name="createFeatureBundleResponse" element="impl:createFeatureBundleResponse" />
+  </wsdl:message>
+  <wsdl:message name="createFeatureResponse">
+    <wsdl:part name="createFeatureResponse" element="impl:createFeatureResponse" />
+  </wsdl:message>
+  <wsdl:message name="createPartNumberRequest">
+    <wsdl:part name="createPartNumberRequest" element="impl:createPartNumberRequest" />
+  </wsdl:message>
+  <wsdl:message name="getProductCategoriesResponse">
+    <wsdl:part name="getProductCategoriesResponse" element="impl:getProductCategoriesResponse" />
+  </wsdl:message>
+  <wsdl:message name="setUniformSuiteStateRequest">
+    <wsdl:part name="setUniformSuiteStateRequest" element="impl:setUniformSuiteStateRequest" />
+  </wsdl:message>
+  <wsdl:message name="removeProductCategoriesFromOrgResponse">
+    <wsdl:part name="removeProductCategoriesFromOrgResponse" element="impl:removeProductCategoriesFromOrgResponse" />
+  </wsdl:message>
+  <wsdl:message name="getUniformSuiteQueryResponse">
+    <wsdl:part name="getUniformSuitesQueryResponse" element="impl:getUniformSuitesQueryResponse" />
+  </wsdl:message>
+  <wsdl:message name="createProductRelationshipRequest">
+    <wsdl:part name="createProductRelationshipRequest" element="impl:createProductRelationshipRequest" />
+  </wsdl:message>
+  <wsdl:message name="setProductStateResponse">
+    <wsdl:part name="setProductStateResponse" element="impl:setProductStateResponse" />
+  </wsdl:message>
+  <wsdl:message name="getProductCountResponse">
+    <wsdl:part name="getProductCountResponse" element="impl:getProductCountResponse" />
+  </wsdl:message>
+  <wsdl:message name="getProductRelationshipsRequest">
+    <wsdl:part name="getProductRelationshipsRequest" element="impl:getProductRelationshipsRequest" />
+  </wsdl:message>
+  <wsdl:message name="getLicenseModelIdentifiersRequest">
+    <wsdl:part name="getModelIdentifiersRequest" element="impl:getModelIdentifiersRequest" />
+  </wsdl:message>
+  <wsdl:message name="removeProductCategoriesFromUserResponse">
+    <wsdl:part name="removeProductCategoriesFromUserResponse" element="impl:removeProductCategoriesFromUserResponse" />
+  </wsdl:message>
+  <wsdl:message name="getMaintenanceCountResponse">
+    <wsdl:part name="getMaintenanceCountResponse" element="impl:getMaintenanceCountResponse" />
+  </wsdl:message>
+  <wsdl:message name="updateFeatureResponse">
+    <wsdl:part name="updateFeatureResponse" element="impl:updateFeatureResponse" />
+  </wsdl:message>
+  <wsdl:message name="deleteMaintenanceResponse">
+    <wsdl:part name="deleteMaintenanceResponse" element="impl:deleteMaintenanceResponse" />
+  </wsdl:message>
+  <wsdl:message name="createUniformSuiteResponse">
+    <wsdl:part name="createUniformSuiteResponse" element="impl:createUniformSuiteResponse" />
+  </wsdl:message>
+  <wsdl:message name="getProductCountRequest">
+    <wsdl:part name="getProductCountRequest" element="impl:getProductCountRequest" />
+  </wsdl:message>
+  <wsdl:message name="deleteFeatureBundleRequest">
+    <wsdl:part name="deleteFeatureBundleRequest" element="impl:deleteFeatureBundleRequest" />
+  </wsdl:message>
+  <wsdl:message name="createOrganizationResponse">
+    <wsdl:part name="createOrganizationResponse" element="impl:createOrganizationResponse" />
+  </wsdl:message>
+  <wsdl:message name="getFeaturesQueryResponse">
+    <wsdl:part name="getFeaturesQueryResponse" element="impl:getFeaturesQueryResponse" />
+  </wsdl:message>
+  <wsdl:message name="updateProductResponse">
+    <wsdl:part name="updateProductResponse" element="impl:updateProductResponse" />
+  </wsdl:message>
+  <wsdl:message name="updateFeatureBundleRequest">
+    <wsdl:part name="updateFeatureBundleRequest" element="impl:updateFeatureBundleRequest" />
+  </wsdl:message>
+  <wsdl:message name="createProductCategoryRequest">
+    <wsdl:part name="createProductCategoryRequest" element="impl:createProductCategoryRequest" />
+  </wsdl:message>
+  <wsdl:message name="assignProductCategoriesToOrgResponse">
+    <wsdl:part name="assignProductCategoriesToOrgResponse" element="impl:assignProductCategoriesToOrgResponse" />
+  </wsdl:message>
+  <wsdl:message name="deletePartNumberRequest">
+    <wsdl:part name="deletePartNumberRequest" element="impl:deletePartNumberRequest" />
+  </wsdl:message>
+  <wsdl:message name="getFeatureBundlesQueryResponse">
+    <wsdl:part name="getFeatureBundlesQueryResponse" element="impl:getFeatureBundlesQueryResponse" />
+  </wsdl:message>
+  <wsdl:message name="assignProductCategoriesToOrgRequest">
+    <wsdl:part name="assignProductCategoriesToOrgRequest" element="impl:assignProductCategoriesToOrgRequest" />
+  </wsdl:message>
+  <wsdl:message name="setFeatureBundleStateResponse">
+    <wsdl:part name="setFeatureBundleStateResponse" element="impl:setFeatureBundleStateResponse" />
+  </wsdl:message>
+  <wsdl:message name="createFeatureRequest">
+    <wsdl:part name="createFeatureRequest" element="impl:createFeatureRequest" />
+  </wsdl:message>
+  <wsdl:message name="updateProductRelationshipResponse">
+    <wsdl:part name="updateProductRelationshipResponse" element="impl:updateProductRelationshipResponse" />
+  </wsdl:message>
+  <wsdl:message name="createPartNumberResponse">
+    <wsdl:part name="createPartNumberResponse" element="impl:createPartNumberResponse" />
+  </wsdl:message>
+  <wsdl:message name="deleteProductRequest">
+    <wsdl:part name="deleteProductRequest" element="impl:deleteProductRequest" />
+  </wsdl:message>
+  <wsdl:message name="deleteMaintenanceRequest">
+    <wsdl:part name="deleteMaintenanceRequest" element="impl:deleteMaintenanceRequest" />
+  </wsdl:message>
+  <wsdl:message name="getFeatureCountRequest">
+    <wsdl:part name="getFeatureCountRequest" element="impl:getFeatureCountRequest" />
+  </wsdl:message>
+  <wsdl:message name="getFeaturesQueryRequest">
+    <wsdl:part name="getFeaturesQueryRequest" element="impl:getFeaturesQueryRequest" />
+  </wsdl:message>
+  <wsdl:message name="getMaintenanceQueryResponse">
+    <wsdl:part name="getMaintenanceQueryResponse" element="impl:getMaintenanceQueryResponse" />
+  </wsdl:message>
+  <wsdl:message name="updateMaintenanceResponse">
+    <wsdl:part name="updateMaintenanceResponse" element="impl:updateMaintenanceResponse" />
+  </wsdl:message>
+  <wsdl:message name="getPartNumberCountRequest">
+    <wsdl:part name="getPartNumberCountRequest" element="impl:getPartNumberCountRequest" />
+  </wsdl:message>
+  <wsdl:message name="setFeatureStateResponse">
+    <wsdl:part name="setFeatureStateResponse" element="impl:setFeatureStateResponse" />
+  </wsdl:message>
+  <wsdl:message name="getProductsQueryResponse">
+    <wsdl:part name="getProductsQueryResponse" element="impl:getProductsQueryResponse" />
+  </wsdl:message>
+  <wsdl:message name="createUniformSuiteRequest">
+    <wsdl:part name="createUniformSuiteRequest" element="impl:createUniformSuiteRequest" />
+  </wsdl:message>
+  <wsdl:message name="getTransactionKeyIdentifiersResponse">
+    <wsdl:part name="getTransactionKeyIdentifiersResponse" element="impl:getTransactionKeyIdentifiersResponse" />
+  </wsdl:message>
+  <wsdl:message name="getUniformSuiteCountRequest">
+    <wsdl:part name="getUniformSuiteCountRequest" element="impl:getUniformSuiteCountRequest" />
+  </wsdl:message>
+  <wsdl:message name="createProductRelationshipResponse">
+    <wsdl:part name="createProductRelationshipResponse" element="impl:createProductRelationshipResponse" />
+  </wsdl:message>
+  <wsdl:message name="getPartNumberCountResponse">
+    <wsdl:part name="getPartNumberCountResponse" element="impl:getPartNumberCountResponse" />
+  </wsdl:message>
+  <wsdl:message name="updateUniformSuiteRequest">
+    <wsdl:part name="updateUniformSuiteRequest" element="impl:updateUniformSuiteRequest" />
+  </wsdl:message>
+  <wsdl:message name="setFeatureStateRequest">
+    <wsdl:part name="setFeatureStateRequest" element="impl:setFeatureStateRequest" />
+  </wsdl:message>
+  <wsdl:message name="updateUniformSuiteResponse">
+    <wsdl:part name="updateUniformSuiteResponse" element="impl:updateUniformSuiteResponse" />
+  </wsdl:message>
+  <wsdl:message name="getProductCategoriesRequest">
+    <wsdl:part name="getProductCategoriesRequest" element="impl:getProductCategoriesRequest" />
+  </wsdl:message>
+  <wsdl:message name="updateFeatureBundleResponse">
+    <wsdl:part name="updateFeatureBundleResponse" element="impl:updateFeatureBundleResponse" />
+  </wsdl:message>
+  <wsdl:message name="assignProductCategoriesToUserResponse">
+    <wsdl:part name="assignProductCategoriesToUserResponse" element="impl:assignProductCategoriesToUserResponse" />
+  </wsdl:message>
+  <wsdl:message name="setFeatureBundleStateRequest">
+    <wsdl:part name="setFeatureBundleStateRequest" element="impl:setFeatureBundleStateRequest" />
+  </wsdl:message>
+  <wsdl:message name="setUniformSuiteStateResponse">
+    <wsdl:part name="setUniformSuiteStateResponse" element="impl:setUniformSuiteStateResponse" />
+  </wsdl:message>
+  <wsdl:message name="createProductCategoryResponse">
+    <wsdl:part name="createProductCategoryResponse" element="impl:createProductCategoryResponse" />
+  </wsdl:message>
+  <wsdl:message name="getUsersForProductCategoryRequest">
+    <wsdl:part name="getUsersForProductCategoryRequest" element="impl:getUsersForProductCategoryRequest" />
+  </wsdl:message>
+  <wsdl:message name="getProductsQueryRequest">
+    <wsdl:part name="getProductsQueryRequest" element="impl:getProductsQueryRequest" />
+  </wsdl:message>
+  <wsdl:message name="getLicenseTechnologiesQueryResponse">
+    <wsdl:part name="getLicenseTechnologyQueryResponse" element="impl:getLicenseTechnologyQueryResponse" />
+  </wsdl:message>
+  <wsdl:message name="getFeatureBundleCountResponse">
+    <wsdl:part name="getFeatureBundleCountResponse" element="impl:getFeatureBundleCountResponse" />
+  </wsdl:message>
+  <wsdl:message name="updateMaintenanceRequest">
+    <wsdl:part name="updateMaintenanceRequest" element="impl:updateMaintenanceRequest" />
+  </wsdl:message>
+  <wsdl:message name="deleteProductResponse">
+    <wsdl:part name="deleteProductResponse" element="impl:deleteProductResponse" />
+  </wsdl:message>
+  <wsdl:message name="createMaintenanceResponse">
+    <wsdl:part name="createMaintenanceResponse" element="impl:createMaintenanceResponse" />
+  </wsdl:message>
+  <wsdl:message name="deleteProductRelationshipRequest">
+    <wsdl:part name="deleteProductRelationshipRequest" element="impl:deleteProductRelationshipRequest" />
+  </wsdl:message>
+  <wsdl:message name="removeProductCategoriesFromUserRequest">
+    <wsdl:part name="removeProductCategoriesFromUserRequest" element="impl:removeProductCategoriesFromUserRequest" />
+  </wsdl:message>
+  <wsdl:message name="createFeatureBundleRequest">
+    <wsdl:part name="createFeatureBundleRequest" element="impl:createFeatureBundleRequest" />
+  </wsdl:message>
+  <wsdl:message name="updateProductRelationshipRequest">
+    <wsdl:part name="updateProductRelationshipRequest" element="impl:updateProductRelationshipRequest" />
+  </wsdl:message>
+  <wsdl:message name="getMaintenanceQueryRequest">
+    <wsdl:part name="getMaintenanceQueryRequest" element="impl:getMaintenanceQueryRequest" />
+  </wsdl:message>
+  <wsdl:message name="setMaintenanceStateResponse">
+    <wsdl:part name="setMaintenanceStateResponse" element="impl:setMaintenanceStateResponse" />
+  </wsdl:message>
+  <wsdl:message name="setMaintenanceStateRequest">
+    <wsdl:part name="setMaintenanceStateRequest" element="impl:setMaintenanceStateRequest" />
+  </wsdl:message>
+  <wsdl:message name="getLicenseTechnologiesQueryRequest">
+    <wsdl:part name="getLicenseTechnologyQueryRequest" element="impl:getLicenseTechnologyQueryRequest" />
+  </wsdl:message>
+  <wsdl:message name="deleteFeatureResponse">
+    <wsdl:part name="deleteFeatureResponse" element="impl:deleteFeatureResponse" />
+  </wsdl:message>
+  <wsdl:message name="getLicenseModelIdentifiersResponse">
+    <wsdl:part name="getModelIdentifiersResponse" element="impl:getModelIdentifiersResponse" />
+  </wsdl:message>
+  <wsdl:message name="updateFeatureRequest">
+    <wsdl:part name="updateFeatureRequest" element="impl:updateFeatureRequest" />
+  </wsdl:message>
+  <wsdl:message name="removeProductCategoriesFromOrgRequest">
+    <wsdl:part name="removeProductCategoriesFromOrgRequest" element="impl:removeProductCategoriesFromOrgRequest" />
+  </wsdl:message>
+  <wsdl:message name="updateProductRequest">
+    <wsdl:part name="updateProductRequest" element="impl:updateProductRequest" />
+  </wsdl:message>
+  <wsdl:message name="getTransactionKeyIdentifiersRequest">
+    <wsdl:part name="getTransactionKeyIdentifiersRequest" element="impl:getTransactionKeyIdentifiersRequest" />
+  </wsdl:message>
+  <wsdl:message name="createOrganizationRequest">
+    <wsdl:part name="createOrganizationRequest" element="impl:createOrganizationRequest" />
+  </wsdl:message>
+  <wsdl:message name="deleteFeatureBundleResponse">
+    <wsdl:part name="deleteFeatureBundleResponse" element="impl:deleteFeatureBundleResponse" />
+  </wsdl:message>
+  <wsdl:message name="createMaintenanceRequest">
+    <wsdl:part name="createMaintenanceRequest" element="impl:createMaintenanceRequest" />
+  </wsdl:message>
+  <wsdl:message name="getMaintenanceCountRequest">
+    <wsdl:part name="getMaintenanceCountRequest" element="impl:getMaintenanceCountRequest" />
+  </wsdl:message>
+  <wsdl:message name="assignProductCategoriesToUserRequest">
+    <wsdl:part name="assignProductCategoriesToUserRequest" element="impl:assignProductCategoriesToUserRequest" />
+  </wsdl:message>
+  <wsdl:message name="setProductStateRequest">
+    <wsdl:part name="setProductStateRequest" element="impl:setProductStateRequest" />
+  </wsdl:message>
+  <wsdl:message name="deleteProductRelationshipResponse">
+    <wsdl:part name="deleteProductRelationshipResponse" element="impl:deleteProductRelationshipResponse" />
+  </wsdl:message>
+  <wsdl:message name="createProductResponse">
+    <wsdl:part name="createProductResponse" element="impl:createProductResponse" />
+  </wsdl:message>
+  <wsdl:message name="deletePartNumberResponse">
+    <wsdl:part name="deletePartNumberResponse" element="impl:deletePartNumberResponse" />
+  </wsdl:message>
+  <wsdl:message name="getUniformSuiteQueryRequest">
+    <wsdl:part name="getUniformSuitesQueryRequest" element="impl:getUniformSuitesQueryRequest" />
+  </wsdl:message>
+  <wsdl:portType name="ProductPackagingServiceInterfaceV1">
+    <wsdl:operation name="createFeature" parameterOrder="createFeatureRequest">
+      <wsdl:input name="createFeatureRequest" message="impl:createFeatureRequest" />
+      <wsdl:output name="createFeatureResponse" message="impl:createFeatureResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="updateFeature" parameterOrder="updateFeatureRequest">
+      <wsdl:input name="updateFeatureRequest" message="impl:updateFeatureRequest" />
+      <wsdl:output name="updateFeatureResponse" message="impl:updateFeatureResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="deleteFeature" parameterOrder="deleteFeatureRequest">
+      <wsdl:input name="deleteFeatureRequest" message="impl:deleteFeatureRequest" />
+      <wsdl:output name="deleteFeatureResponse" message="impl:deleteFeatureResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="getFeatureCount" parameterOrder="getFeatureCountRequest">
+      <wsdl:input name="getFeatureCountRequest" message="impl:getFeatureCountRequest" />
+      <wsdl:output name="getFeatureCountResponse" message="impl:getFeatureCountResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="getFeaturesQuery" parameterOrder="getFeaturesQueryRequest">
+      <wsdl:input name="getFeaturesQueryRequest" message="impl:getFeaturesQueryRequest" />
+      <wsdl:output name="getFeaturesQueryResponse" message="impl:getFeaturesQueryResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="setFeatureState" parameterOrder="setFeatureStateRequest">
+      <wsdl:input name="setFeatureStateRequest" message="impl:setFeatureStateRequest" />
+      <wsdl:output name="setFeatureStateResponse" message="impl:setFeatureStateResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="createFeatureBundle" parameterOrder="createFeatureBundleRequest">
+      <wsdl:input name="createFeatureBundleRequest" message="impl:createFeatureBundleRequest" />
+      <wsdl:output name="createFeatureBundleResponse" message="impl:createFeatureBundleResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="updateFeatureBundle" parameterOrder="updateFeatureBundleRequest">
+      <wsdl:input name="updateFeatureBundleRequest" message="impl:updateFeatureBundleRequest" />
+      <wsdl:output name="updateFeatureBundleResponse" message="impl:updateFeatureBundleResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="deleteFeatureBundle" parameterOrder="deleteFeatureBundleRequest">
+      <wsdl:input name="deleteFeatureBundleRequest" message="impl:deleteFeatureBundleRequest" />
+      <wsdl:output name="deleteFeatureBundleResponse" message="impl:deleteFeatureBundleResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="getFeatureBundleCount" parameterOrder="getFeatureBundleCountRequest">
+      <wsdl:input name="getFeatureBundleCountRequest" message="impl:getFeatureBundleCountRequest" />
+      <wsdl:output name="getFeatureBundleCountResponse" message="impl:getFeatureBundleCountResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="getFeatureBundlesQuery" parameterOrder="getFeatureBundlesQueryRequest">
+      <wsdl:input name="getFeatureBundlesQueryRequest" message="impl:getFeatureBundlesQueryRequest" />
+      <wsdl:output name="getFeatureBundlesQueryResponse" message="impl:getFeatureBundlesQueryResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="setFeatureBundleState" parameterOrder="setFeatureBundleStateRequest">
+      <wsdl:input name="setFeatureBundleStateRequest" message="impl:setFeatureBundleStateRequest" />
+      <wsdl:output name="setFeatureBundleStateResponse" message="impl:setFeatureBundleStateResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="createProduct" parameterOrder="createProductRequest">
+      <wsdl:input name="createProductRequest" message="impl:createProductRequest" />
+      <wsdl:output name="createProductResponse" message="impl:createProductResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="updateProduct" parameterOrder="updateProductRequest">
+      <wsdl:input name="updateProductRequest" message="impl:updateProductRequest" />
+      <wsdl:output name="updateProductResponse" message="impl:updateProductResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="deleteProduct" parameterOrder="deleteProductRequest">
+      <wsdl:input name="deleteProductRequest" message="impl:deleteProductRequest" />
+      <wsdl:output name="deleteProductResponse" message="impl:deleteProductResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="getProductCount" parameterOrder="getProductCountRequest">
+      <wsdl:input name="getProductCountRequest" message="impl:getProductCountRequest" />
+      <wsdl:output name="getProductCountResponse" message="impl:getProductCountResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="getProductsQuery" parameterOrder="getProductsQueryRequest">
+      <wsdl:input name="getProductsQueryRequest" message="impl:getProductsQueryRequest" />
+      <wsdl:output name="getProductsQueryResponse" message="impl:getProductsQueryResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="createProductCategory" parameterOrder="createProductCategoryRequest">
+      <wsdl:input name="createProductCategoryRequest" message="impl:createProductCategoryRequest" />
+      <wsdl:output name="createProductCategoryResponse" message="impl:createProductCategoryResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="getProductCategories" parameterOrder="getProductCategoriesRequest">
+      <wsdl:input name="getProductCategoriesRequest" message="impl:getProductCategoriesRequest" />
+      <wsdl:output name="getProductCategoriesResponse" message="impl:getProductCategoriesResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="assignProductCategoriesToUser" parameterOrder="assignProductCategoriesToUserRequest">
+      <wsdl:input name="assignProductCategoriesToUserRequest" message="impl:assignProductCategoriesToUserRequest" />
+      <wsdl:output name="assignProductCategoriesToUserResponse" message="impl:assignProductCategoriesToUserResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="removeProductCategoriesFromUser" parameterOrder="removeProductCategoriesFromUserRequest">
+      <wsdl:input name="removeProductCategoriesFromUserRequest" message="impl:removeProductCategoriesFromUserRequest" />
+      <wsdl:output name="removeProductCategoriesFromUserResponse" message="impl:removeProductCategoriesFromUserResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="getUsersForProductCategory" parameterOrder="getUsersForProductCategoryRequest">
+      <wsdl:input name="getUsersForProductCategoryRequest" message="impl:getUsersForProductCategoryRequest" />
+      <wsdl:output name="getUsersForProductCategoryResponse" message="impl:getUsersForProductCategoryResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="assignProductCategoriesToOrg" parameterOrder="assignProductCategoriesToOrgRequest">
+      <wsdl:input name="assignProductCategoriesToOrgRequest" message="impl:assignProductCategoriesToOrgRequest" />
+      <wsdl:output name="assignProductCategoriesToOrgResponse" message="impl:assignProductCategoriesToOrgResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="removeProductCategoriesFromOrg" parameterOrder="removeProductCategoriesFromOrgRequest">
+      <wsdl:input name="removeProductCategoriesFromOrgRequest" message="impl:removeProductCategoriesFromOrgRequest" />
+      <wsdl:output name="removeProductCategoriesFromOrgResponse" message="impl:removeProductCategoriesFromOrgResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="setProductState" parameterOrder="setProductStateRequest">
+      <wsdl:input name="setProductStateRequest" message="impl:setProductStateRequest" />
+      <wsdl:output name="setProductStateResponse" message="impl:setProductStateResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="createMaintenance" parameterOrder="createMaintenanceRequest">
+      <wsdl:input name="createMaintenanceRequest" message="impl:createMaintenanceRequest" />
+      <wsdl:output name="createMaintenanceResponse" message="impl:createMaintenanceResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="updateMaintenance" parameterOrder="updateMaintenanceRequest">
+      <wsdl:input name="updateMaintenanceRequest" message="impl:updateMaintenanceRequest" />
+      <wsdl:output name="updateMaintenanceResponse" message="impl:updateMaintenanceResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="deleteMaintenance" parameterOrder="deleteMaintenanceRequest">
+      <wsdl:input name="deleteMaintenanceRequest" message="impl:deleteMaintenanceRequest" />
+      <wsdl:output name="deleteMaintenanceResponse" message="impl:deleteMaintenanceResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="getMaintenanceCount" parameterOrder="getMaintenanceCountRequest">
+      <wsdl:input name="getMaintenanceCountRequest" message="impl:getMaintenanceCountRequest" />
+      <wsdl:output name="getMaintenanceCountResponse" message="impl:getMaintenanceCountResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="getMaintenanceQuery" parameterOrder="getMaintenanceQueryRequest">
+      <wsdl:input name="getMaintenanceQueryRequest" message="impl:getMaintenanceQueryRequest" />
+      <wsdl:output name="getMaintenanceQueryResponse" message="impl:getMaintenanceQueryResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="setMaintenanceState" parameterOrder="setMaintenanceStateRequest">
+      <wsdl:input name="setMaintenanceStateRequest" message="impl:setMaintenanceStateRequest" />
+      <wsdl:output name="setMaintenanceStateResponse" message="impl:setMaintenanceStateResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="createUniformSuite" parameterOrder="createUniformSuiteRequest">
+      <wsdl:input name="createUniformSuiteRequest" message="impl:createUniformSuiteRequest" />
+      <wsdl:output name="createUniformSuiteResponse" message="impl:createUniformSuiteResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="updateUniformSuite" parameterOrder="updateUniformSuiteRequest">
+      <wsdl:input name="updateUniformSuiteRequest" message="impl:updateUniformSuiteRequest" />
+      <wsdl:output name="updateUniformSuiteResponse" message="impl:updateUniformSuiteResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="deleteUniformSuite" parameterOrder="deleteUniformSuiteRequest">
+      <wsdl:input name="deleteUniformSuiteRequest" message="impl:deleteUniformSuiteRequest" />
+      <wsdl:output name="deleteUniformSuiteResponse" message="impl:deleteUniformSuiteResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="getUniformSuiteCount" parameterOrder="getUniformSuiteCountRequest">
+      <wsdl:input name="getUniformSuiteCountRequest" message="impl:getUniformSuiteCountRequest" />
+      <wsdl:output name="getUniformSuiteCountResponse" message="impl:getUniformSuiteCountResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="getUniformSuiteQuery" parameterOrder="getUniformSuitesQueryRequest">
+      <wsdl:input name="getUniformSuiteQueryRequest" message="impl:getUniformSuiteQueryRequest" />
+      <wsdl:output name="getUniformSuiteQueryResponse" message="impl:getUniformSuiteQueryResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="setUniformSuiteState" parameterOrder="setUniformSuiteStateRequest">
+      <wsdl:input name="setUniformSuiteStateRequest" message="impl:setUniformSuiteStateRequest" />
+      <wsdl:output name="setUniformSuiteStateResponse" message="impl:setUniformSuiteStateResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="createPartNumber" parameterOrder="createPartNumberRequest">
+      <wsdl:input name="createPartNumberRequest" message="impl:createPartNumberRequest" />
+      <wsdl:output name="createPartNumberResponse" message="impl:createPartNumberResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="deletePartNumber" parameterOrder="deletePartNumberRequest">
+      <wsdl:input name="deletePartNumberRequest" message="impl:deletePartNumberRequest" />
+      <wsdl:output name="deletePartNumberResponse" message="impl:deletePartNumberResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="getPartNumberCount" parameterOrder="getPartNumberCountRequest">
+      <wsdl:input name="getPartNumberCountRequest" message="impl:getPartNumberCountRequest" />
+      <wsdl:output name="getPartNumberCountResponse" message="impl:getPartNumberCountResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="getPartNumbersQuery" parameterOrder="getPartNumbersQueryRequest">
+      <wsdl:input name="getPartNumbersQueryRequest" message="impl:getPartNumbersQueryRequest" />
+      <wsdl:output name="getPartNumbersQueryResponse" message="impl:getPartNumbersQueryResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="createProductRelationship" parameterOrder="createProductRelationshipRequest">
+      <wsdl:input name="createProductRelationshipRequest" message="impl:createProductRelationshipRequest" />
+      <wsdl:output name="createProductRelationshipResponse" message="impl:createProductRelationshipResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="updateProductRelationship" parameterOrder="updateProductRelationshipRequest">
+      <wsdl:input name="updateProductRelationshipRequest" message="impl:updateProductRelationshipRequest" />
+      <wsdl:output name="updateProductRelationshipResponse" message="impl:updateProductRelationshipResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="deleteProductRelationship" parameterOrder="deleteProductRelationshipRequest">
+      <wsdl:input name="deleteProductRelationshipRequest" message="impl:deleteProductRelationshipRequest" />
+      <wsdl:output name="deleteProductRelationshipResponse" message="impl:deleteProductRelationshipResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="getProductRelationships" parameterOrder="getProductRelationshipsRequest">
+      <wsdl:input name="getProductRelationshipsRequest" message="impl:getProductRelationshipsRequest" />
+      <wsdl:output name="getProductRelationshipsResponse" message="impl:getProductRelationshipsResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="getLicenseModelIdentifiers" parameterOrder="getModelIdentifiersRequest">
+      <wsdl:input name="getLicenseModelIdentifiersRequest" message="impl:getLicenseModelIdentifiersRequest" />
+      <wsdl:output name="getLicenseModelIdentifiersResponse" message="impl:getLicenseModelIdentifiersResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="getTransactionKeyIdentifiers" parameterOrder="getTransactionKeyIdentifiersRequest">
+      <wsdl:input name="getTransactionKeyIdentifiersRequest" message="impl:getTransactionKeyIdentifiersRequest" />
+      <wsdl:output name="getTransactionKeyIdentifiersResponse" message="impl:getTransactionKeyIdentifiersResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="createOrganization" parameterOrder="createOrganizationRequest">
+      <wsdl:input name="createOrganizationRequest" message="impl:createOrganizationRequest" />
+      <wsdl:output name="createOrganizationResponse" message="impl:createOrganizationResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="getLicenseTechnologiesQuery" parameterOrder="getLicenseTechnologyQueryRequest">
+      <wsdl:input name="getLicenseTechnologiesQueryRequest" message="impl:getLicenseTechnologiesQueryRequest" />
+      <wsdl:output name="getLicenseTechnologiesQueryResponse" message="impl:getLicenseTechnologiesQueryResponse" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="v1/ProductPackagingServiceSoapBinding" type="impl:ProductPackagingServiceInterfaceV1">
+    <wsdlsoap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="createFeature">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="createFeatureRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="createFeatureResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="updateFeature">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="updateFeatureRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="updateFeatureResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="deleteFeature">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="deleteFeatureRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="deleteFeatureResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getFeatureCount">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="getFeatureCountRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="getFeatureCountResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getFeaturesQuery">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="getFeaturesQueryRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="getFeaturesQueryResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="setFeatureState">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="setFeatureStateRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="setFeatureStateResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="createFeatureBundle">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="createFeatureBundleRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="createFeatureBundleResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="updateFeatureBundle">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="updateFeatureBundleRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="updateFeatureBundleResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="deleteFeatureBundle">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="deleteFeatureBundleRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="deleteFeatureBundleResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getFeatureBundleCount">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="getFeatureBundleCountRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="getFeatureBundleCountResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getFeatureBundlesQuery">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="getFeatureBundlesQueryRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="getFeatureBundlesQueryResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="setFeatureBundleState">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="setFeatureBundleStateRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="setFeatureBundleStateResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="createProduct">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="createProductRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="createProductResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="updateProduct">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="updateProductRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="updateProductResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="deleteProduct">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="deleteProductRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="deleteProductResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getProductCount">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="getProductCountRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="getProductCountResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getProductsQuery">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="getProductsQueryRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="getProductsQueryResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="createProductCategory">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="createProductCategoryRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="createProductCategoryResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getProductCategories">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="getProductCategoriesRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="getProductCategoriesResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="assignProductCategoriesToUser">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="assignProductCategoriesToUserRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="assignProductCategoriesToUserResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="removeProductCategoriesFromUser">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="removeProductCategoriesFromUserRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="removeProductCategoriesFromUserResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getUsersForProductCategory">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="getUsersForProductCategoryRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="getUsersForProductCategoryResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="assignProductCategoriesToOrg">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="assignProductCategoriesToOrgRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="assignProductCategoriesToOrgResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="removeProductCategoriesFromOrg">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="removeProductCategoriesFromOrgRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="removeProductCategoriesFromOrgResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="setProductState">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="setProductStateRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="setProductStateResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="createMaintenance">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="createMaintenanceRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="createMaintenanceResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="updateMaintenance">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="updateMaintenanceRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="updateMaintenanceResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="deleteMaintenance">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="deleteMaintenanceRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="deleteMaintenanceResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getMaintenanceCount">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="getMaintenanceCountRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="getMaintenanceCountResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getMaintenanceQuery">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="getMaintenanceQueryRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="getMaintenanceQueryResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="setMaintenanceState">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="setMaintenanceStateRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="setMaintenanceStateResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="createUniformSuite">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="createUniformSuiteRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="createUniformSuiteResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="updateUniformSuite">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="updateUniformSuiteRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="updateUniformSuiteResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="deleteUniformSuite">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="deleteUniformSuiteRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="deleteUniformSuiteResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getUniformSuiteCount">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="getUniformSuiteCountRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="getUniformSuiteCountResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getUniformSuiteQuery">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="getUniformSuiteQueryRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="getUniformSuiteQueryResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="setUniformSuiteState">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="setUniformSuiteStateRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="setUniformSuiteStateResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="createPartNumber">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="createPartNumberRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="createPartNumberResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="deletePartNumber">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="deletePartNumberRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="deletePartNumberResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getPartNumberCount">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="getPartNumberCountRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="getPartNumberCountResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getPartNumbersQuery">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="getPartNumbersQueryRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="getPartNumbersQueryResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="createProductRelationship">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="createProductRelationshipRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="createProductRelationshipResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="updateProductRelationship">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="updateProductRelationshipRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="updateProductRelationshipResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="deleteProductRelationship">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="deleteProductRelationshipRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="deleteProductRelationshipResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getProductRelationships">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="getProductRelationshipsRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="getProductRelationshipsResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getLicenseModelIdentifiers">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="getLicenseModelIdentifiersRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="getLicenseModelIdentifiersResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getTransactionKeyIdentifiers">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="getTransactionKeyIdentifiersRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="getTransactionKeyIdentifiersResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="createOrganization">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="createOrganizationRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="createOrganizationResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getLicenseTechnologiesQuery">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="getLicenseTechnologiesQueryRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="getLicenseTechnologiesQueryResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="v1/ProductPackagingService">
+    <wsdl:port name="v1/ProductPackagingService" binding="impl:v1/ProductPackagingServiceSoapBinding">
+      <wsdlsoap:address location="http://flex1163-fno.flexnetoperations.com/flexnet/services/v1/ProductPackagingService" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

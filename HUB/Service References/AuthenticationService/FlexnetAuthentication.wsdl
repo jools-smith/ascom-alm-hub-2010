@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:intf="urn:v1.webservices.platform.flexnet.com" xmlns:apachesoap="http://xml.apache.org/xml-soap" xmlns:wsdlsoap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:impl="urn:v1.webservices.platform.flexnet.com" targetNamespace="urn:v1.webservices.platform.flexnet.com" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema xmlns="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="urn:v1.webservices.platform.flexnet.com">
+      <xsd:complexType name="IdentityType">
+        <xsd:sequence>
+          <xsd:element name="userId" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="secureTokenRequest" type="impl:IdentityType" />
+      <xsd:complexType name="TokenResponseType">
+        <xsd:sequence>
+          <xsd:element name="token" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="secureTokenResponse" type="impl:TokenResponseType" />
+      <xsd:complexType name="AuthenticateUserInputType">
+        <xsd:sequence>
+          <xsd:element name="userName" type="xsd:string" />
+          <xsd:element name="password" type="xsd:string" />
+          <xsd:element name="domainName" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="AuthenticateUserInput" type="impl:AuthenticateUserInputType" />
+      <xsd:complexType name="AuthenticateUserReturnType">
+        <xsd:sequence>
+          <xsd:element name="Success" type="xsd:boolean" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="AuthenticateUserReturn" type="impl:AuthenticateUserReturnType" />
+      <xsd:complexType name="TokenType">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="identity" type="impl:IdentityType" />
+          <xsd:element name="token" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="validateTokenRequest" type="impl:TokenType" />
+      <xsd:complexType name="StatusResponse">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" maxOccurs="1" name="statusCorelation" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="statusCode" type="xsd:string" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="statusMessage" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="validateTokenResponse" type="impl:StatusResponse" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="validateTokenResponse">
+    <wsdl:part name="validateTokenResponse" element="impl:validateTokenResponse" />
+  </wsdl:message>
+  <wsdl:message name="authenticateUserRequest">
+    <wsdl:part name="AuthenticateUserInput" element="impl:AuthenticateUserInput" />
+  </wsdl:message>
+  <wsdl:message name="validateTokenRequest">
+    <wsdl:part name="validateTokenRequest" element="impl:validateTokenRequest" />
+  </wsdl:message>
+  <wsdl:message name="authenticateUserResponse">
+    <wsdl:part name="AuthenticateUserReturn" element="impl:AuthenticateUserReturn" />
+  </wsdl:message>
+  <wsdl:message name="getSecureTokenRequest">
+    <wsdl:part name="secureTokenRequest" element="impl:secureTokenRequest" />
+  </wsdl:message>
+  <wsdl:message name="getSecureTokenResponse">
+    <wsdl:part name="secureTokenResponse" element="impl:secureTokenResponse" />
+  </wsdl:message>
+  <wsdl:portType name="FlexnetAuthenticationV1">
+    <wsdl:operation name="getSecureToken" parameterOrder="secureTokenRequest">
+      <wsdl:input name="getSecureTokenRequest" message="impl:getSecureTokenRequest" />
+      <wsdl:output name="getSecureTokenResponse" message="impl:getSecureTokenResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="authenticateUser" parameterOrder="AuthenticateUserInput">
+      <wsdl:input name="authenticateUserRequest" message="impl:authenticateUserRequest" />
+      <wsdl:output name="authenticateUserResponse" message="impl:authenticateUserResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="validateToken" parameterOrder="validateTokenRequest">
+      <wsdl:input name="validateTokenRequest" message="impl:validateTokenRequest" />
+      <wsdl:output name="validateTokenResponse" message="impl:validateTokenResponse" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="v1/FlexnetAuthenticationSoapBinding" type="impl:FlexnetAuthenticationV1">
+    <wsdlsoap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="getSecureToken">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="getSecureTokenRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="getSecureTokenResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="authenticateUser">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="authenticateUserRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="authenticateUserResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="validateToken">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="validateTokenRequest">
+        <wsdlsoap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output name="validateTokenResponse">
+        <wsdlsoap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="v1/FlexnetAuthenticationService">
+    <wsdl:port name="v1/FlexnetAuthentication" binding="impl:v1/FlexnetAuthenticationSoapBinding">
+      <wsdlsoap:address location="http://flex1163-fno.flexnetoperations.com/flexnet/services/v1/FlexnetAuthentication" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,693 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{446AB357-A713-4DD0-8F08-810AF2483AF6}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>AscomEntitlementHub</RootNamespace>
+    <AssemblyName>AscomEntitlementHub</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <UseIISExpress>false</UseIISExpress>
+    <TargetFrameworkProfile />
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <OldToolsVersion>4.0</OldToolsVersion>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <IncludeIisSettings>false</IncludeIisSettings>
+    <IncludeAppPool>true</IncludeAppPool>
+    <GenerateSerializationAssemblies>On</GenerateSerializationAssemblies>
+    <PackageAsSingleFile>false</PackageAsSingleFile>
+    <DesktopBuildPackageLocation>obj\Debug\Package\</DesktopBuildPackageLocation>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <DesktopBuildPackageLocation>WSDeploymentPackage\AscomEntitlementHub.zip</DesktopBuildPackageLocation>
+    <PackageAsSingleFile>true</PackageAsSingleFile>
+    <ExcludeGeneratedDebugSymbol>true</ExcludeGeneratedDebugSymbol>
+    <ExcludeApp_Data>false</ExcludeApp_Data>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x64\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisIgnoreBuiltInRuleSets>false</CodeAnalysisIgnoreBuiltInRuleSets>
+    <CodeAnalysisIgnoreBuiltInRules>false</CodeAnalysisIgnoreBuiltInRules>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <OutputPath>bin\x64\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisIgnoreBuiltInRuleSets>false</CodeAnalysisIgnoreBuiltInRuleSets>
+    <CodeAnalysisIgnoreBuiltInRules>false</CodeAnalysisIgnoreBuiltInRules>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Newtonsoft.Json, Version=4.5.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Messaging" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="AscomHubDiagnosticServiceV1.asmx" />
+    <Content Include="AscomHubExternalServiceV1.asmx" />
+    <Content Include="AscomHubAXService.asmx" />
+    <Content Include="AscomHubDiagnosticService.asmx" />
+    <Content Include="AscomHubExternalService.asmx" />
+    <Content Include="AscomHubInternalService.asmx" />
+    <None Include="Service References\AuthenticationService\AscomEntitlementHub.AuthenticationService.AuthenticateUserReturnType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AuthenticationService\AscomEntitlementHub.AuthenticationService.StatusResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AuthenticationService\AscomEntitlementHub.AuthenticationService.TokenResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\AuthenticationService\FlexnetAuthentication.wsdl" />
+    <None Include="Service References\EntitlementOrderService\AscomEntitlementHub.EntitlementOrderService.addOnlyEntitlementLineItemResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\EntitlementOrderService\AscomEntitlementHub.EntitlementOrderService.addWebRegKeyResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\EntitlementOrderService\AscomEntitlementHub.EntitlementOrderService.createBulkEntitlementResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\EntitlementOrderService\AscomEntitlementHub.EntitlementOrderService.createSimpleEntitlementResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\EntitlementOrderService\AscomEntitlementHub.EntitlementOrderService.deleteEntitlementResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\EntitlementOrderService\AscomEntitlementHub.EntitlementOrderService.deleteMaintenanceLineItemResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\EntitlementOrderService\AscomEntitlementHub.EntitlementOrderService.deleteWebRegKeyResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\EntitlementOrderService\AscomEntitlementHub.EntitlementOrderService.emailActivatableItemResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\EntitlementOrderService\AscomEntitlementHub.EntitlementOrderService.emailEntitlementResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\EntitlementOrderService\AscomEntitlementHub.EntitlementOrderService.EntitlementLifeCycleResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\EntitlementOrderService\AscomEntitlementHub.EntitlementOrderService.getActivatableItemCountResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\EntitlementOrderService\AscomEntitlementHub.EntitlementOrderService.getBulkEntitlementCountResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\EntitlementOrderService\AscomEntitlementHub.EntitlementOrderService.getBulkEntitlementPropertiesResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\EntitlementOrderService\AscomEntitlementHub.EntitlementOrderService.getEntitlementAttributesResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\EntitlementOrderService\AscomEntitlementHub.EntitlementOrderService.getEntitlementCountResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\EntitlementOrderService\AscomEntitlementHub.EntitlementOrderService.getExactAvailableCountResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\EntitlementOrderService\AscomEntitlementHub.EntitlementOrderService.getMatchingBulkEntsResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\EntitlementOrderService\AscomEntitlementHub.EntitlementOrderService.getMatchingLineItemsResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\EntitlementOrderService\AscomEntitlementHub.EntitlementOrderService.getStateChangeHistoryResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\EntitlementOrderService\AscomEntitlementHub.EntitlementOrderService.getWebRegKeyCountResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\EntitlementOrderService\AscomEntitlementHub.EntitlementOrderService.getWebRegKeysQueryResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\EntitlementOrderService\AscomEntitlementHub.EntitlementOrderService.linkMaintenanceLineItemResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\EntitlementOrderService\AscomEntitlementHub.EntitlementOrderService.mapEntitlementsToUserResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\EntitlementOrderService\AscomEntitlementHub.EntitlementOrderService.mergeEntitlementsResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\EntitlementOrderService\AscomEntitlementHub.EntitlementOrderService.removeEntitlementLineItemResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\EntitlementOrderService\AscomEntitlementHub.EntitlementOrderService.renewEntitlementResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\EntitlementOrderService\AscomEntitlementHub.EntitlementOrderService.replaceOnlyEntitlementLineItemResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\EntitlementOrderService\AscomEntitlementHub.EntitlementOrderService.searchActivatableItemResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\EntitlementOrderService\AscomEntitlementHub.EntitlementOrderService.searchEntitlementLineItemPropertiesResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\EntitlementOrderService\AscomEntitlementHub.EntitlementOrderService.searchEntitlementResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\EntitlementOrderService\AscomEntitlementHub.EntitlementOrderService.setEntitlementStateResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\EntitlementOrderService\AscomEntitlementHub.EntitlementOrderService.setLineItemStateResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\EntitlementOrderService\AscomEntitlementHub.EntitlementOrderService.setMaintenanceLineItemStateResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\EntitlementOrderService\AscomEntitlementHub.EntitlementOrderService.splitBulkEntitlementResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\EntitlementOrderService\AscomEntitlementHub.EntitlementOrderService.splitLineItemResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\EntitlementOrderService\AscomEntitlementHub.EntitlementOrderService.transferEntitlementsResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\EntitlementOrderService\AscomEntitlementHub.EntitlementOrderService.transferLineItemsResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\EntitlementOrderService\AscomEntitlementHub.EntitlementOrderService.unlinkMaintenanceLineItemResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\EntitlementOrderService\AscomEntitlementHub.EntitlementOrderService.updateBulkEntitlementResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\EntitlementOrderService\AscomEntitlementHub.EntitlementOrderService.updateEntitlementLineItemResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\EntitlementOrderService\AscomEntitlementHub.EntitlementOrderService.updateSimpleEntitlementResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\EntitlementOrderService\EntitlementOrderService.wsdl" />
+    <None Include="Service References\ManageDeviceService\AscomEntitlementHub.ManageDeviceService.baseProductResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ManageDeviceService\AscomEntitlementHub.ManageDeviceService.createDevResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ManageDeviceService\AscomEntitlementHub.ManageDeviceService.deleteAddonLineItemsResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ManageDeviceService\AscomEntitlementHub.ManageDeviceService.deleteDeviceResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ManageDeviceService\AscomEntitlementHub.ManageDeviceService.deleteUsageHistoryResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ManageDeviceService\AscomEntitlementHub.ManageDeviceService.generateCapabilityResponseResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ManageDeviceService\AscomEntitlementHub.ManageDeviceService.generateCloneDetectionReportResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ManageDeviceService\AscomEntitlementHub.ManageDeviceService.generatePrebuiltLicenseResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ManageDeviceService\AscomEntitlementHub.ManageDeviceService.getAutoProvisionedServerResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ManageDeviceService\AscomEntitlementHub.ManageDeviceService.getDeletedSyncResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ManageDeviceService\AscomEntitlementHub.ManageDeviceService.getDeviceCountResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ManageDeviceService\AscomEntitlementHub.ManageDeviceService.getDevicesResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ManageDeviceService\AscomEntitlementHub.ManageDeviceService.getUsageHistoryResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ManageDeviceService\AscomEntitlementHub.ManageDeviceService.getUsageSummaryResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ManageDeviceService\AscomEntitlementHub.ManageDeviceService.getUsageSummaryTimesResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ManageDeviceService\AscomEntitlementHub.ManageDeviceService.linkAddonLineItemsResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ManageDeviceService\AscomEntitlementHub.ManageDeviceService.moveDeviceResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ManageDeviceService\AscomEntitlementHub.ManageDeviceService.obsoleteHostResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ManageDeviceService\AscomEntitlementHub.ManageDeviceService.restoreServedClientResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ManageDeviceService\AscomEntitlementHub.ManageDeviceService.returnHostResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ManageDeviceService\AscomEntitlementHub.ManageDeviceService.setDeviceStatusResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ManageDeviceService\AscomEntitlementHub.ManageDeviceService.updateDevResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ManageDeviceService\ManageDeviceService.wsdl" />
+    <None Include="Service References\ProductPackagingService\AscomEntitlementHub.ProductPackagingService.createFeatureBundleResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ProductPackagingService\AscomEntitlementHub.ProductPackagingService.createFeatureResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ProductPackagingService\AscomEntitlementHub.ProductPackagingService.createMaintenanceResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ProductPackagingService\AscomEntitlementHub.ProductPackagingService.createOrganizationResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ProductPackagingService\AscomEntitlementHub.ProductPackagingService.createPartNumberResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ProductPackagingService\AscomEntitlementHub.ProductPackagingService.createProductCategoryResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ProductPackagingService\AscomEntitlementHub.ProductPackagingService.createProductRelationshipResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ProductPackagingService\AscomEntitlementHub.ProductPackagingService.createProductResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ProductPackagingService\AscomEntitlementHub.ProductPackagingService.createUniformSuiteResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ProductPackagingService\AscomEntitlementHub.ProductPackagingService.deleteFeatureBundleResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ProductPackagingService\AscomEntitlementHub.ProductPackagingService.deleteFeatureResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ProductPackagingService\AscomEntitlementHub.ProductPackagingService.deleteMaintenanceResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ProductPackagingService\AscomEntitlementHub.ProductPackagingService.deletePartNumberResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ProductPackagingService\AscomEntitlementHub.ProductPackagingService.deleteProductRelationshipResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ProductPackagingService\AscomEntitlementHub.ProductPackagingService.deleteProductResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ProductPackagingService\AscomEntitlementHub.ProductPackagingService.deleteUniformSuiteResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ProductPackagingService\AscomEntitlementHub.ProductPackagingService.getFeatureBundleCountResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ProductPackagingService\AscomEntitlementHub.ProductPackagingService.getFeatureBundlesQueryResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ProductPackagingService\AscomEntitlementHub.ProductPackagingService.getFeatureCountResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ProductPackagingService\AscomEntitlementHub.ProductPackagingService.getFeaturesQueryResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ProductPackagingService\AscomEntitlementHub.ProductPackagingService.getLicenseTechnologyQueryResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ProductPackagingService\AscomEntitlementHub.ProductPackagingService.getMaintenanceCountResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ProductPackagingService\AscomEntitlementHub.ProductPackagingService.getMaintenanceQueryResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ProductPackagingService\AscomEntitlementHub.ProductPackagingService.getModelIdentifiersResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ProductPackagingService\AscomEntitlementHub.ProductPackagingService.getPartNumberCountResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ProductPackagingService\AscomEntitlementHub.ProductPackagingService.getPartNumbersQueryResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ProductPackagingService\AscomEntitlementHub.ProductPackagingService.getProductCategoriesResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ProductPackagingService\AscomEntitlementHub.ProductPackagingService.getProductCountResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ProductPackagingService\AscomEntitlementHub.ProductPackagingService.getProductRelationshipsResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ProductPackagingService\AscomEntitlementHub.ProductPackagingService.getProductsQueryResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ProductPackagingService\AscomEntitlementHub.ProductPackagingService.getTransactionKeyIdentifiersResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ProductPackagingService\AscomEntitlementHub.ProductPackagingService.getUniformSuiteCountResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ProductPackagingService\AscomEntitlementHub.ProductPackagingService.getUniformSuitesQueryResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ProductPackagingService\AscomEntitlementHub.ProductPackagingService.getUsersForProductCategoryResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ProductPackagingService\AscomEntitlementHub.ProductPackagingService.handleProductCategoriesToUserResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ProductPackagingService\AscomEntitlementHub.ProductPackagingService.handleProductCategoryToOrgResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ProductPackagingService\AscomEntitlementHub.ProductPackagingService.setFeatureBundleStateResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ProductPackagingService\AscomEntitlementHub.ProductPackagingService.setFeatureStateResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ProductPackagingService\AscomEntitlementHub.ProductPackagingService.setMaintenanceStateResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ProductPackagingService\AscomEntitlementHub.ProductPackagingService.setProductStateResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ProductPackagingService\AscomEntitlementHub.ProductPackagingService.setUniformSuiteStateResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ProductPackagingService\AscomEntitlementHub.ProductPackagingService.updateFeatureBundleResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ProductPackagingService\AscomEntitlementHub.ProductPackagingService.updateFeatureResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ProductPackagingService\AscomEntitlementHub.ProductPackagingService.updateMaintenanceResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ProductPackagingService\AscomEntitlementHub.ProductPackagingService.updateProductRelationshipResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ProductPackagingService\AscomEntitlementHub.ProductPackagingService.updateProductResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ProductPackagingService\AscomEntitlementHub.ProductPackagingService.updateUniformSuiteResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ProductPackagingService\ProductPackagingService.wsdl" />
+    <None Include="Service References\UserOrgHierarchyService\AscomEntitlementHub.UserOrgHierarchyService.createOrgResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\UserOrgHierarchyService\AscomEntitlementHub.UserOrgHierarchyService.createUserResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\UserOrgHierarchyService\AscomEntitlementHub.UserOrgHierarchyService.deleteOrganizationResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\UserOrgHierarchyService\AscomEntitlementHub.UserOrgHierarchyService.deleteUserResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\UserOrgHierarchyService\AscomEntitlementHub.UserOrgHierarchyService.getOrganizationCountResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\UserOrgHierarchyService\AscomEntitlementHub.UserOrgHierarchyService.getOrganizationsQueryResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\UserOrgHierarchyService\AscomEntitlementHub.UserOrgHierarchyService.getParentOrganizationsResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\UserOrgHierarchyService\AscomEntitlementHub.UserOrgHierarchyService.getRelatedOrganizationsResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\UserOrgHierarchyService\AscomEntitlementHub.UserOrgHierarchyService.getSubOrganizationsResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\UserOrgHierarchyService\AscomEntitlementHub.UserOrgHierarchyService.getUserCountResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\UserOrgHierarchyService\AscomEntitlementHub.UserOrgHierarchyService.getUserPermissionsResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\UserOrgHierarchyService\AscomEntitlementHub.UserOrgHierarchyService.getUsersQueryResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\UserOrgHierarchyService\AscomEntitlementHub.UserOrgHierarchyService.linkOrganizationsResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\UserOrgHierarchyService\AscomEntitlementHub.UserOrgHierarchyService.relateOrganizationsResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\UserOrgHierarchyService\AscomEntitlementHub.UserOrgHierarchyService.updateOrganizationResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\UserOrgHierarchyService\AscomEntitlementHub.UserOrgHierarchyService.updateUserResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\UserOrgHierarchyService\AscomEntitlementHub.UserOrgHierarchyService.updateUserRolesResponseType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\UserOrgHierarchyService\configuration91.svcinfo" />
+    <None Include="Service References\UserOrgHierarchyService\configuration.svcinfo" />
+    <None Include="Service References\UserOrgHierarchyService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\AuthenticationService\configuration91.svcinfo" />
+    <None Include="Service References\AuthenticationService\configuration.svcinfo" />
+    <None Include="Service References\AuthenticationService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\ProductPackagingService\configuration91.svcinfo" />
+    <None Include="Service References\ProductPackagingService\configuration.svcinfo" />
+    <None Include="Service References\ProductPackagingService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\ManageDeviceService\configuration91.svcinfo" />
+    <None Include="Service References\ManageDeviceService\configuration.svcinfo" />
+    <None Include="Service References\ManageDeviceService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\EntitlementOrderService\configuration91.svcinfo" />
+    <None Include="Service References\EntitlementOrderService\configuration.svcinfo" />
+    <None Include="Service References\EntitlementOrderService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <Content Include="Global.asax" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AscomHubDiagnosticServiceV1.asmx.cs">
+      <DependentUpon>AscomHubDiagnosticServiceV1.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="AscomHubExternalServiceV1.asmx.cs">
+      <DependentUpon>AscomHubExternalServiceV1.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="AscomHubAXService.asmx.cs">
+      <DependentUpon>AscomHubAXService.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="AscomHubDiagnosticService.asmx.cs">
+      <DependentUpon>AscomHubDiagnosticService.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="AscomHubExternalService.asmx.cs">
+      <DependentUpon>AscomHubExternalService.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="AscomHubInternalService.asmx.cs">
+      <DependentUpon>AscomHubInternalService.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Interface\FNODDOrderLine.cs" />
+    <Compile Include="Interface\FNOODAccount.cs" />
+    <Compile Include="Interface\FNOODCargo.cs" />
+    <Compile Include="Interface\FNOODDevice.cs" />
+    <Compile Include="Interface\FNOODDeviceMapping.cs" />
+    <Compile Include="Interface\FNOODEntitlement.cs" />
+    <Compile Include="Interface\FNOODEntity.cs" />
+    <Compile Include="Interface\FNOODMember.cs" />
+    <Compile Include="Interface\FNOODMemberAuthenticate.cs" />
+    <Compile Include="Interface\FNOODMemberPermission.cs" />
+    <Compile Include="Interface\FNOODOrder.cs" />
+    <Compile Include="Interface\FNOODResponse.cs" />
+    <Compile Include="Interface\FNOODResponseType.cs" />
+    <Compile Include="Interface\FNOODStatus.cs" />
+    <Compile Include="Interface\FNOOD_UDF.cs" />
+    <Compile Include="Interface\HubData.cs" />
+    <Compile Include="Interface\RegistrationResultCode.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <Compile Include="Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\AuthenticationService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\EntitlementOrderService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\ManageDeviceService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\ProductPackagingService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\UserOrgHierarchyService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="ServiceBase.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Source\FNO.cs" />
+    <Compile Include="Source\HubSettings.cs" />
+    <Compile Include="Source\MessageQueueImpl.cs" />
+    <Compile Include="Source\QueueManager.cs" />
+    <Compile Include="Source\ResponseGenerator.cs" />
+    <Compile Include="Source\ResponseManager.cs" />
+    <Compile Include="Source\Transaction.cs" />
+    <Compile Include="Source\WebServices.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="Properties\PublishProfiles\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferences Include="Web References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\UserOrgHierarchyService\UserOrgHierarchyService.wsdl" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\AuthenticationService\" />
+    <WCFMetadataStorage Include="Service References\EntitlementOrderService\" />
+    <WCFMetadataStorage Include="Service References\ManageDeviceService\" />
+    <WCFMetadataStorage Include="Service References\ProductPackagingService\" />
+    <WCFMetadataStorage Include="Service References\UserOrgHierarchyService\" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>False</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>53181</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost/WebServicePrototype</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>
