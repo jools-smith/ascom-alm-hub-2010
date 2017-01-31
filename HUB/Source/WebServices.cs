@@ -23,25 +23,48 @@ namespace AscomEntitlementHub
                 Global.Settings.FnoUseSsl);
         }
 
+        static int m_batchSize = 1024;
+
         //DEBUG ONLY remove later
         public ProductPackagingService.getFeaturesQueryResponseType queryFeatures(Transaction transaction)
         {
-            var request = new ProductPackagingService.getFeaturesQueryRequestType
+
+            var content = new List<ProductPackagingService.featureQueryDataType>();
+            var actualResponse = new ProductPackagingService.getFeaturesQueryResponseType();
+
+            for (int pageNumber = 1; ; pageNumber++)
             {
-                batchSize = "25",
-                pageNumber = "1",
-                queryParams = new ProductPackagingService.featureQueryParametersType
+                var request = new ProductPackagingService.getFeaturesQueryRequestType
                 {
+                    queryParams = new ProductPackagingService.featureQueryParametersType
+                    {
+                    },
+                    batchSize = m_batchSize.ToString(),
+                    pageNumber = pageNumber.ToString()
+                };
+                transaction.append("query features request - page:" + pageNumber, request);
+
+                var response = m_fno.getProductPackagingService().getFeaturesQuery(request);
+                transaction.append("query features response", response);
+
+                actualResponse.statusInfo = response.statusInfo;
+
+                if (response.statusInfo.status != ProductPackagingService.StatusType.SUCCESS || response.responseData == null)
+                {
+                    break;
                 }
-            };
 
-            transaction.append("query features request", request);
+                content.AddRange(response.responseData);
 
-            var response = m_fno.getProductPackagingService().getFeaturesQuery(request);
+                if (response.responseData.Length < m_batchSize)
+                {
+                    break;
+                }
+            }
 
-            transaction.append("query features response", response);
-
-            return response;
+            // construct response object;
+            actualResponse.responseData = content.ToArray();
+            return actualResponse;
         }
 
         public EntitlementOrderService.createSimpleEntitlementResponseType createUpdateEntitlement(Transaction transaction, FNOODEntitlement order, Boolean createOnly)
@@ -424,78 +447,141 @@ namespace AscomEntitlementHub
 
         public UserOrgHierarchyService.getUsersQueryResponseType getUsers(Transaction transaction, String emailAddress)
         {
-            var request = new UserOrgHierarchyService.getUsersQueryRequestType
+            var content = new List<UserOrgHierarchyService.userDetailDataType>();
+            var actualResponse = new UserOrgHierarchyService.getUsersQueryResponseType();
+
+            for (int pageNumber = 1; ; pageNumber++)
             {
-                queryParams = new UserOrgHierarchyService.userQueryParametersType
+                var request = new UserOrgHierarchyService.getUsersQueryRequestType
                 {
-                    userName = new UserOrgHierarchyService.SimpleQueryType
+                    queryParams = new UserOrgHierarchyService.userQueryParametersType
                     {
-                        searchType = UserOrgHierarchyService.simpleSearchType.EQUALS,
-                        value = emailAddress
+                        userName = new UserOrgHierarchyService.SimpleQueryType
+                        {
+                            searchType = UserOrgHierarchyService.simpleSearchType.EQUALS,
+                            value = emailAddress
+                        },
+                        orgType = UserOrgHierarchyService.OrgType.CUSTOMER,
+                        orgTypeSpecified = true
                     },
-                    orgType = UserOrgHierarchyService.OrgType.CUSTOMER,
-                    orgTypeSpecified = true
-                },
-                batchSize = "25",
-                pageNumber = "1"
-            };
+                    batchSize = m_batchSize.ToString(),
+                    pageNumber = pageNumber.ToString()
+                };
+                transaction.append("query user request - page:" + pageNumber, request);
 
-            transaction.append("query user request", request);
+                var response = m_fno.getUserOrgHierarchyService().getUsersQuery(request);
+                transaction.append("query user response - page:" + pageNumber, response);
 
-            var response = m_fno.getUserOrgHierarchyService().getUsersQuery(request);
+                actualResponse.statusInfo = response.statusInfo;
 
-            transaction.append("query user response", response);
+                if (response.statusInfo.status != UserOrgHierarchyService.StatusType.SUCCESS || response.responseData == null)
+                {
+                    break;
+                }
 
-            return response;
+                content.AddRange(response.responseData);
+
+                if (response.responseData.Length < m_batchSize)
+                {
+                    break;
+                }
+            }
+
+            // construct response object;
+            actualResponse.responseData = content.ToArray();
+            return actualResponse;
         }
 
         public UserOrgHierarchyService.getOrganizationsQueryResponseType getOrganizationFromDisplayName(Transaction transaction, String displayName)
         {
-            var request = new UserOrgHierarchyService.getOrganizationsQueryRequestType
+            var content = new List<UserOrgHierarchyService.organizationDetailDataType>();
+            var actualResponse = new UserOrgHierarchyService.getOrganizationsQueryResponseType();
+
+            for (int pageNumber = 1; ; pageNumber++)
             {
-                queryParams = new UserOrgHierarchyService.organizationQueryParametersType
+                var request = new UserOrgHierarchyService.getOrganizationsQueryRequestType
                 {
-                    orgDisplayName = new UserOrgHierarchyService.SimpleQueryType
+                    queryParams = new UserOrgHierarchyService.organizationQueryParametersType
                     {
-                        searchType = UserOrgHierarchyService.simpleSearchType.EQUALS,
-                        value = displayName
-                    }
-                },
-                batchSize = "25",
-                pageNumber = "1"
-            };
+                        orgDisplayName = new UserOrgHierarchyService.SimpleQueryType
+                        {
+                            searchType = UserOrgHierarchyService.simpleSearchType.EQUALS,
+                            value = displayName
+                        }
+                    },
+                    batchSize = m_batchSize.ToString(),
+                    pageNumber = pageNumber.ToString()
+                };
+                transaction.append("query organization from display name request - page:" + pageNumber, request);
 
-            transaction.append("query organization from display name request", request);
+                var response = m_fno.getUserOrgHierarchyService().getOrganizationsQuery(request);
+                transaction.append("query organization from display name response - page:" + pageNumber, response);
 
-            var response = m_fno.getUserOrgHierarchyService().getOrganizationsQuery(request);
+                actualResponse.statusInfo = response.statusInfo;
 
-            transaction.append("query organization from display name response", response);
+                if (response.statusInfo.status != UserOrgHierarchyService.StatusType.SUCCESS || response.responseData == null)
+                {
+                    break;
+                }
 
-            return response;
+                content.AddRange(response.responseData);
+
+                if (response.responseData.Length < m_batchSize)
+                {
+                    break;
+                }
+            }
+
+            // construct response object;
+            actualResponse.responseData = content.ToArray();
+            return actualResponse;
         }
+
         public UserOrgHierarchyService.getOrganizationsQueryResponseType getOrganization(Transaction transaction, String soldToName)
         {
-            var request = new UserOrgHierarchyService.getOrganizationsQueryRequestType
+
+
+            var content = new List<UserOrgHierarchyService.organizationDetailDataType>();
+            var actualResponse = new UserOrgHierarchyService.getOrganizationsQueryResponseType();
+
+            for (int pageNumber = 1; ; pageNumber++)
             {
-                queryParams = new UserOrgHierarchyService.organizationQueryParametersType
+                var request = new UserOrgHierarchyService.getOrganizationsQueryRequestType
                 {
-                    orgName = new UserOrgHierarchyService.SimpleQueryType
+                    queryParams = new UserOrgHierarchyService.organizationQueryParametersType
                     {
-                        searchType = UserOrgHierarchyService.simpleSearchType.EQUALS,
-                        value = soldToName
-                    }
-                },
-                batchSize = "25",
-                pageNumber = "1"
-            };
+                        orgName = new UserOrgHierarchyService.SimpleQueryType
+                        {
+                            searchType = UserOrgHierarchyService.simpleSearchType.EQUALS,
+                            value = soldToName
+                        }
+                    },
+                    batchSize = m_batchSize.ToString(),
+                    pageNumber = pageNumber.ToString()
+                };
+                transaction.append("query organization request - page:" + pageNumber, request);
 
-            transaction.append("query organization request", request);
+                var response = m_fno.getUserOrgHierarchyService().getOrganizationsQuery(request);
+                transaction.append("query organization response - page:" + pageNumber, response);
 
-            var response = m_fno.getUserOrgHierarchyService().getOrganizationsQuery(request);
+                actualResponse.statusInfo = response.statusInfo;
 
-            transaction.append("query organization response", response);
+                if (response.statusInfo.status != UserOrgHierarchyService.StatusType.SUCCESS || response.responseData == null)
+                {
+                    break;
+                }
 
-            return response;
+                content.AddRange(response.responseData);
+
+                if (response.responseData.Length < m_batchSize)
+                {
+                    break;
+                }
+            }
+
+            // construct response object;
+            actualResponse.responseData = content.ToArray();
+            return actualResponse;
         }
 
         public UserOrgHierarchyService.getSubOrganizationsResponseType getSubOrganizations(Transaction transaction, String soldToName)
@@ -588,49 +674,81 @@ namespace AscomEntitlementHub
 
         public ManageDeviceService.getDevicesResponseType getServers(Transaction transaction, String soldToName)
         {
-            var request = new ManageDeviceService.getDevicesRequestType
+            var content = new List<ManageDeviceService.deviceQueryDataType>();
+            var actualResponse = new ManageDeviceService.getDevicesResponseType();
+
+            for (int pageNumber = 1; ; pageNumber++)
             {
-                queryParams = new ManageDeviceService.getDevicesParametersType
+                var request = new ManageDeviceService.getDevicesRequestType
                 {
-                    soldTo = new ManageDeviceService.SimpleQueryType
+                    queryParams = new ManageDeviceService.getDevicesParametersType
                     {
-                        searchType = ManageDeviceService.simpleSearchType.EQUALS,
-                        value = soldToName
+                        soldTo = new ManageDeviceService.SimpleQueryType
+                        {
+                            searchType = ManageDeviceService.simpleSearchType.EQUALS,
+                            value = soldToName
+                        },
+                        status = new ManageDeviceService.DeviceStateQueryType
+                        {
+                            searchType = ManageDeviceService.simpleSearchType.EQUALS,
+                            value = ManageDeviceService.deviceStatusType.ACTIVE
+                        },
+                        isServer = true,
+                        isServerSpecified = true,
+                        deviceIdType = new ManageDeviceService.DeviceIdTypeQueryType
+                        {
+                            searchType = ManageDeviceService.enumSearchType.EQUALS,
+                            value = ManageDeviceService.deviceIdTypeType.STRING
+                        },
+                        deviceTypes = new ManageDeviceService.WSDeviceType[]
+                        {
+                            ManageDeviceService.WSDeviceType.SERVER
+                        }
                     },
-                    status = new ManageDeviceService.DeviceStateQueryType
+                    deviceResponseConfig = new ManageDeviceService.deviceResponseConfigRequestType
                     {
-                        searchType = ManageDeviceService.simpleSearchType.EQUALS,
-                        value = ManageDeviceService.deviceStatusType.ACTIVE
+                        alias = true,
+                        aliasSpecified = true,
+                        description = true,
+                        descriptionSpecified = true,
+                        machineType = true,
+                        machineTypeSpecified = true,
+                        soldTo = true,
+                        soldToSpecified = true,
+                        hostTypeName = true,
+                        hostTypeNameSpecified = true,
+                        status = true,
+                        statusSpecified = true
                     },
-                    isServer = true,
-                    isServerSpecified = true
-                },
-                deviceResponseConfig = new ManageDeviceService.deviceResponseConfigRequestType
+                    batchSize = m_batchSize.ToString(),
+                    pageNumber = pageNumber.ToString()
+                };
+                transaction.append("get servers request - page:" + pageNumber, request);
+
+                var response = m_fno.getManageDeviceService().getDevicesQuery(request);
+                transaction.append("get servers response - page:" + pageNumber, response);
+
+                actualResponse.statusInfo = response.statusInfo;
+
+                if (response.statusInfo.status != ManageDeviceService.OpsEmbeddedStatusType.SUCCESS || response.responseData == null)
                 {
-                    alias = true,
-                    aliasSpecified = true,
-                    description = true,
-                    descriptionSpecified = true,
-                    machineType = true,
-                    machineTypeSpecified = true,
-                    soldTo = true,
-                    soldToSpecified = true,
-                    hostTypeName = true,
-                    hostTypeNameSpecified = true,
-                    status = true,
-                    statusSpecified = true
-                },
-                batchSize = "1024",
-                pageNumber = "1"
-            };
+                    break;
+                }
 
-            transaction.append("get servers request", request);
+                content.AddRange(response.responseData);
 
-            var response = m_fno.getManageDeviceService().getDevicesQuery(request);
+                if (response.responseData.Length < m_batchSize)
+                {
+                    break;
+                }
+            }
 
-            transaction.append("get servers response", response);
+            // construct response object;
+            actualResponse.responseData = content.ToArray();
 
-            return response;
+            //transaction.append("get servers combined response", actualResponse);
+
+            return actualResponse;
         }
     }
 }

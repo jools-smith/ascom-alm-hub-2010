@@ -26,6 +26,7 @@ namespace AscomEntitlementHub
             public String OrgId { get; set; }
             public String OrgName { get; set; }
             public String OrgDisplayName { get; set; }
+            public String HostTypeName { get; set; }
         }
 
         public class OrgDetails
@@ -94,32 +95,32 @@ namespace AscomEntitlementHub
                     organizations[response.responseData[0].organization.primaryKeys.name] = response.responseData[0].displayName;
                 }
 
-                while (candidates.Count() > 0)
-                {
-                    var org = candidates.First();
+                //while (candidates.Count() > 0)
+                //{
+                //    var org = candidates.First();
 
-                    var response = services.getSubOrganizations(transaction, org);
+                //    var response = services.getSubOrganizations(transaction, org);
 
-                    if (response.statusInfo.status != UserOrgHierarchyService.StatusType.SUCCESS)
-                    {
-                        return transaction.complete(responseManager.createFailureResponse(response));
-                    }
+                //    if (response.statusInfo.status != UserOrgHierarchyService.StatusType.SUCCESS)
+                //    {
+                //        return transaction.complete(responseManager.createFailureResponse(response));
+                //    }
 
-                    if (response.responseData != null)
-                    {
-                        foreach (var soldTo in response.responseData)
-                        {
-                            if (!organizations.ContainsKey(soldTo.organization.primaryKeys.name))
-                            {
-                                candidates.Add(soldTo.organization.primaryKeys.name);
+                //    if (response.responseData != null)
+                //    {
+                //        foreach (var soldTo in response.responseData)
+                //        {
+                //            if (!organizations.ContainsKey(soldTo.organization.primaryKeys.name))
+                //            {
+                //                candidates.Add(soldTo.organization.primaryKeys.name);
 
-                                organizations[soldTo.organization.primaryKeys.name] = soldTo.displayName;
-                            }
-                        }
-                    }
+                //                organizations[soldTo.organization.primaryKeys.name] = soldTo.displayName;
+                //            }
+                //        }
+                //    }
 
-                    candidates.Remove(org);
-                }
+                //    candidates.Remove(org);
+                //}
 
                 transaction.append("organization list", organizations.ToArray());
 
@@ -133,13 +134,16 @@ namespace AscomEntitlementHub
                     {
                         return transaction.complete(responseManager.createFailureResponse(response));
                     }
-                    /** select active devices of type string */
-                    foreach (var item in response.responseData.
+
+                    var filtered = response.responseData.
                         Where(x => x != null).
                         Where(x => x.soldTo != null).
                         Where(x => x.deviceIdentifier != null).
                         Where(x => x.deviceIdentifier.deviceIdType == ManageDeviceService.deviceIdTypeType.STRING).
-                        Where(x => x.deviceStatus == ManageDeviceService.deviceStatusType.ACTIVE))
+                        Where(x => x.deviceStatus == ManageDeviceService.deviceStatusType.ACTIVE);
+
+                    /** select active devices of type string */
+                    foreach (var item in filtered)
                     {
                         generator.Cargo[item.deviceIdentifier.deviceId] = Global.serialize(new OrgResponse
                         {
@@ -148,7 +152,8 @@ namespace AscomEntitlementHub
                             Alias = item.alias,
                             OrgId = item.soldTo.id,
                             OrgName = item.soldTo.name,                       // looks like a bug here!
-                            OrgDisplayName = item.soldTo.displayName
+                            OrgDisplayName = item.soldTo.displayName,
+                            HostTypeName = item.hostTypeName.name
                         },
                         Formatting.None);
                     }
