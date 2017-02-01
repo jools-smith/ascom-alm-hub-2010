@@ -145,6 +145,7 @@ namespace AscomEntitlementHub
             return buffer;
         }
     }
+
     public class HubSettings
     {
         public HashSet<String> HiddenKeys
@@ -384,6 +385,22 @@ namespace AscomEntitlementHub
                 }
 
                 return threshold;
+            }
+        }
+        public Int32 HubBatchSize
+        {
+            get
+            {
+                Int32 batchSize = 25;
+
+                if (Int32.TryParse(ConfigurationManager.AppSettings["hub.batchSize"], out batchSize))
+                {
+                    return batchSize;
+                }
+                else
+                {
+                    return 50;
+                }
             }
         }
         public String MemberPrivilegeDefault

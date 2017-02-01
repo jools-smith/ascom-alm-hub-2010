@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Text;
+using AscomEntitlementHub.Properties;
 
 
 namespace AscomEntitlementHub
@@ -23,8 +24,6 @@ namespace AscomEntitlementHub
                 Global.Settings.FnoUseSsl);
         }
 
-        static int m_batchSize = 1024;
-
         //DEBUG ONLY remove later
         public ProductPackagingService.getFeaturesQueryResponseType queryFeatures(Transaction transaction)
         {
@@ -39,7 +38,7 @@ namespace AscomEntitlementHub
                     queryParams = new ProductPackagingService.featureQueryParametersType
                     {
                     },
-                    batchSize = m_batchSize.ToString(),
+                    batchSize = Global.Settings.HubBatchSize.ToString(),
                     pageNumber = pageNumber.ToString()
                 };
                 transaction.append("query features request - page:" + pageNumber, request);
@@ -56,7 +55,7 @@ namespace AscomEntitlementHub
 
                 content.AddRange(response.responseData);
 
-                if (response.responseData.Length < m_batchSize)
+                if (response.responseData.Length < Global.Settings.HubBatchSize)
                 {
                     break;
                 }
@@ -464,7 +463,7 @@ namespace AscomEntitlementHub
                         orgType = UserOrgHierarchyService.OrgType.CUSTOMER,
                         orgTypeSpecified = true
                     },
-                    batchSize = m_batchSize.ToString(),
+                    batchSize = Global.Settings.HubBatchSize.ToString(),
                     pageNumber = pageNumber.ToString()
                 };
                 transaction.append("query user request - page:" + pageNumber, request);
@@ -481,7 +480,7 @@ namespace AscomEntitlementHub
 
                 content.AddRange(response.responseData);
 
-                if (response.responseData.Length < m_batchSize)
+                if (response.responseData.Length < Global.Settings.HubBatchSize)
                 {
                     break;
                 }
@@ -509,7 +508,7 @@ namespace AscomEntitlementHub
                             value = displayName
                         }
                     },
-                    batchSize = m_batchSize.ToString(),
+                    batchSize = Global.Settings.HubBatchSize.ToString(),
                     pageNumber = pageNumber.ToString()
                 };
                 transaction.append("query organization from display name request - page:" + pageNumber, request);
@@ -526,7 +525,7 @@ namespace AscomEntitlementHub
 
                 content.AddRange(response.responseData);
 
-                if (response.responseData.Length < m_batchSize)
+                if (response.responseData.Length < Global.Settings.HubBatchSize)
                 {
                     break;
                 }
@@ -556,7 +555,7 @@ namespace AscomEntitlementHub
                             value = soldToName
                         }
                     },
-                    batchSize = m_batchSize.ToString(),
+                    batchSize = Global.Settings.HubBatchSize.ToString(),
                     pageNumber = pageNumber.ToString()
                 };
                 transaction.append("query organization request - page:" + pageNumber, request);
@@ -573,7 +572,7 @@ namespace AscomEntitlementHub
 
                 content.AddRange(response.responseData);
 
-                if (response.responseData.Length < m_batchSize)
+                if (response.responseData.Length < Global.Settings.HubBatchSize)
                 {
                     break;
                 }
@@ -720,7 +719,7 @@ namespace AscomEntitlementHub
                         status = true,
                         statusSpecified = true
                     },
-                    batchSize = m_batchSize.ToString(),
+                    batchSize = Global.Settings.HubBatchSize.ToString(),
                     pageNumber = pageNumber.ToString()
                 };
                 transaction.append("get servers request - page:" + pageNumber, request);
@@ -737,7 +736,7 @@ namespace AscomEntitlementHub
 
                 content.AddRange(response.responseData);
 
-                if (response.responseData.Length < m_batchSize)
+                if (response.responseData.Length < Global.Settings.HubBatchSize)
                 {
                     break;
                 }
