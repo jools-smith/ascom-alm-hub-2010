@@ -7,9 +7,22 @@ namespace AscomEntitlementHub
 {
     public class TransactionElement
     {
-        public DateTime Time { get; set; }
-        public String Action { get; set; }
-        public Object Cargo { get; set; }
+        public String Action { get; private set; }
+        public DateTime Time { get; private set; }
+        public String Type { get; private set; }
+        public Object Cargo { get; private set; }
+
+        public TransactionElement(String action, Object cargo)
+        {
+            Time = DateTime.Now;
+            Action = action;
+            if (cargo != null)
+            {
+                Cargo = cargo;
+                Type = cargo.GetType().Name;
+            }
+        }
+
     }
 
     public class Transaction
@@ -48,12 +61,8 @@ namespace AscomEntitlementHub
 
         public Transaction append(String action, Object cargo)
         {
-            Actions.Add(new TransactionElement
-            {
-                Time = DateTime.Now,//getTime(),
-                Action = action,
-                Cargo = cargo
-            });
+            Actions.Add(new TransactionElement(action, cargo));
+
             return this;
         }
 

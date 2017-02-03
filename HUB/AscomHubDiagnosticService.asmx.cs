@@ -27,7 +27,6 @@ namespace AscomEntitlementHub
                 var settings = new List<HubSetting>();
 
                 settings.Add(new HubSetting { Key = "ZuluTime", Value = Global.Settings.ZuluTime });
-
                 settings.Add(new HubSetting { Key = "FnoHost", Value = Global.Settings.FnoHost });
                 settings.Add(new HubSetting { Key = "FnoPort", Value = Global.Settings.FnoPort });
                 settings.Add(new HubSetting { Key = "FnoDomain", Value = Global.Settings.FnoDomain });

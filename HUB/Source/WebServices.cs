@@ -80,7 +80,7 @@ namespace AscomEntitlementHub
                  {
                      new EntitlementOrderService.createSimpleEntitlementDataType
                      {
-                         description = String.IsNullOrWhiteSpace(order.Notes) ? "created by ALM HUB " + Global.Settings.ZuluTime : order.Notes,
+                         description = Global.Settings.MakeDescription(order.Notes),
                          allowPortalLogin = true,
                          allowPortalLoginSpecified = true,
 
@@ -152,7 +152,7 @@ namespace AscomEntitlementHub
             {
                 var line = new EntitlementOrderService.createEntitlementLineItemDataType
                 {
-                    description = "created by ALM HUB " + Global.Settings.ZuluTime
+                    description = Global.Settings.MakeDescription(order.Notes)
                 };
 
                 if (order.PurchaseOrderId != null)
@@ -180,6 +180,13 @@ namespace AscomEntitlementHub
                 {
                     line.expirationDate = orderLine.ExpirationDate.Value;
                     line.expirationDateSpecified = true;
+                }
+                else
+                {
+                    //JPS specific request from Ascom - if the expiraion date is not specified -> PERMANENT
+                    line.isPermanent = true;
+                    line.isPermanentSpecified = true;
+                    transaction.append("no expiration date (UDF) specifed - defaulting to permanent", line.isPermanent);
                 }
 
                 if (orderLine.SKU != null)
@@ -369,7 +376,11 @@ namespace AscomEntitlementHub
                                     }
                                 }
                             }
-                        }
+                        },
+                        // JPS 2017-02-03 - seems like a dropoff!
+                        status = member.Status == FNOODStatus.ACTIVE ? 
+                            UserOrgHierarchyService.UserStatusType.Active :
+                            UserOrgHierarchyService.UserStatusType.Inactive
                     }
                 }
             };
@@ -538,8 +549,6 @@ namespace AscomEntitlementHub
 
         public UserOrgHierarchyService.getOrganizationsQueryResponseType getOrganization(Transaction transaction, String soldToName)
         {
-
-
             var content = new List<UserOrgHierarchyService.organizationDetailDataType>();
             var actualResponse = new UserOrgHierarchyService.getOrganizationsQueryResponseType();
 
@@ -609,7 +618,7 @@ namespace AscomEntitlementHub
         {
             var request = new ManageDeviceService.deviceDataType
             {
-                description = "created by Ascom Hub " + Global.Settings.ZuluTime,
+                description = Global.Settings.MakeDescription(),
                 hostTypeName = new ManageDeviceService.hostTypeIdentifier
                 {
                     name = deviceModelName

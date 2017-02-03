@@ -146,6 +146,14 @@ namespace AscomEntitlementHub
                 return responseManager.createFailureResponse("At least one line item must be specified", RegistrationResultCode.Error9999);
             }
 
+            // JPS default Entitlement_Date to TODAY 
+            if (entitlement.OrderDate == null)
+            {
+                entitlement.OrderDate = DateTime.Today;
+
+                transaction.append("no order date specifed - defaulting to today", entitlement.OrderDate);
+            }
+
             var attributes = entitlement.Lines.
                 Where(x => x.UDF != null).
                 Select(y => y.UDF);
@@ -236,9 +244,7 @@ namespace AscomEntitlementHub
                     /*
                      * apply specific rule that the entitlement id should be equal to the invoice id
                      */
-                    EntitlementId = order.InvoiceId,
-
-                    Notes = "Edited by Ascom ALM Hub " + Global.Settings.ZuluTime
+                    EntitlementId = order.InvoiceId
                 });
             }
             catch (Exception e)

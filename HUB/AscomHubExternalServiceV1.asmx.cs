@@ -92,6 +92,8 @@ namespace AscomEntitlementHub
                     {
                         return transaction.complete(responseManager.createFailureResponse(response));
                     }
+                    //using the org id does not seem to work!!!
+                    //organizations[response.responseData[0].organization.primaryKeys.name] = response.responseData[0].organization.primaryKeys.name;
                     organizations[response.responseData[0].organization.primaryKeys.name] = response.responseData[0].displayName;
                 }
 
