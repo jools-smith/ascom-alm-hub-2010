@@ -356,7 +356,9 @@ namespace AscomEntitlementHub
                         displayName = member.FirstName + " " + member.LastName,
                         city = member.City,
                         emailAddress = member.Email,
-                        userName = member.MemberId,
+                        //* JPS 2017-03-01 this is incorrect, should have the email address!
+                        //* userName = member.MemberId,
+                        userName = member.Email,
                         phoneNumber = member.Phone,
                         faxNumber = member.FAX,
                         state = member.State,
