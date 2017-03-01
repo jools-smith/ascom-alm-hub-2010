@@ -17,7 +17,7 @@ namespace AscomEntitlementHub
     [System.Web.Script.Services.ScriptService]
     public class AscomHubDiagnosticService : ServiceBase
     {
-
+            
         [WebMethod]
         public HubConfiguration GetHubConfiguration()
         {

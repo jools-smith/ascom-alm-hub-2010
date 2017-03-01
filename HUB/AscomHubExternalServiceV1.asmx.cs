@@ -46,7 +46,7 @@ namespace AscomEntitlementHub
                 }
 
                 var services = new WebServices();
-
+                    
                 var authenticationResponse = authenticateUser(transaction, services, memberEmail, memberPassword);
                 if (authenticationResponse.Status != FNOODResponseType.SUCCESS)
                 {

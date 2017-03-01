@@ -163,7 +163,7 @@ namespace AscomEntitlementHub
             if (!String.IsNullOrWhiteSpace(notes))
             {
                 bfr.AppendFormat("{0} ", notes.Trim());
-            }
+            }    
 
             var version = Assembly.GetExecutingAssembly().GetName().Version;
 

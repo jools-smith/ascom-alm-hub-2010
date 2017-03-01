@@ -111,7 +111,7 @@ namespace AscomEntitlementHub
                     Global.Queues.post(QueueType.ERROR, new Label(MethodBase.GetCurrentMethod().Name), e);
                 }
             }
-        }
+        }     
 
         [WebMethod]
         public HubData2 GetHubInformation2()

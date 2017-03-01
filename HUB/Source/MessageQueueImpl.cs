@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Messaging;
-
+          
 namespace AscomEntitlementHub
 {
     public class DebugQueueImpl : IQueue

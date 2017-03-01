@@ -400,7 +400,7 @@ namespace AscomEntitlementHub
                     primaryKeys = new UserOrgHierarchyService.rolePKType
                     {
                         name = Global.Settings.MemberPrivilegeAdmin
-                    }
+                    }   
                 });
             }
             if (member.DownloadPrivilege == true)

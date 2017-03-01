@@ -3,7 +3,7 @@
 namespace AscomEntitlementHub.Interface
 {
 
-
+        
     public class FNOODResponse
     {
         public FNOODResponseType Status;

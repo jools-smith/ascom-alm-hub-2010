@@ -2,7 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
-
+                  
 namespace AscomEntitlementHub
 {
     public class TransactionElement

@@ -4,7 +4,7 @@ using System.Linq;
 using System.Web;
 
 namespace AscomEntitlementHub.Interface
-{
+{            
     public class HubData
     {
         public string Title { get; set; }

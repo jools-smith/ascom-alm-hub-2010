@@ -1,5 +1,5 @@
 ﻿using System;
-
+       
 namespace AscomEntitlementHub.Interface
 {
     public sealed class FNOODMemberPermission : FNOODEntity
