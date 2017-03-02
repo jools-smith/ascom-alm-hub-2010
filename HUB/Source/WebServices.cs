@@ -402,7 +402,7 @@ namespace AscomEntitlementHub
                     primaryKeys = new UserOrgHierarchyService.rolePKType
                     {
                         name = Global.Settings.MemberPrivilegeAdmin
-                    }   
+                    }
                 });
             }
             if (member.DownloadPrivilege == true)
@@ -760,5 +760,82 @@ namespace AscomEntitlementHub
 
             return actualResponse;
         }
+
+
+        public ManageDeviceService.getDevicesResponseType getAllServers(Transaction transaction)
+        {
+            var content = new List<ManageDeviceService.deviceQueryDataType>();
+            var actualResponse = new ManageDeviceService.getDevicesResponseType();
+
+            for (int pageNumber = 1; ; pageNumber++)
+            {
+                var request = new ManageDeviceService.getDevicesRequestType
+                {
+                    queryParams = new ManageDeviceService.getDevicesParametersType
+                    {
+                        status = new ManageDeviceService.DeviceStateQueryType
+                        {
+                            searchType = ManageDeviceService.simpleSearchType.EQUALS,
+                            value = ManageDeviceService.deviceStatusType.ACTIVE
+                        },
+                        isServer = true,
+                        isServerSpecified = true,
+                        deviceIdType = new ManageDeviceService.DeviceIdTypeQueryType
+                        {
+                            searchType = ManageDeviceService.enumSearchType.EQUALS,
+                            value = ManageDeviceService.deviceIdTypeType.STRING
+                        },
+                        deviceTypes = new ManageDeviceService.WSDeviceType[]
+                        {
+                            ManageDeviceService.WSDeviceType.SERVER
+                        }
+                    },
+                    deviceResponseConfig = new ManageDeviceService.deviceResponseConfigRequestType
+                    {
+                        alias = true,
+                        aliasSpecified = true,
+                        description = true,
+                        descriptionSpecified = true,
+                        machineType = true,
+                        machineTypeSpecified = true,
+                        soldTo = true,
+                        soldToSpecified = true,
+                        hostTypeName = true,
+                        hostTypeNameSpecified = true,
+                        status = true,
+                        statusSpecified = true
+                    },
+                    batchSize = Global.Settings.HubBatchSize.ToString(),
+                    pageNumber = pageNumber.ToString()
+                };
+                transaction.append("get all servers request - page:" + pageNumber, request);
+
+                var response = m_fno.getManageDeviceService().getDevicesQuery(request);
+                transaction.append("get all servers response - page:" + pageNumber, response);
+
+                actualResponse.statusInfo = response.statusInfo;
+
+                if (response.statusInfo.status != ManageDeviceService.OpsEmbeddedStatusType.SUCCESS || response.responseData == null)
+                {
+                    break;
+                }
+
+                content.AddRange(response.responseData);
+
+                if (response.responseData.Length < Global.Settings.HubBatchSize)
+                {
+                    break;
+                }
+            }
+
+            // construct response object;
+            actualResponse.responseData = content.ToArray();
+
+            //transaction.append("get servers combined response", actualResponse);
+
+            return actualResponse;
+        }
     }
 }
+
+      

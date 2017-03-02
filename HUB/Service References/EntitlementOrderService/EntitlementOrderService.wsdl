@@ -3184,7 +3184,7 @@
   </wsdl:binding>
   <wsdl:service name="v1/EntitlementOrderService">
     <wsdl:port name="v1/EntitlementOrderService" binding="impl:v1/EntitlementOrderServiceSoapBinding">
-      <wsdlsoap:address location="http://flex1163-fno.flexnetoperations.com/flexnet/services/v1/EntitlementOrderService" />
+      <wsdlsoap:address location="http://flex1142-fno.flexnetoperations.com/flexnet/services/v1/EntitlementOrderService" />
     </wsdl:port>
   </wsdl:service>
 </wsdl:definitions>

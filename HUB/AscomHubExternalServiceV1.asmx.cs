@@ -97,32 +97,36 @@ namespace AscomEntitlementHub
                     organizations[response.responseData[0].organization.primaryKeys.name] = response.responseData[0].displayName;
                 }
 
-                //while (candidates.Count() > 0)
-                //{
-                //    var org = candidates.First();
+                // include sub-orgs in the processing...
+                if (Global.Settings.WSIncludeSubOrgs)
+                {
+                    while (candidates.Count() > 0)
+                    {
+                        var org = candidates.First();
 
-                //    var response = services.getSubOrganizations(transaction, org);
+                        var response = services.getSubOrganizations(transaction, org);
 
-                //    if (response.statusInfo.status != UserOrgHierarchyService.StatusType.SUCCESS)
-                //    {
-                //        return transaction.complete(responseManager.createFailureResponse(response));
-                //    }
+                        if (response.statusInfo.status != UserOrgHierarchyService.StatusType.SUCCESS)
+                        {
+                            return transaction.complete(responseManager.createFailureResponse(response));
+                        }
 
-                //    if (response.responseData != null)
-                //    {
-                //        foreach (var soldTo in response.responseData)
-                //        {
-                //            if (!organizations.ContainsKey(soldTo.organization.primaryKeys.name))
-                //            {
-                //                candidates.Add(soldTo.organization.primaryKeys.name);
+                        if (response.responseData != null)
+                        {
+                            foreach (var soldTo in response.responseData)
+                            {
+                                if (!organizations.ContainsKey(soldTo.organization.primaryKeys.name))
+                                {
+                                    candidates.Add(soldTo.organization.primaryKeys.name);
 
-                //                organizations[soldTo.organization.primaryKeys.name] = soldTo.displayName;
-                //            }
-                //        }
-                //    }
+                                    organizations[soldTo.organization.primaryKeys.name] = soldTo.displayName;
+                                }
+                            }
+                        }
 
-                //    candidates.Remove(org);
-                //}
+                        candidates.Remove(org);
+                    }
+                }
 
                 transaction.append("organization list", organizations.ToArray());
 

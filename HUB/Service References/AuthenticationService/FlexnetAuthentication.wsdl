@@ -109,7 +109,7 @@
   </wsdl:binding>
   <wsdl:service name="v1/FlexnetAuthenticationService">
     <wsdl:port name="v1/FlexnetAuthentication" binding="impl:v1/FlexnetAuthenticationSoapBinding">
-      <wsdlsoap:address location="http://flex1163-fno.flexnetoperations.com/flexnet/services/v1/FlexnetAuthentication" />
+      <wsdlsoap:address location="http://flex1142-fno.flexnetoperations.com/flexnet/services/v1/FlexnetAuthentication" />
     </wsdl:port>
   </wsdl:service>
 </wsdl:definitions>

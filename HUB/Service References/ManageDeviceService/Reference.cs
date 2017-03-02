@@ -12,167 +12,133 @@ namespace AscomEntitlementHub.ManageDeviceService {
     
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ServiceModel.ServiceContractAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded", ConfigurationName="ManageDeviceService.ManageDeviceServiceInterface")]
-    public interface ManageDeviceServiceInterface {
-        
-        // CODEGEN: Generating message contract since the operation createBaseProduct is neither RPC nor document wrapped.
-        [System.ServiceModel.OperationContractAttribute(Action="", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(cloneSuspect[]))]
-        AscomEntitlementHub.ManageDeviceService.createBaseProductResponse createBaseProduct(AscomEntitlementHub.ManageDeviceService.createBaseProductRequest request);
-        
-        // CODEGEN: Generating message contract since the operation updateBaseProduct is neither RPC nor document wrapped.
-        [System.ServiceModel.OperationContractAttribute(Action="", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(cloneSuspect[]))]
-        AscomEntitlementHub.ManageDeviceService.updateBaseProductResponse updateBaseProduct(AscomEntitlementHub.ManageDeviceService.updateBaseProductRequest request);
-        
-        // CODEGEN: Generating message contract since the operation deleteBaseProduct is neither RPC nor document wrapped.
-        [System.ServiceModel.OperationContractAttribute(Action="", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(cloneSuspect[]))]
-        AscomEntitlementHub.ManageDeviceService.deleteBaseProductResponse deleteBaseProduct(AscomEntitlementHub.ManageDeviceService.deleteBaseProductRequest request);
+    [System.ServiceModel.ServiceContractAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com", ConfigurationName="ManageDeviceService.ManageDeviceServiceInterfaceV1")]
+    public interface ManageDeviceServiceInterfaceV1 {
         
         // CODEGEN: Generating message contract since the operation createDevice is neither RPC nor document wrapped.
-        [System.ServiceModel.OperationContractAttribute(Action="", ReplyAction="*")]
+        [System.ServiceModel.OperationContractAttribute(Action="urn:v1.fne.webservices.operations.flexnet.com:ManageDeviceServiceInterfaceV1:crea" +
+            "teDeviceRequest", ReplyAction="urn:v1.fne.webservices.operations.flexnet.com:ManageDeviceServiceInterfaceV1:crea" +
+            "teDeviceResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(cloneSuspect[]))]
         AscomEntitlementHub.ManageDeviceService.createDeviceResponse createDevice(AscomEntitlementHub.ManageDeviceService.createDeviceRequest request);
         
-        // CODEGEN: Generating message contract since the operation createTestDevice is neither RPC nor document wrapped.
-        [System.ServiceModel.OperationContractAttribute(Action="", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(cloneSuspect[]))]
-        AscomEntitlementHub.ManageDeviceService.createTestDeviceResponse createTestDevice(AscomEntitlementHub.ManageDeviceService.createTestDeviceRequest request);
-        
         // CODEGEN: Generating message contract since the operation deleteDevice is neither RPC nor document wrapped.
-        [System.ServiceModel.OperationContractAttribute(Action="", ReplyAction="*")]
+        [System.ServiceModel.OperationContractAttribute(Action="urn:v1.fne.webservices.operations.flexnet.com:ManageDeviceServiceInterfaceV1:dele" +
+            "teDeviceRequest", ReplyAction="urn:v1.fne.webservices.operations.flexnet.com:ManageDeviceServiceInterfaceV1:dele" +
+            "teDeviceResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(cloneSuspect[]))]
         AscomEntitlementHub.ManageDeviceService.deleteDeviceResponse deleteDevice(AscomEntitlementHub.ManageDeviceService.deleteDeviceRequest request);
         
         // CODEGEN: Generating message contract since the operation updateDevice is neither RPC nor document wrapped.
-        [System.ServiceModel.OperationContractAttribute(Action="", ReplyAction="*")]
+        [System.ServiceModel.OperationContractAttribute(Action="urn:v1.fne.webservices.operations.flexnet.com:ManageDeviceServiceInterfaceV1:upda" +
+            "teDeviceRequest", ReplyAction="urn:v1.fne.webservices.operations.flexnet.com:ManageDeviceServiceInterfaceV1:upda" +
+            "teDeviceResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(cloneSuspect[]))]
         AscomEntitlementHub.ManageDeviceService.updateDeviceResponse updateDevice(AscomEntitlementHub.ManageDeviceService.updateDeviceRequest request);
         
         // CODEGEN: Generating message contract since the operation generatePrebuiltLicense is neither RPC nor document wrapped.
-        [System.ServiceModel.OperationContractAttribute(Action="", ReplyAction="*")]
+        [System.ServiceModel.OperationContractAttribute(Action="urn:v1.fne.webservices.operations.flexnet.com:ManageDeviceServiceInterfaceV1:gene" +
+            "ratePrebuiltLicenseRequest", ReplyAction="urn:v1.fne.webservices.operations.flexnet.com:ManageDeviceServiceInterfaceV1:gene" +
+            "ratePrebuiltLicenseResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(cloneSuspect[]))]
         AscomEntitlementHub.ManageDeviceService.generatePrebuiltLicenseResponse generatePrebuiltLicense(AscomEntitlementHub.ManageDeviceService.generatePrebuiltLicenseRequest request);
         
         // CODEGEN: Generating message contract since the operation getDevicesQuery is neither RPC nor document wrapped.
-        [System.ServiceModel.OperationContractAttribute(Action="", ReplyAction="*")]
+        [System.ServiceModel.OperationContractAttribute(Action="urn:v1.fne.webservices.operations.flexnet.com:ManageDeviceServiceInterfaceV1:getD" +
+            "evicesQueryRequest", ReplyAction="urn:v1.fne.webservices.operations.flexnet.com:ManageDeviceServiceInterfaceV1:getD" +
+            "evicesQueryResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(cloneSuspect[]))]
         AscomEntitlementHub.ManageDeviceService.getDevicesQueryResponse getDevicesQuery(AscomEntitlementHub.ManageDeviceService.getDevicesQueryRequest request);
         
         // CODEGEN: Generating message contract since the operation getDeviceCount is neither RPC nor document wrapped.
-        [System.ServiceModel.OperationContractAttribute(Action="", ReplyAction="*")]
+        [System.ServiceModel.OperationContractAttribute(Action="urn:v1.fne.webservices.operations.flexnet.com:ManageDeviceServiceInterfaceV1:getD" +
+            "eviceCountRequest", ReplyAction="urn:v1.fne.webservices.operations.flexnet.com:ManageDeviceServiceInterfaceV1:getD" +
+            "eviceCountResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(cloneSuspect[]))]
         AscomEntitlementHub.ManageDeviceService.getDeviceCountResponse getDeviceCount(AscomEntitlementHub.ManageDeviceService.getDeviceCountRequest request);
         
         // CODEGEN: Generating message contract since the operation linkAddonLineItems is neither RPC nor document wrapped.
-        [System.ServiceModel.OperationContractAttribute(Action="", ReplyAction="*")]
+        [System.ServiceModel.OperationContractAttribute(Action="urn:v1.fne.webservices.operations.flexnet.com:ManageDeviceServiceInterfaceV1:link" +
+            "AddonLineItemsRequest", ReplyAction="urn:v1.fne.webservices.operations.flexnet.com:ManageDeviceServiceInterfaceV1:link" +
+            "AddonLineItemsResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(cloneSuspect[]))]
         AscomEntitlementHub.ManageDeviceService.linkAddonLineItemsResponse linkAddonLineItems(AscomEntitlementHub.ManageDeviceService.linkAddonLineItemsRequest request);
         
         // CODEGEN: Generating message contract since the operation deleteAddonLineItems is neither RPC nor document wrapped.
-        [System.ServiceModel.OperationContractAttribute(Action="", ReplyAction="*")]
+        [System.ServiceModel.OperationContractAttribute(Action="urn:v1.fne.webservices.operations.flexnet.com:ManageDeviceServiceInterfaceV1:dele" +
+            "teAddonLineItemsRequest", ReplyAction="urn:v1.fne.webservices.operations.flexnet.com:ManageDeviceServiceInterfaceV1:dele" +
+            "teAddonLineItemsResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(cloneSuspect[]))]
         AscomEntitlementHub.ManageDeviceService.deleteAddonLineItemsResponse deleteAddonLineItems(AscomEntitlementHub.ManageDeviceService.deleteAddonLineItemsRequest request);
         
         // CODEGEN: Generating message contract since the operation incrementAddonLineItems is neither RPC nor document wrapped.
-        [System.ServiceModel.OperationContractAttribute(Action="", ReplyAction="*")]
+        [System.ServiceModel.OperationContractAttribute(Action="urn:v1.fne.webservices.operations.flexnet.com:ManageDeviceServiceInterfaceV1:incr" +
+            "ementAddonLineItemsRequest", ReplyAction="urn:v1.fne.webservices.operations.flexnet.com:ManageDeviceServiceInterfaceV1:incr" +
+            "ementAddonLineItemsResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(cloneSuspect[]))]
         AscomEntitlementHub.ManageDeviceService.incrementAddonLineItemsResponse incrementAddonLineItems(AscomEntitlementHub.ManageDeviceService.incrementAddonLineItemsRequest request);
         
         // CODEGEN: Generating message contract since the operation decrementAddonLineItems is neither RPC nor document wrapped.
-        [System.ServiceModel.OperationContractAttribute(Action="", ReplyAction="*")]
+        [System.ServiceModel.OperationContractAttribute(Action="urn:v1.fne.webservices.operations.flexnet.com:ManageDeviceServiceInterfaceV1:decr" +
+            "ementAddonLineItemsRequest", ReplyAction="urn:v1.fne.webservices.operations.flexnet.com:ManageDeviceServiceInterfaceV1:decr" +
+            "ementAddonLineItemsResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(cloneSuspect[]))]
         AscomEntitlementHub.ManageDeviceService.decrementAddonLineItemsResponse decrementAddonLineItems(AscomEntitlementHub.ManageDeviceService.decrementAddonLineItemsRequest request);
         
-        // CODEGEN: Generating message contract since the operation setDeviceStatus is neither RPC nor document wrapped.
-        [System.ServiceModel.OperationContractAttribute(Action="", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(cloneSuspect[]))]
-        AscomEntitlementHub.ManageDeviceService.setDeviceStatusResponse setDeviceStatus(AscomEntitlementHub.ManageDeviceService.setDeviceStatusRequest request);
-        
         // CODEGEN: Generating message contract since the operation generateCapabilityResponse is neither RPC nor document wrapped.
-        [System.ServiceModel.OperationContractAttribute(Action="", ReplyAction="*")]
+        [System.ServiceModel.OperationContractAttribute(Action="urn:v1.fne.webservices.operations.flexnet.com:ManageDeviceServiceInterfaceV1:gene" +
+            "rateCapabilityResponseRequest", ReplyAction="urn:v1.fne.webservices.operations.flexnet.com:ManageDeviceServiceInterfaceV1:gene" +
+            "rateCapabilityResponseResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(cloneSuspect[]))]
         AscomEntitlementHub.ManageDeviceService.generateCapabilityResponseResponse generateCapabilityResponse(AscomEntitlementHub.ManageDeviceService.generateCapabilityResponseRequest request);
         
-        // CODEGEN: Generating message contract since the operation getUsageSummary is neither RPC nor document wrapped.
-        [System.ServiceModel.OperationContractAttribute(Action="", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(cloneSuspect[]))]
-        AscomEntitlementHub.ManageDeviceService.getUsageSummaryResponse getUsageSummary(AscomEntitlementHub.ManageDeviceService.getUsageSummaryRequest request);
-        
-        // CODEGEN: Generating message contract since the operation getUsageSummaryTimes is neither RPC nor document wrapped.
-        [System.ServiceModel.OperationContractAttribute(Action="", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(cloneSuspect[]))]
-        AscomEntitlementHub.ManageDeviceService.getUsageSummaryTimesResponse getUsageSummaryTimes(AscomEntitlementHub.ManageDeviceService.getUsageSummaryTimesRequest request);
-        
-        // CODEGEN: Generating message contract since the operation getUsageHistory is neither RPC nor document wrapped.
-        [System.ServiceModel.OperationContractAttribute(Action="", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(cloneSuspect[]))]
-        AscomEntitlementHub.ManageDeviceService.getUsageHistoryResponse getUsageHistory(AscomEntitlementHub.ManageDeviceService.getUsageHistoryRequest request);
-        
-        // CODEGEN: Generating message contract since the operation deleteUsageHistory is neither RPC nor document wrapped.
-        [System.ServiceModel.OperationContractAttribute(Action="", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(cloneSuspect[]))]
-        AscomEntitlementHub.ManageDeviceService.deleteUsageHistoryResponse deleteUsageHistory(AscomEntitlementHub.ManageDeviceService.deleteUsageHistoryRequest request);
-        
         // CODEGEN: Generating message contract since the operation moveDevice is neither RPC nor document wrapped.
-        [System.ServiceModel.OperationContractAttribute(Action="", ReplyAction="*")]
+        [System.ServiceModel.OperationContractAttribute(Action="urn:v1.fne.webservices.operations.flexnet.com:ManageDeviceServiceInterfaceV1:move" +
+            "DeviceRequest", ReplyAction="urn:v1.fne.webservices.operations.flexnet.com:ManageDeviceServiceInterfaceV1:move" +
+            "DeviceResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(cloneSuspect[]))]
         AscomEntitlementHub.ManageDeviceService.moveDeviceResponse moveDevice(AscomEntitlementHub.ManageDeviceService.moveDeviceRequest request);
         
         // CODEGEN: Generating message contract since the operation returnHost is neither RPC nor document wrapped.
-        [System.ServiceModel.OperationContractAttribute(Action="", ReplyAction="*")]
+        [System.ServiceModel.OperationContractAttribute(Action="urn:v1.fne.webservices.operations.flexnet.com:ManageDeviceServiceInterfaceV1:retu" +
+            "rnHostRequest", ReplyAction="urn:v1.fne.webservices.operations.flexnet.com:ManageDeviceServiceInterfaceV1:retu" +
+            "rnHostResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(cloneSuspect[]))]
         AscomEntitlementHub.ManageDeviceService.returnHostResponse returnHost(AscomEntitlementHub.ManageDeviceService.returnHostRequest request);
         
         // CODEGEN: Generating message contract since the operation obsoleteHost is neither RPC nor document wrapped.
-        [System.ServiceModel.OperationContractAttribute(Action="", ReplyAction="*")]
+        [System.ServiceModel.OperationContractAttribute(Action="urn:v1.fne.webservices.operations.flexnet.com:ManageDeviceServiceInterfaceV1:obso" +
+            "leteHostRequest", ReplyAction="urn:v1.fne.webservices.operations.flexnet.com:ManageDeviceServiceInterfaceV1:obso" +
+            "leteHostResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(cloneSuspect[]))]
         AscomEntitlementHub.ManageDeviceService.obsoleteHostResponse obsoleteHost(AscomEntitlementHub.ManageDeviceService.obsoleteHostRequest request);
         
-        // CODEGEN: Generating message contract since the operation getDeletedSync is neither RPC nor document wrapped.
-        [System.ServiceModel.OperationContractAttribute(Action="", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(cloneSuspect[]))]
-        AscomEntitlementHub.ManageDeviceService.getDeletedSyncResponse getDeletedSync(AscomEntitlementHub.ManageDeviceService.getDeletedSyncRequest request);
-        
-        // CODEGEN: Generating message contract since the operation restoreServedClient is neither RPC nor document wrapped.
-        [System.ServiceModel.OperationContractAttribute(Action="", ReplyAction="*")]
-        [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(cloneSuspect[]))]
-        AscomEntitlementHub.ManageDeviceService.restoreServedClientResponse restoreServedClient(AscomEntitlementHub.ManageDeviceService.restoreServedClientRequest request);
-        
         // CODEGEN: Generating message contract since the operation getAutoProvisionedServer is neither RPC nor document wrapped.
-        [System.ServiceModel.OperationContractAttribute(Action="", ReplyAction="*")]
+        [System.ServiceModel.OperationContractAttribute(Action="urn:v1.fne.webservices.operations.flexnet.com:ManageDeviceServiceInterfaceV1:getA" +
+            "utoProvisionedServerRequest", ReplyAction="urn:v1.fne.webservices.operations.flexnet.com:ManageDeviceServiceInterfaceV1:getA" +
+            "utoProvisionedServerResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(cloneSuspect[]))]
         AscomEntitlementHub.ManageDeviceService.getAutoProvisionedServerResponse1 getAutoProvisionedServer(AscomEntitlementHub.ManageDeviceService.getAutoProvisionedServerRequest1 request);
         
         // CODEGEN: Generating message contract since the operation generateCloneDetectionReport is neither RPC nor document wrapped.
-        [System.ServiceModel.OperationContractAttribute(Action="", ReplyAction="*")]
+        [System.ServiceModel.OperationContractAttribute(Action="urn:v1.fne.webservices.operations.flexnet.com:ManageDeviceServiceInterfaceV1:gene" +
+            "rateCloneDetectionReportRequest", ReplyAction="urn:v1.fne.webservices.operations.flexnet.com:ManageDeviceServiceInterfaceV1:gene" +
+            "rateCloneDetectionReportResponse")]
         [System.ServiceModel.XmlSerializerFormatAttribute(SupportFaults=true)]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(cloneSuspect[]))]
         AscomEntitlementHub.ManageDeviceService.generateCloneDetectionReportResponse1 generateCloneDetectionReport(AscomEntitlementHub.ManageDeviceService.generateCloneDetectionReportRequest1 request);
@@ -183,161 +149,162 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public partial class baseProductDataType : object, System.ComponentModel.INotifyPropertyChanged {
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
+    public partial class deviceDataType : object, System.ComponentModel.INotifyPropertyChanged {
         
-        private string uniqueIdField;
+        private createDeviceIdentifier deviceIdentifierField;
         
-        private productIdentifierType productField;
+        private hostTypeIdentifier hostTypeNameField;
         
-        private licenseModelIdentifierType licenseModelField;
+        private publisherIdentifier publisherIdNameField;
         
-        private attributeDescriptorType[] licenseModelAttributesField;
+        private string descriptionField;
         
-        private System.DateTime startDateField;
+        private channelPartnerDataType[] channelPartnersField;
         
-        private bool startDateFieldSpecified;
+        private attributeDescriptorType[] customAttributesField;
         
-        private bool isPermanentField;
+        private string aliasField;
         
-        private bool isPermanentFieldSpecified;
+        private string userField;
         
-        private DurationType termField;
+        private deployment deploymentField;
         
-        private System.DateTime expirationDateField;
+        private bool deploymentFieldSpecified;
         
-        private bool expirationDateFieldSpecified;
+        private string siteNameField;
         
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public string uniqueId {
+        public createDeviceIdentifier deviceIdentifier {
             get {
-                return this.uniqueIdField;
+                return this.deviceIdentifierField;
             }
             set {
-                this.uniqueIdField = value;
-                this.RaisePropertyChanged("uniqueId");
+                this.deviceIdentifierField = value;
+                this.RaisePropertyChanged("deviceIdentifier");
             }
         }
         
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public productIdentifierType product {
+        public hostTypeIdentifier hostTypeName {
             get {
-                return this.productField;
+                return this.hostTypeNameField;
             }
             set {
-                this.productField = value;
-                this.RaisePropertyChanged("product");
+                this.hostTypeNameField = value;
+                this.RaisePropertyChanged("hostTypeName");
             }
         }
         
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute(Order=2)]
-        public licenseModelIdentifierType licenseModel {
+        public publisherIdentifier publisherIdName {
             get {
-                return this.licenseModelField;
+                return this.publisherIdNameField;
             }
             set {
-                this.licenseModelField = value;
-                this.RaisePropertyChanged("licenseModel");
+                this.publisherIdNameField = value;
+                this.RaisePropertyChanged("publisherIdName");
             }
         }
         
         /// <remarks/>
-        [System.Xml.Serialization.XmlArrayAttribute(Order=3)]
+        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
+        public string description {
+            get {
+                return this.descriptionField;
+            }
+            set {
+                this.descriptionField = value;
+                this.RaisePropertyChanged("description");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlArrayAttribute(Order=4)]
+        [System.Xml.Serialization.XmlArrayItemAttribute("channelPartner", IsNullable=false)]
+        public channelPartnerDataType[] channelPartners {
+            get {
+                return this.channelPartnersField;
+            }
+            set {
+                this.channelPartnersField = value;
+                this.RaisePropertyChanged("channelPartners");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlArrayAttribute(Order=5)]
         [System.Xml.Serialization.XmlArrayItemAttribute("attribute", IsNullable=false)]
-        public attributeDescriptorType[] licenseModelAttributes {
+        public attributeDescriptorType[] customAttributes {
             get {
-                return this.licenseModelAttributesField;
+                return this.customAttributesField;
             }
             set {
-                this.licenseModelAttributesField = value;
-                this.RaisePropertyChanged("licenseModelAttributes");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(DataType="date", Order=4)]
-        public System.DateTime startDate {
-            get {
-                return this.startDateField;
-            }
-            set {
-                this.startDateField = value;
-                this.RaisePropertyChanged("startDate");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool startDateSpecified {
-            get {
-                return this.startDateFieldSpecified;
-            }
-            set {
-                this.startDateFieldSpecified = value;
-                this.RaisePropertyChanged("startDateSpecified");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=5)]
-        public bool isPermanent {
-            get {
-                return this.isPermanentField;
-            }
-            set {
-                this.isPermanentField = value;
-                this.RaisePropertyChanged("isPermanent");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool isPermanentSpecified {
-            get {
-                return this.isPermanentFieldSpecified;
-            }
-            set {
-                this.isPermanentFieldSpecified = value;
-                this.RaisePropertyChanged("isPermanentSpecified");
+                this.customAttributesField = value;
+                this.RaisePropertyChanged("customAttributes");
             }
         }
         
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute(Order=6)]
-        public DurationType term {
+        public string alias {
             get {
-                return this.termField;
+                return this.aliasField;
             }
             set {
-                this.termField = value;
-                this.RaisePropertyChanged("term");
+                this.aliasField = value;
+                this.RaisePropertyChanged("alias");
             }
         }
         
         /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(DataType="date", Order=7)]
-        public System.DateTime expirationDate {
+        [System.Xml.Serialization.XmlElementAttribute(Order=7)]
+        public string user {
             get {
-                return this.expirationDateField;
+                return this.userField;
             }
             set {
-                this.expirationDateField = value;
-                this.RaisePropertyChanged("expirationDate");
+                this.userField = value;
+                this.RaisePropertyChanged("user");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=8)]
+        public deployment deployment {
+            get {
+                return this.deploymentField;
+            }
+            set {
+                this.deploymentField = value;
+                this.RaisePropertyChanged("deployment");
             }
         }
         
         /// <remarks/>
         [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool expirationDateSpecified {
+        public bool deploymentSpecified {
             get {
-                return this.expirationDateFieldSpecified;
+                return this.deploymentFieldSpecified;
             }
             set {
-                this.expirationDateFieldSpecified = value;
-                this.RaisePropertyChanged("expirationDateSpecified");
+                this.deploymentFieldSpecified = value;
+                this.RaisePropertyChanged("deploymentSpecified");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=9)]
+        public string siteName {
+            get {
+                return this.siteNameField;
+            }
+            set {
+                this.siteNameField = value;
+                this.RaisePropertyChanged("siteName");
             }
         }
         
@@ -356,34 +323,91 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public partial class productIdentifierType : object, System.ComponentModel.INotifyPropertyChanged {
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
+    public partial class createDeviceIdentifier : object, System.ComponentModel.INotifyPropertyChanged {
         
-        private string uniqueIdField;
+        private WSDeviceType deviceTypeField;
         
-        private productPKType primaryKeysField;
+        private string deviceIdField;
+        
+        private string[] serverIdsField;
+        
+        private deviceIdTypeType deviceIdTypeField;
+        
+        private bool deviceIdTypeFieldSpecified;
+        
+        private string publisherNameField;
         
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public string uniqueId {
+        public WSDeviceType deviceType {
             get {
-                return this.uniqueIdField;
+                return this.deviceTypeField;
             }
             set {
-                this.uniqueIdField = value;
-                this.RaisePropertyChanged("uniqueId");
+                this.deviceTypeField = value;
+                this.RaisePropertyChanged("deviceType");
             }
         }
         
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public productPKType primaryKeys {
+        public string deviceId {
             get {
-                return this.primaryKeysField;
+                return this.deviceIdField;
             }
             set {
-                this.primaryKeysField = value;
-                this.RaisePropertyChanged("primaryKeys");
+                this.deviceIdField = value;
+                this.RaisePropertyChanged("deviceId");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlArrayAttribute(Order=2)]
+        [System.Xml.Serialization.XmlArrayItemAttribute("serverId", IsNullable=false)]
+        public string[] serverIds {
+            get {
+                return this.serverIdsField;
+            }
+            set {
+                this.serverIdsField = value;
+                this.RaisePropertyChanged("serverIds");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
+        public deviceIdTypeType deviceIdType {
+            get {
+                return this.deviceIdTypeField;
+            }
+            set {
+                this.deviceIdTypeField = value;
+                this.RaisePropertyChanged("deviceIdType");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlIgnoreAttribute()]
+        public bool deviceIdTypeSpecified {
+            get {
+                return this.deviceIdTypeFieldSpecified;
+            }
+            set {
+                this.deviceIdTypeFieldSpecified = value;
+                this.RaisePropertyChanged("deviceIdTypeSpecified");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=4)]
+        public string publisherName {
+            get {
+                return this.publisherNameField;
+            }
+            set {
+                this.publisherNameField = value;
+                this.RaisePropertyChanged("publisherName");
             }
         }
         
@@ -400,47 +424,60 @@ namespace AscomEntitlementHub.ManageDeviceService {
     /// <remarks/>
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
     [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public partial class productPKType : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private string nameField;
-        
-        private string versionField;
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
+    public enum WSDeviceType {
         
         /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public string name {
-            get {
-                return this.nameField;
-            }
-            set {
-                this.nameField = value;
-                this.RaisePropertyChanged("name");
-            }
-        }
+        CLIENT,
         
         /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public string version {
-            get {
-                return this.versionField;
-            }
-            set {
-                this.versionField = value;
-                this.RaisePropertyChanged("version");
-            }
-        }
+        SERVER,
         
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        /// <remarks/>
+        SERVED_CLIENT,
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
+    [System.SerializableAttribute()]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
+    public enum deviceIdTypeType {
         
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
+        /// <remarks/>
+        UNKNOWN,
+        
+        /// <remarks/>
+        STRING,
+        
+        /// <remarks/>
+        ETHERNET,
+        
+        /// <remarks/>
+        FLEXID9,
+        
+        /// <remarks/>
+        FLEXID10,
+        
+        /// <remarks/>
+        VM_UUID,
+        
+        /// <remarks/>
+        INTERNET,
+        
+        /// <remarks/>
+        INTERNET6,
+        
+        /// <remarks/>
+        USER,
+        
+        /// <remarks/>
+        TOLERANT,
+        
+        /// <remarks/>
+        EXTENDED,
+        
+        /// <remarks/>
+        PUBLISHER_DEFINED,
     }
     
     /// <remarks/>
@@ -448,7 +485,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class featureIds : object, System.ComponentModel.INotifyPropertyChanged {
         
         private string featureIdField;
@@ -508,7 +545,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class cloneSuspect : object, System.ComponentModel.INotifyPropertyChanged {
         
         private System.DateTime timeStampField;
@@ -693,25 +730,9 @@ namespace AscomEntitlementHub.ManageDeviceService {
     /// <remarks/>
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
     [System.SerializableAttribute()]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public enum WSDeviceType {
-        
-        /// <remarks/>
-        CLIENT,
-        
-        /// <remarks/>
-        SERVER,
-        
-        /// <remarks/>
-        SERVED_CLIENT,
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class generateCloneDetectionReportResponse : object, System.ComponentModel.INotifyPropertyChanged {
         
         private OpsEmbeddedStatusInfoType statusInfoField;
@@ -758,7 +779,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class OpsEmbeddedStatusInfoType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private OpsEmbeddedStatusType statusField;
@@ -802,7 +823,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     /// <remarks/>
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
     [System.SerializableAttribute()]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public enum OpsEmbeddedStatusType {
         
         /// <remarks/>
@@ -823,7 +844,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class generateCloneDetectionReportRequest : object, System.ComponentModel.INotifyPropertyChanged {
         
         private string[] enterpriseIdsField;
@@ -912,7 +933,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class getAutoProvisionedServerResponse : object, System.ComponentModel.INotifyPropertyChanged {
         
         private OpsEmbeddedStatusInfoType statusInfoField;
@@ -958,7 +979,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class deviceIdentifier : object, System.ComponentModel.INotifyPropertyChanged {
         
         private WSDeviceType deviceTypeField;
@@ -1073,52 +1094,9 @@ namespace AscomEntitlementHub.ManageDeviceService {
     /// <remarks/>
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
     [System.SerializableAttribute()]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public enum deviceIdTypeType {
-        
-        /// <remarks/>
-        UNKNOWN,
-        
-        /// <remarks/>
-        STRING,
-        
-        /// <remarks/>
-        ETHERNET,
-        
-        /// <remarks/>
-        FLEXID9,
-        
-        /// <remarks/>
-        FLEXID10,
-        
-        /// <remarks/>
-        VM_UUID,
-        
-        /// <remarks/>
-        INTERNET,
-        
-        /// <remarks/>
-        INTERNET6,
-        
-        /// <remarks/>
-        USER,
-        
-        /// <remarks/>
-        TOLERANT,
-        
-        /// <remarks/>
-        EXTENDED,
-        
-        /// <remarks/>
-        PUBLISHER_DEFINED,
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class getAutoProvisionedServerRequest : object, System.ComponentModel.INotifyPropertyChanged {
         
         private string orgNameField;
@@ -1150,664 +1128,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public partial class failedRestoreServedClientDataType : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private string reasonField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public string reason {
-            get {
-                return this.reasonField;
-            }
-            set {
-                this.reasonField = value;
-                this.RaisePropertyChanged("reason");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public partial class restoreServedClientResponseType : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private OpsEmbeddedStatusInfoType statusInfoField;
-        
-        private failedRestoreServedClientDataType failedDataField;
-        
-        private byte[][] responseDataField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public OpsEmbeddedStatusInfoType statusInfo {
-            get {
-                return this.statusInfoField;
-            }
-            set {
-                this.statusInfoField = value;
-                this.RaisePropertyChanged("statusInfo");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public failedRestoreServedClientDataType failedData {
-            get {
-                return this.failedDataField;
-            }
-            set {
-                this.failedDataField = value;
-                this.RaisePropertyChanged("failedData");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlArrayAttribute(Order=2)]
-        [System.Xml.Serialization.XmlArrayItemAttribute("servedClientResponse", DataType="base64Binary", IsNullable=false)]
-        public byte[][] responseData {
-            get {
-                return this.responseDataField;
-            }
-            set {
-                this.responseDataField = value;
-                this.RaisePropertyChanged("responseData");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public partial class restoreServedClientRequestType : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private string servedClientHostIdField;
-        
-        private deviceIdTypeType servedClientIdTypeField;
-        
-        private string newHostIDField;
-        
-        private deviceIdTypeType[] serverHostIdTypesField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public string servedClientHostId {
-            get {
-                return this.servedClientHostIdField;
-            }
-            set {
-                this.servedClientHostIdField = value;
-                this.RaisePropertyChanged("servedClientHostId");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public deviceIdTypeType servedClientIdType {
-            get {
-                return this.servedClientIdTypeField;
-            }
-            set {
-                this.servedClientIdTypeField = value;
-                this.RaisePropertyChanged("servedClientIdType");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=2)]
-        public string newHostID {
-            get {
-                return this.newHostIDField;
-            }
-            set {
-                this.newHostIDField = value;
-                this.RaisePropertyChanged("newHostID");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute("serverHostIdTypes", Order=3)]
-        public deviceIdTypeType[] serverHostIdTypes {
-            get {
-                return this.serverHostIdTypesField;
-            }
-            set {
-                this.serverHostIdTypesField = value;
-                this.RaisePropertyChanged("serverHostIdTypes");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public partial class deletedSyncDataType : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private deviceIdentifier serverIdentifierField;
-        
-        private System.DateTime startTimeField;
-        
-        private System.DateTime endTimeField;
-        
-        private string countField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public deviceIdentifier serverIdentifier {
-            get {
-                return this.serverIdentifierField;
-            }
-            set {
-                this.serverIdentifierField = value;
-                this.RaisePropertyChanged("serverIdentifier");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public System.DateTime startTime {
-            get {
-                return this.startTimeField;
-            }
-            set {
-                this.startTimeField = value;
-                this.RaisePropertyChanged("startTime");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=2)]
-        public System.DateTime endTime {
-            get {
-                return this.endTimeField;
-            }
-            set {
-                this.endTimeField = value;
-                this.RaisePropertyChanged("endTime");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(DataType="integer", Order=3)]
-        public string count {
-            get {
-                return this.countField;
-            }
-            set {
-                this.countField = value;
-                this.RaisePropertyChanged("count");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public partial class failedGetDeletedSyncDataType : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private string reasonField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public string reason {
-            get {
-                return this.reasonField;
-            }
-            set {
-                this.reasonField = value;
-                this.RaisePropertyChanged("reason");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public partial class getDeletedSyncResponseType : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private OpsEmbeddedStatusInfoType statusInfoField;
-        
-        private failedGetDeletedSyncDataType failedDataField;
-        
-        private deletedSyncDataType[] responseDataField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public OpsEmbeddedStatusInfoType statusInfo {
-            get {
-                return this.statusInfoField;
-            }
-            set {
-                this.statusInfoField = value;
-                this.RaisePropertyChanged("statusInfo");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public failedGetDeletedSyncDataType failedData {
-            get {
-                return this.failedDataField;
-            }
-            set {
-                this.failedDataField = value;
-                this.RaisePropertyChanged("failedData");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlArrayAttribute(Order=2)]
-        [System.Xml.Serialization.XmlArrayItemAttribute("deletedSync", IsNullable=false)]
-        public deletedSyncDataType[] responseData {
-            get {
-                return this.responseDataField;
-            }
-            set {
-                this.responseDataField = value;
-                this.RaisePropertyChanged("responseData");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public partial class getDeletedSyncParametersType : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private DateTimeQueryType startTimeField;
-        
-        private DateTimeQueryType endTimeField;
-        
-        private ExternalIdQueryType serverUniqueIdField;
-        
-        private SimpleQueryType serverIdField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public DateTimeQueryType startTime {
-            get {
-                return this.startTimeField;
-            }
-            set {
-                this.startTimeField = value;
-                this.RaisePropertyChanged("startTime");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public DateTimeQueryType endTime {
-            get {
-                return this.endTimeField;
-            }
-            set {
-                this.endTimeField = value;
-                this.RaisePropertyChanged("endTime");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=2)]
-        public ExternalIdQueryType serverUniqueId {
-            get {
-                return this.serverUniqueIdField;
-            }
-            set {
-                this.serverUniqueIdField = value;
-                this.RaisePropertyChanged("serverUniqueId");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
-        public SimpleQueryType serverId {
-            get {
-                return this.serverIdField;
-            }
-            set {
-                this.serverIdField = value;
-                this.RaisePropertyChanged("serverId");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public partial class DateTimeQueryType : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private System.DateTime valueField;
-        
-        private datedSearchType searchTypeField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public System.DateTime value {
-            get {
-                return this.valueField;
-            }
-            set {
-                this.valueField = value;
-                this.RaisePropertyChanged("value");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public datedSearchType searchType {
-            get {
-                return this.searchTypeField;
-            }
-            set {
-                this.searchTypeField = value;
-                this.RaisePropertyChanged("searchType");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public enum datedSearchType {
-        
-        /// <remarks/>
-        BEFORE,
-        
-        /// <remarks/>
-        AFTER,
-        
-        /// <remarks/>
-        ON,
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public partial class ExternalIdQueryType : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private string valueField;
-        
-        private externalIdSearchType searchTypeField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public string value {
-            get {
-                return this.valueField;
-            }
-            set {
-                this.valueField = value;
-                this.RaisePropertyChanged("value");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public externalIdSearchType searchType {
-            get {
-                return this.searchTypeField;
-            }
-            set {
-                this.searchTypeField = value;
-                this.RaisePropertyChanged("searchType");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public enum externalIdSearchType {
-        
-        /// <remarks/>
-        EQUALS,
-        
-        /// <remarks/>
-        NOT_EQUALS,
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public partial class SimpleQueryType : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private string valueField;
-        
-        private simpleSearchType searchTypeField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public string value {
-            get {
-                return this.valueField;
-            }
-            set {
-                this.valueField = value;
-                this.RaisePropertyChanged("value");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public simpleSearchType searchType {
-            get {
-                return this.searchTypeField;
-            }
-            set {
-                this.searchTypeField = value;
-                this.RaisePropertyChanged("searchType");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public enum simpleSearchType {
-        
-        /// <remarks/>
-        STARTS_WITH,
-        
-        /// <remarks/>
-        CONTAINS,
-        
-        /// <remarks/>
-        ENDS_WITH,
-        
-        /// <remarks/>
-        EQUALS,
-        
-        /// <remarks/>
-        NOT_EQUALS,
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public partial class getDeletedSyncRequestType : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private getDeletedSyncParametersType queryParamsField;
-        
-        private string pageNumberField;
-        
-        private string batchSizeField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public getDeletedSyncParametersType queryParams {
-            get {
-                return this.queryParamsField;
-            }
-            set {
-                this.queryParamsField = value;
-                this.RaisePropertyChanged("queryParams");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(DataType="integer", IsNullable=true, Order=1)]
-        public string pageNumber {
-            get {
-                return this.pageNumberField;
-            }
-            set {
-                this.pageNumberField = value;
-                this.RaisePropertyChanged("pageNumber");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(DataType="integer", IsNullable=true, Order=2)]
-        public string batchSize {
-            get {
-                return this.batchSizeField;
-            }
-            set {
-                this.batchSizeField = value;
-                this.RaisePropertyChanged("batchSize");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class failedObsoleteHostDataType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private deviceIdentifier hostIdentifierField;
@@ -1853,7 +1174,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class obsoleteHostResponseType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private OpsEmbeddedStatusInfoType statusInfoField;
@@ -1900,7 +1221,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class obsoleteHostType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private deviceIdentifier hostIdentifierField;
@@ -1932,7 +1253,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class failedReturnHostDataType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private deviceIdentifier hostIdentifierField;
@@ -1978,7 +1299,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class returnHostResponseType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private OpsEmbeddedStatusInfoType statusInfoField;
@@ -2025,7 +1346,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class returnHostType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private deviceIdentifier hostIdentifierField;
@@ -2071,7 +1392,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class failedMoveDeviceDataType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private deviceIdentifier deviceIdentifierField;
@@ -2117,7 +1438,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class moveDeviceResponseType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private OpsEmbeddedStatusInfoType statusInfoField;
@@ -2164,7 +1485,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class moveDeviceRequestType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private deviceIdentifier[] sourceDevicesField;
@@ -2253,2199 +1574,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public partial class failedDeleteUsageHistoryDataType : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private string reasonField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public string reason {
-            get {
-                return this.reasonField;
-            }
-            set {
-                this.reasonField = value;
-                this.RaisePropertyChanged("reason");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public partial class deleteUsageHistoryResponseType : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private OpsEmbeddedStatusInfoType statusInfoField;
-        
-        private failedDeleteUsageHistoryDataType failedDataField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public OpsEmbeddedStatusInfoType statusInfo {
-            get {
-                return this.statusInfoField;
-            }
-            set {
-                this.statusInfoField = value;
-                this.RaisePropertyChanged("statusInfo");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public failedDeleteUsageHistoryDataType failedData {
-            get {
-                return this.failedDataField;
-            }
-            set {
-                this.failedDataField = value;
-                this.RaisePropertyChanged("failedData");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public partial class deleteUsageHistoryRequestType : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private System.DateTime beforeUpdateTimeField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public System.DateTime beforeUpdateTime {
-            get {
-                return this.beforeUpdateTimeField;
-            }
-            set {
-                this.beforeUpdateTimeField = value;
-                this.RaisePropertyChanged("beforeUpdateTime");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public partial class usageHistoryDataType : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private System.DateTime updateTimeField;
-        
-        private deviceIdentifier serverIdentifierField;
-        
-        private deviceIdentifier deviceIdentifierField;
-        
-        private string aliasField;
-        
-        private hostTypeIdentifier hostTypeNameField;
-        
-        private deviceServedStatusType deviceServedStatusField;
-        
-        private bool deviceServedStatusFieldSpecified;
-        
-        private featureDataDataType[] featureDataField;
-        
-        private machineTypeType machineTypeField;
-        
-        private bool machineTypeFieldSpecified;
-        
-        private string vmNameField;
-        
-        private dictionaryEntry[] vmInfoField;
-        
-        private dictionaryEntry[] vendorDictionaryField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public System.DateTime updateTime {
-            get {
-                return this.updateTimeField;
-            }
-            set {
-                this.updateTimeField = value;
-                this.RaisePropertyChanged("updateTime");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public deviceIdentifier serverIdentifier {
-            get {
-                return this.serverIdentifierField;
-            }
-            set {
-                this.serverIdentifierField = value;
-                this.RaisePropertyChanged("serverIdentifier");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=2)]
-        public deviceIdentifier deviceIdentifier {
-            get {
-                return this.deviceIdentifierField;
-            }
-            set {
-                this.deviceIdentifierField = value;
-                this.RaisePropertyChanged("deviceIdentifier");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
-        public string alias {
-            get {
-                return this.aliasField;
-            }
-            set {
-                this.aliasField = value;
-                this.RaisePropertyChanged("alias");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=4)]
-        public hostTypeIdentifier hostTypeName {
-            get {
-                return this.hostTypeNameField;
-            }
-            set {
-                this.hostTypeNameField = value;
-                this.RaisePropertyChanged("hostTypeName");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=5)]
-        public deviceServedStatusType deviceServedStatus {
-            get {
-                return this.deviceServedStatusField;
-            }
-            set {
-                this.deviceServedStatusField = value;
-                this.RaisePropertyChanged("deviceServedStatus");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool deviceServedStatusSpecified {
-            get {
-                return this.deviceServedStatusFieldSpecified;
-            }
-            set {
-                this.deviceServedStatusFieldSpecified = value;
-                this.RaisePropertyChanged("deviceServedStatusSpecified");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute("featureData", Order=6)]
-        public featureDataDataType[] featureData {
-            get {
-                return this.featureDataField;
-            }
-            set {
-                this.featureDataField = value;
-                this.RaisePropertyChanged("featureData");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=7)]
-        public machineTypeType machineType {
-            get {
-                return this.machineTypeField;
-            }
-            set {
-                this.machineTypeField = value;
-                this.RaisePropertyChanged("machineType");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool machineTypeSpecified {
-            get {
-                return this.machineTypeFieldSpecified;
-            }
-            set {
-                this.machineTypeFieldSpecified = value;
-                this.RaisePropertyChanged("machineTypeSpecified");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=8)]
-        public string vmName {
-            get {
-                return this.vmNameField;
-            }
-            set {
-                this.vmNameField = value;
-                this.RaisePropertyChanged("vmName");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlArrayAttribute(Order=9)]
-        [System.Xml.Serialization.XmlArrayItemAttribute("entry", IsNullable=false)]
-        public dictionaryEntry[] vmInfo {
-            get {
-                return this.vmInfoField;
-            }
-            set {
-                this.vmInfoField = value;
-                this.RaisePropertyChanged("vmInfo");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlArrayAttribute(Order=10)]
-        [System.Xml.Serialization.XmlArrayItemAttribute("entry", IsNullable=false)]
-        public dictionaryEntry[] vendorDictionary {
-            get {
-                return this.vendorDictionaryField;
-            }
-            set {
-                this.vendorDictionaryField = value;
-                this.RaisePropertyChanged("vendorDictionary");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public partial class hostTypeIdentifier : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private string nameField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public string name {
-            get {
-                return this.nameField;
-            }
-            set {
-                this.nameField = value;
-                this.RaisePropertyChanged("name");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public enum deviceServedStatusType {
-        
-        /// <remarks/>
-        NORMAL,
-        
-        /// <remarks/>
-        RETURNED,
-        
-        /// <remarks/>
-        EXPIRED,
-        
-        /// <remarks/>
-        DROPPED,
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public partial class featureDataDataType : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private string nameField;
-        
-        private string versionField;
-        
-        private string countField;
-        
-        private string overageField;
-        
-        private System.DateTime expirationField;
-        
-        private bool expirationFieldSpecified;
-        
-        private string lineItemUniqueIdField;
-        
-        private string lineItemActivationIdField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public string name {
-            get {
-                return this.nameField;
-            }
-            set {
-                this.nameField = value;
-                this.RaisePropertyChanged("name");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public string version {
-            get {
-                return this.versionField;
-            }
-            set {
-                this.versionField = value;
-                this.RaisePropertyChanged("version");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(DataType="integer", Order=2)]
-        public string count {
-            get {
-                return this.countField;
-            }
-            set {
-                this.countField = value;
-                this.RaisePropertyChanged("count");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(DataType="integer", Order=3)]
-        public string overage {
-            get {
-                return this.overageField;
-            }
-            set {
-                this.overageField = value;
-                this.RaisePropertyChanged("overage");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=4)]
-        public System.DateTime expiration {
-            get {
-                return this.expirationField;
-            }
-            set {
-                this.expirationField = value;
-                this.RaisePropertyChanged("expiration");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool expirationSpecified {
-            get {
-                return this.expirationFieldSpecified;
-            }
-            set {
-                this.expirationFieldSpecified = value;
-                this.RaisePropertyChanged("expirationSpecified");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=5)]
-        public string lineItemUniqueId {
-            get {
-                return this.lineItemUniqueIdField;
-            }
-            set {
-                this.lineItemUniqueIdField = value;
-                this.RaisePropertyChanged("lineItemUniqueId");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=6)]
-        public string lineItemActivationId {
-            get {
-                return this.lineItemActivationIdField;
-            }
-            set {
-                this.lineItemActivationIdField = value;
-                this.RaisePropertyChanged("lineItemActivationId");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public enum machineTypeType {
-        
-        /// <remarks/>
-        UNKNOWN,
-        
-        /// <remarks/>
-        PHYSICAL,
-        
-        /// <remarks/>
-        VIRTUAL,
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public partial class dictionaryEntry : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private string nameField;
-        
-        private string stringValueField;
-        
-        private string numberValueField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public string name {
-            get {
-                return this.nameField;
-            }
-            set {
-                this.nameField = value;
-                this.RaisePropertyChanged("name");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public string stringValue {
-            get {
-                return this.stringValueField;
-            }
-            set {
-                this.stringValueField = value;
-                this.RaisePropertyChanged("stringValue");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(DataType="integer", Order=2)]
-        public string numberValue {
-            get {
-                return this.numberValueField;
-            }
-            set {
-                this.numberValueField = value;
-                this.RaisePropertyChanged("numberValue");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public partial class failedGetUsageHistoryDataType : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private string reasonField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public string reason {
-            get {
-                return this.reasonField;
-            }
-            set {
-                this.reasonField = value;
-                this.RaisePropertyChanged("reason");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public partial class getUsageHistoryResponseType : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private OpsEmbeddedStatusInfoType statusInfoField;
-        
-        private failedGetUsageHistoryDataType failedDataField;
-        
-        private usageHistoryDataType[] responseDataField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public OpsEmbeddedStatusInfoType statusInfo {
-            get {
-                return this.statusInfoField;
-            }
-            set {
-                this.statusInfoField = value;
-                this.RaisePropertyChanged("statusInfo");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public failedGetUsageHistoryDataType failedData {
-            get {
-                return this.failedDataField;
-            }
-            set {
-                this.failedDataField = value;
-                this.RaisePropertyChanged("failedData");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlArrayAttribute(Order=2)]
-        [System.Xml.Serialization.XmlArrayItemAttribute("deviceUpdate", IsNullable=false)]
-        public usageHistoryDataType[] responseData {
-            get {
-                return this.responseDataField;
-            }
-            set {
-                this.responseDataField = value;
-                this.RaisePropertyChanged("responseData");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public partial class getUsageHistoryConfigType : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private bool serverField;
-        
-        private bool serverFieldSpecified;
-        
-        private bool featuresField;
-        
-        private bool featuresFieldSpecified;
-        
-        private bool machineTypeField;
-        
-        private bool machineTypeFieldSpecified;
-        
-        private bool vmDetailsField;
-        
-        private bool vmDetailsFieldSpecified;
-        
-        private bool vmInfoField;
-        
-        private bool vmInfoFieldSpecified;
-        
-        private bool vendorDictionaryField;
-        
-        private bool vendorDictionaryFieldSpecified;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public bool server {
-            get {
-                return this.serverField;
-            }
-            set {
-                this.serverField = value;
-                this.RaisePropertyChanged("server");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool serverSpecified {
-            get {
-                return this.serverFieldSpecified;
-            }
-            set {
-                this.serverFieldSpecified = value;
-                this.RaisePropertyChanged("serverSpecified");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public bool features {
-            get {
-                return this.featuresField;
-            }
-            set {
-                this.featuresField = value;
-                this.RaisePropertyChanged("features");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool featuresSpecified {
-            get {
-                return this.featuresFieldSpecified;
-            }
-            set {
-                this.featuresFieldSpecified = value;
-                this.RaisePropertyChanged("featuresSpecified");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=2)]
-        public bool machineType {
-            get {
-                return this.machineTypeField;
-            }
-            set {
-                this.machineTypeField = value;
-                this.RaisePropertyChanged("machineType");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool machineTypeSpecified {
-            get {
-                return this.machineTypeFieldSpecified;
-            }
-            set {
-                this.machineTypeFieldSpecified = value;
-                this.RaisePropertyChanged("machineTypeSpecified");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
-        public bool vmDetails {
-            get {
-                return this.vmDetailsField;
-            }
-            set {
-                this.vmDetailsField = value;
-                this.RaisePropertyChanged("vmDetails");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool vmDetailsSpecified {
-            get {
-                return this.vmDetailsFieldSpecified;
-            }
-            set {
-                this.vmDetailsFieldSpecified = value;
-                this.RaisePropertyChanged("vmDetailsSpecified");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=4)]
-        public bool vmInfo {
-            get {
-                return this.vmInfoField;
-            }
-            set {
-                this.vmInfoField = value;
-                this.RaisePropertyChanged("vmInfo");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool vmInfoSpecified {
-            get {
-                return this.vmInfoFieldSpecified;
-            }
-            set {
-                this.vmInfoFieldSpecified = value;
-                this.RaisePropertyChanged("vmInfoSpecified");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=5)]
-        public bool vendorDictionary {
-            get {
-                return this.vendorDictionaryField;
-            }
-            set {
-                this.vendorDictionaryField = value;
-                this.RaisePropertyChanged("vendorDictionary");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool vendorDictionarySpecified {
-            get {
-                return this.vendorDictionaryFieldSpecified;
-            }
-            set {
-                this.vendorDictionaryFieldSpecified = value;
-                this.RaisePropertyChanged("vendorDictionarySpecified");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public partial class getUsageHistoryParametersType : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private DateTimeQueryType updateTimeField;
-        
-        private ExternalIdQueryType serverUniqueIdField;
-        
-        private SimpleQueryType serverIdField;
-        
-        private ExternalIdQueryType deviceUniqueIdField;
-        
-        private SimpleQueryType deviceIdField;
-        
-        private SimpleQueryType aliasField;
-        
-        private SimpleQueryType hostTypeNameField;
-        
-        private SimpleQueryType featureNameField;
-        
-        private SimpleQueryType featureVersionField;
-        
-        private NumberQueryType featureCountField;
-        
-        private NumberQueryType featureOverageField;
-        
-        private DeviceMachineTypeQueryType machineTypeField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public DateTimeQueryType updateTime {
-            get {
-                return this.updateTimeField;
-            }
-            set {
-                this.updateTimeField = value;
-                this.RaisePropertyChanged("updateTime");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public ExternalIdQueryType serverUniqueId {
-            get {
-                return this.serverUniqueIdField;
-            }
-            set {
-                this.serverUniqueIdField = value;
-                this.RaisePropertyChanged("serverUniqueId");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=2)]
-        public SimpleQueryType serverId {
-            get {
-                return this.serverIdField;
-            }
-            set {
-                this.serverIdField = value;
-                this.RaisePropertyChanged("serverId");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
-        public ExternalIdQueryType deviceUniqueId {
-            get {
-                return this.deviceUniqueIdField;
-            }
-            set {
-                this.deviceUniqueIdField = value;
-                this.RaisePropertyChanged("deviceUniqueId");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=4)]
-        public SimpleQueryType deviceId {
-            get {
-                return this.deviceIdField;
-            }
-            set {
-                this.deviceIdField = value;
-                this.RaisePropertyChanged("deviceId");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=5)]
-        public SimpleQueryType alias {
-            get {
-                return this.aliasField;
-            }
-            set {
-                this.aliasField = value;
-                this.RaisePropertyChanged("alias");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=6)]
-        public SimpleQueryType hostTypeName {
-            get {
-                return this.hostTypeNameField;
-            }
-            set {
-                this.hostTypeNameField = value;
-                this.RaisePropertyChanged("hostTypeName");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=7)]
-        public SimpleQueryType featureName {
-            get {
-                return this.featureNameField;
-            }
-            set {
-                this.featureNameField = value;
-                this.RaisePropertyChanged("featureName");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=8)]
-        public SimpleQueryType featureVersion {
-            get {
-                return this.featureVersionField;
-            }
-            set {
-                this.featureVersionField = value;
-                this.RaisePropertyChanged("featureVersion");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=9)]
-        public NumberQueryType featureCount {
-            get {
-                return this.featureCountField;
-            }
-            set {
-                this.featureCountField = value;
-                this.RaisePropertyChanged("featureCount");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=10)]
-        public NumberQueryType featureOverage {
-            get {
-                return this.featureOverageField;
-            }
-            set {
-                this.featureOverageField = value;
-                this.RaisePropertyChanged("featureOverage");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=11)]
-        public DeviceMachineTypeQueryType machineType {
-            get {
-                return this.machineTypeField;
-            }
-            set {
-                this.machineTypeField = value;
-                this.RaisePropertyChanged("machineType");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public partial class NumberQueryType : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private string valueField;
-        
-        private numberSearchType searchTypeField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(DataType="integer", Order=0)]
-        public string value {
-            get {
-                return this.valueField;
-            }
-            set {
-                this.valueField = value;
-                this.RaisePropertyChanged("value");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public numberSearchType searchType {
-            get {
-                return this.searchTypeField;
-            }
-            set {
-                this.searchTypeField = value;
-                this.RaisePropertyChanged("searchType");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public enum numberSearchType {
-        
-        /// <remarks/>
-        GREATER_THAN,
-        
-        /// <remarks/>
-        GREATER_THAN_EQUALS,
-        
-        /// <remarks/>
-        LESS_THAN,
-        
-        /// <remarks/>
-        LESS_THAN_EQUALS,
-        
-        /// <remarks/>
-        EQUALS,
-        
-        /// <remarks/>
-        NOT_EQUALS,
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public partial class DeviceMachineTypeQueryType : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private machineTypeType valueField;
-        
-        private enumSearchType searchTypeField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public machineTypeType value {
-            get {
-                return this.valueField;
-            }
-            set {
-                this.valueField = value;
-                this.RaisePropertyChanged("value");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public enumSearchType searchType {
-            get {
-                return this.searchTypeField;
-            }
-            set {
-                this.searchTypeField = value;
-                this.RaisePropertyChanged("searchType");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public enum enumSearchType {
-        
-        /// <remarks/>
-        EQUALS,
-        
-        /// <remarks/>
-        NOT_EQUALS,
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public partial class getUsageHistoryRequestType : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private getUsageHistoryParametersType queryParamsField;
-        
-        private getUsageHistoryConfigType queryConfigField;
-        
-        private string pageNumberField;
-        
-        private string batchSizeField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public getUsageHistoryParametersType queryParams {
-            get {
-                return this.queryParamsField;
-            }
-            set {
-                this.queryParamsField = value;
-                this.RaisePropertyChanged("queryParams");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public getUsageHistoryConfigType queryConfig {
-            get {
-                return this.queryConfigField;
-            }
-            set {
-                this.queryConfigField = value;
-                this.RaisePropertyChanged("queryConfig");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(DataType="integer", IsNullable=true, Order=2)]
-        public string pageNumber {
-            get {
-                return this.pageNumberField;
-            }
-            set {
-                this.pageNumberField = value;
-                this.RaisePropertyChanged("pageNumber");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(DataType="integer", IsNullable=true, Order=3)]
-        public string batchSize {
-            get {
-                return this.batchSizeField;
-            }
-            set {
-                this.batchSizeField = value;
-                this.RaisePropertyChanged("batchSize");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public partial class usageSummaryTimesDataType : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private string summaryTimeIdField;
-        
-        private System.DateTime summaryTimeField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public string summaryTimeId {
-            get {
-                return this.summaryTimeIdField;
-            }
-            set {
-                this.summaryTimeIdField = value;
-                this.RaisePropertyChanged("summaryTimeId");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public System.DateTime summaryTime {
-            get {
-                return this.summaryTimeField;
-            }
-            set {
-                this.summaryTimeField = value;
-                this.RaisePropertyChanged("summaryTime");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public partial class failedGetUsageSummaryTimesDataType : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private string reasonField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public string reason {
-            get {
-                return this.reasonField;
-            }
-            set {
-                this.reasonField = value;
-                this.RaisePropertyChanged("reason");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public partial class getUsageSummaryTimesResponseType : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private OpsEmbeddedStatusInfoType statusInfoField;
-        
-        private failedGetUsageSummaryTimesDataType failedDataField;
-        
-        private usageSummaryTimesDataType[] responseDataField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public OpsEmbeddedStatusInfoType statusInfo {
-            get {
-                return this.statusInfoField;
-            }
-            set {
-                this.statusInfoField = value;
-                this.RaisePropertyChanged("statusInfo");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public failedGetUsageSummaryTimesDataType failedData {
-            get {
-                return this.failedDataField;
-            }
-            set {
-                this.failedDataField = value;
-                this.RaisePropertyChanged("failedData");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlArrayAttribute(Order=2)]
-        [System.Xml.Serialization.XmlArrayItemAttribute("usageSummaryTime", IsNullable=false)]
-        public usageSummaryTimesDataType[] responseData {
-            get {
-                return this.responseDataField;
-            }
-            set {
-                this.responseDataField = value;
-                this.RaisePropertyChanged("responseData");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public partial class getUsageSummaryTimesRequestType : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private string pageNumberField;
-        
-        private string batchSizeField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(DataType="integer", IsNullable=true, Order=0)]
-        public string pageNumber {
-            get {
-                return this.pageNumberField;
-            }
-            set {
-                this.pageNumberField = value;
-                this.RaisePropertyChanged("pageNumber");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(DataType="integer", IsNullable=true, Order=1)]
-        public string batchSize {
-            get {
-                return this.batchSizeField;
-            }
-            set {
-                this.batchSizeField = value;
-                this.RaisePropertyChanged("batchSize");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public partial class usageSummaryDataType : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private string summaryTimeUniqueIdField;
-        
-        private System.DateTime summaryTimeField;
-        
-        private bool summaryTimeFieldSpecified;
-        
-        private deviceIdentifier serverField;
-        
-        private string serverAliasField;
-        
-        private System.DateTime serverLastSyncTimeField;
-        
-        private bool serverLastSyncTimeFieldSpecified;
-        
-        private string entitlementUniqueIdField;
-        
-        private string entitlementIdField;
-        
-        private string activationUniqueIdField;
-        
-        private string activationIdField;
-        
-        private string featureUniqueIdField;
-        
-        private string featureNameField;
-        
-        private string featureVersionField;
-        
-        private string orderedCountField;
-        
-        private string usedCountField;
-        
-        private string provisionedCountField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public string summaryTimeUniqueId {
-            get {
-                return this.summaryTimeUniqueIdField;
-            }
-            set {
-                this.summaryTimeUniqueIdField = value;
-                this.RaisePropertyChanged("summaryTimeUniqueId");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public System.DateTime summaryTime {
-            get {
-                return this.summaryTimeField;
-            }
-            set {
-                this.summaryTimeField = value;
-                this.RaisePropertyChanged("summaryTime");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool summaryTimeSpecified {
-            get {
-                return this.summaryTimeFieldSpecified;
-            }
-            set {
-                this.summaryTimeFieldSpecified = value;
-                this.RaisePropertyChanged("summaryTimeSpecified");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=2)]
-        public deviceIdentifier server {
-            get {
-                return this.serverField;
-            }
-            set {
-                this.serverField = value;
-                this.RaisePropertyChanged("server");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
-        public string serverAlias {
-            get {
-                return this.serverAliasField;
-            }
-            set {
-                this.serverAliasField = value;
-                this.RaisePropertyChanged("serverAlias");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=4)]
-        public System.DateTime serverLastSyncTime {
-            get {
-                return this.serverLastSyncTimeField;
-            }
-            set {
-                this.serverLastSyncTimeField = value;
-                this.RaisePropertyChanged("serverLastSyncTime");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool serverLastSyncTimeSpecified {
-            get {
-                return this.serverLastSyncTimeFieldSpecified;
-            }
-            set {
-                this.serverLastSyncTimeFieldSpecified = value;
-                this.RaisePropertyChanged("serverLastSyncTimeSpecified");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=5)]
-        public string entitlementUniqueId {
-            get {
-                return this.entitlementUniqueIdField;
-            }
-            set {
-                this.entitlementUniqueIdField = value;
-                this.RaisePropertyChanged("entitlementUniqueId");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=6)]
-        public string entitlementId {
-            get {
-                return this.entitlementIdField;
-            }
-            set {
-                this.entitlementIdField = value;
-                this.RaisePropertyChanged("entitlementId");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=7)]
-        public string activationUniqueId {
-            get {
-                return this.activationUniqueIdField;
-            }
-            set {
-                this.activationUniqueIdField = value;
-                this.RaisePropertyChanged("activationUniqueId");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=8)]
-        public string activationId {
-            get {
-                return this.activationIdField;
-            }
-            set {
-                this.activationIdField = value;
-                this.RaisePropertyChanged("activationId");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=9)]
-        public string featureUniqueId {
-            get {
-                return this.featureUniqueIdField;
-            }
-            set {
-                this.featureUniqueIdField = value;
-                this.RaisePropertyChanged("featureUniqueId");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=10)]
-        public string featureName {
-            get {
-                return this.featureNameField;
-            }
-            set {
-                this.featureNameField = value;
-                this.RaisePropertyChanged("featureName");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=11)]
-        public string featureVersion {
-            get {
-                return this.featureVersionField;
-            }
-            set {
-                this.featureVersionField = value;
-                this.RaisePropertyChanged("featureVersion");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(DataType="integer", Order=12)]
-        public string orderedCount {
-            get {
-                return this.orderedCountField;
-            }
-            set {
-                this.orderedCountField = value;
-                this.RaisePropertyChanged("orderedCount");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(DataType="integer", Order=13)]
-        public string usedCount {
-            get {
-                return this.usedCountField;
-            }
-            set {
-                this.usedCountField = value;
-                this.RaisePropertyChanged("usedCount");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(DataType="integer", Order=14)]
-        public string provisionedCount {
-            get {
-                return this.provisionedCountField;
-            }
-            set {
-                this.provisionedCountField = value;
-                this.RaisePropertyChanged("provisionedCount");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public partial class failedGetUsageSummaryDataType : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private string reasonField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public string reason {
-            get {
-                return this.reasonField;
-            }
-            set {
-                this.reasonField = value;
-                this.RaisePropertyChanged("reason");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public partial class getUsageSummaryResponseType : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private OpsEmbeddedStatusInfoType statusInfoField;
-        
-        private failedGetUsageSummaryDataType failedDataField;
-        
-        private usageSummaryDataType[] responseDataField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public OpsEmbeddedStatusInfoType statusInfo {
-            get {
-                return this.statusInfoField;
-            }
-            set {
-                this.statusInfoField = value;
-                this.RaisePropertyChanged("statusInfo");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public failedGetUsageSummaryDataType failedData {
-            get {
-                return this.failedDataField;
-            }
-            set {
-                this.failedDataField = value;
-                this.RaisePropertyChanged("failedData");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlArrayAttribute(Order=2)]
-        [System.Xml.Serialization.XmlArrayItemAttribute("usageSummary", IsNullable=false)]
-        public usageSummaryDataType[] responseData {
-            get {
-                return this.responseDataField;
-            }
-            set {
-                this.responseDataField = value;
-                this.RaisePropertyChanged("responseData");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public partial class getUsageSummaryParametersType : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private ExternalIdQueryType activationUniqueIdField;
-        
-        private SimpleQueryType activationIdField;
-        
-        private ExternalIdQueryType entitlementUniqueIdField;
-        
-        private SimpleQueryType entitlementIdField;
-        
-        private NumberQueryType usedCountField;
-        
-        private NumberQueryType usedExceedsOrderedByField;
-        
-        private NumberQueryType usedExceedsProvisionedByField;
-        
-        private PartnerTierQueryType organizationUnitNameField;
-        
-        private ExternalIdQueryType soldToUniqueIdField;
-        
-        private ExternalIdQueryType orderableUniqueIdField;
-        
-        private SimpleQueryType orderableNameField;
-        
-        private SimpleQueryType orderableVersionField;
-        
-        private ExternalIdQueryType serverUniqueIdField;
-        
-        private SimpleQueryType serverIdField;
-        
-        private SimpleQueryType serverAliasField;
-        
-        private ExternalIdQueryType summaryTimeUniqueIdField;
-        
-        private DateTimeQueryType summaryTimeField;
-        
-        private usageSummaryGroupByType groupByField;
-        
-        private bool groupByFieldSpecified;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public ExternalIdQueryType activationUniqueId {
-            get {
-                return this.activationUniqueIdField;
-            }
-            set {
-                this.activationUniqueIdField = value;
-                this.RaisePropertyChanged("activationUniqueId");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public SimpleQueryType activationId {
-            get {
-                return this.activationIdField;
-            }
-            set {
-                this.activationIdField = value;
-                this.RaisePropertyChanged("activationId");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=2)]
-        public ExternalIdQueryType entitlementUniqueId {
-            get {
-                return this.entitlementUniqueIdField;
-            }
-            set {
-                this.entitlementUniqueIdField = value;
-                this.RaisePropertyChanged("entitlementUniqueId");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
-        public SimpleQueryType entitlementId {
-            get {
-                return this.entitlementIdField;
-            }
-            set {
-                this.entitlementIdField = value;
-                this.RaisePropertyChanged("entitlementId");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=4)]
-        public NumberQueryType usedCount {
-            get {
-                return this.usedCountField;
-            }
-            set {
-                this.usedCountField = value;
-                this.RaisePropertyChanged("usedCount");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=5)]
-        public NumberQueryType usedExceedsOrderedBy {
-            get {
-                return this.usedExceedsOrderedByField;
-            }
-            set {
-                this.usedExceedsOrderedByField = value;
-                this.RaisePropertyChanged("usedExceedsOrderedBy");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=6)]
-        public NumberQueryType usedExceedsProvisionedBy {
-            get {
-                return this.usedExceedsProvisionedByField;
-            }
-            set {
-                this.usedExceedsProvisionedByField = value;
-                this.RaisePropertyChanged("usedExceedsProvisionedBy");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=7)]
-        public PartnerTierQueryType organizationUnitName {
-            get {
-                return this.organizationUnitNameField;
-            }
-            set {
-                this.organizationUnitNameField = value;
-                this.RaisePropertyChanged("organizationUnitName");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=8)]
-        public ExternalIdQueryType soldToUniqueId {
-            get {
-                return this.soldToUniqueIdField;
-            }
-            set {
-                this.soldToUniqueIdField = value;
-                this.RaisePropertyChanged("soldToUniqueId");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=9)]
-        public ExternalIdQueryType orderableUniqueId {
-            get {
-                return this.orderableUniqueIdField;
-            }
-            set {
-                this.orderableUniqueIdField = value;
-                this.RaisePropertyChanged("orderableUniqueId");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=10)]
-        public SimpleQueryType orderableName {
-            get {
-                return this.orderableNameField;
-            }
-            set {
-                this.orderableNameField = value;
-                this.RaisePropertyChanged("orderableName");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=11)]
-        public SimpleQueryType orderableVersion {
-            get {
-                return this.orderableVersionField;
-            }
-            set {
-                this.orderableVersionField = value;
-                this.RaisePropertyChanged("orderableVersion");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=12)]
-        public ExternalIdQueryType serverUniqueId {
-            get {
-                return this.serverUniqueIdField;
-            }
-            set {
-                this.serverUniqueIdField = value;
-                this.RaisePropertyChanged("serverUniqueId");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=13)]
-        public SimpleQueryType serverId {
-            get {
-                return this.serverIdField;
-            }
-            set {
-                this.serverIdField = value;
-                this.RaisePropertyChanged("serverId");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=14)]
-        public SimpleQueryType serverAlias {
-            get {
-                return this.serverAliasField;
-            }
-            set {
-                this.serverAliasField = value;
-                this.RaisePropertyChanged("serverAlias");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=15)]
-        public ExternalIdQueryType summaryTimeUniqueId {
-            get {
-                return this.summaryTimeUniqueIdField;
-            }
-            set {
-                this.summaryTimeUniqueIdField = value;
-                this.RaisePropertyChanged("summaryTimeUniqueId");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=16)]
-        public DateTimeQueryType summaryTime {
-            get {
-                return this.summaryTimeField;
-            }
-            set {
-                this.summaryTimeField = value;
-                this.RaisePropertyChanged("summaryTime");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=17)]
-        public usageSummaryGroupByType groupBy {
-            get {
-                return this.groupByField;
-            }
-            set {
-                this.groupByField = value;
-                this.RaisePropertyChanged("groupBy");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool groupBySpecified {
-            get {
-                return this.groupByFieldSpecified;
-            }
-            set {
-                this.groupByFieldSpecified = value;
-                this.RaisePropertyChanged("groupBySpecified");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public partial class PartnerTierQueryType : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private string valueField;
-        
-        private simpleSearchType searchTypeField;
-        
-        private string partnerTierField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public string value {
-            get {
-                return this.valueField;
-            }
-            set {
-                this.valueField = value;
-                this.RaisePropertyChanged("value");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public simpleSearchType searchType {
-            get {
-                return this.searchTypeField;
-            }
-            set {
-                this.searchTypeField = value;
-                this.RaisePropertyChanged("searchType");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=2)]
-        public string partnerTier {
-            get {
-                return this.partnerTierField;
-            }
-            set {
-                this.partnerTierField = value;
-                this.RaisePropertyChanged("partnerTier");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public enum usageSummaryGroupByType {
-        
-        /// <remarks/>
-        LINE_ITEM,
-        
-        /// <remarks/>
-        SERVER,
-        
-        /// <remarks/>
-        FEATURE,
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public partial class getUsageSummaryRequestType : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private getUsageSummaryParametersType queryParamsField;
-        
-        private string pageNumberField;
-        
-        private string batchSizeField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public getUsageSummaryParametersType queryParams {
-            get {
-                return this.queryParamsField;
-            }
-            set {
-                this.queryParamsField = value;
-                this.RaisePropertyChanged("queryParams");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(DataType="integer", IsNullable=true, Order=1)]
-        public string pageNumber {
-            get {
-                return this.pageNumberField;
-            }
-            set {
-                this.pageNumberField = value;
-                this.RaisePropertyChanged("pageNumber");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(DataType="integer", IsNullable=true, Order=2)]
-        public string batchSize {
-            get {
-                return this.batchSizeField;
-            }
-            set {
-                this.batchSizeField = value;
-                this.RaisePropertyChanged("batchSize");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class capabilityResponseDataType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private deviceIdentifier deviceIdentifierField;
@@ -4519,7 +1648,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class failedCapabilityResponseDataType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private deviceIdentifier deviceIdentifierField;
@@ -4565,7 +1694,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class generateCapabilityResponseResponseType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private OpsEmbeddedStatusInfoType statusInfoField;
@@ -4627,7 +1756,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class generateCapabilityResponseDictionaryEntry : object, System.ComponentModel.INotifyPropertyChanged {
         
         private string nameField;
@@ -4687,7 +1816,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class capabilityRequestType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private deviceIdentifier deviceIdentifierField;
@@ -4832,7 +1961,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class linkLineItemDataType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private linkLineItemIdentifier lineItemIdentifierField;
@@ -4864,12 +1993,16 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class linkLineItemIdentifier : object, System.ComponentModel.INotifyPropertyChanged {
         
         private string activationIdField;
         
         private string countField;
+        
+        private System.DateTime expirationDateOverrideField;
+        
+        private bool expirationDateOverrideFieldSpecified;
         
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute(Order=0)]
@@ -4895,6 +2028,30 @@ namespace AscomEntitlementHub.ManageDeviceService {
             }
         }
         
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(DataType="date", Order=2)]
+        public System.DateTime expirationDateOverride {
+            get {
+                return this.expirationDateOverrideField;
+            }
+            set {
+                this.expirationDateOverrideField = value;
+                this.RaisePropertyChanged("expirationDateOverride");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlIgnoreAttribute()]
+        public bool expirationDateOverrideSpecified {
+            get {
+                return this.expirationDateOverrideFieldSpecified;
+            }
+            set {
+                this.expirationDateOverrideFieldSpecified = value;
+                this.RaisePropertyChanged("expirationDateOverrideSpecified");
+            }
+        }
+        
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
         
         protected void RaisePropertyChanged(string propertyName) {
@@ -4910,7 +2067,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class generateCapabilityResponseRequestType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private capabilityRequestType[] deviceField;
@@ -4956,159 +2113,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public partial class failedSetDeviceStatusDataType : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private deviceIdentifier deviceIdentifierField;
-        
-        private string reasonField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public deviceIdentifier deviceIdentifier {
-            get {
-                return this.deviceIdentifierField;
-            }
-            set {
-                this.deviceIdentifierField = value;
-                this.RaisePropertyChanged("deviceIdentifier");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public string reason {
-            get {
-                return this.reasonField;
-            }
-            set {
-                this.reasonField = value;
-                this.RaisePropertyChanged("reason");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public partial class setDeviceStatusResponseType : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private OpsEmbeddedStatusInfoType statusInfoField;
-        
-        private failedSetDeviceStatusDataType[] failedDataField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public OpsEmbeddedStatusInfoType statusInfo {
-            get {
-                return this.statusInfoField;
-            }
-            set {
-                this.statusInfoField = value;
-                this.RaisePropertyChanged("statusInfo");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlArrayAttribute(Order=1)]
-        [System.Xml.Serialization.XmlArrayItemAttribute("failedDevice", IsNullable=false)]
-        public failedSetDeviceStatusDataType[] failedData {
-            get {
-                return this.failedDataField;
-            }
-            set {
-                this.failedDataField = value;
-                this.RaisePropertyChanged("failedData");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public partial class setDeviceStatusType : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private deviceIdentifier deviceIdentifierField;
-        
-        private deviceStatusSettableType statusField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public deviceIdentifier deviceIdentifier {
-            get {
-                return this.deviceIdentifierField;
-            }
-            set {
-                this.deviceIdentifierField = value;
-                this.RaisePropertyChanged("deviceIdentifier");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public deviceStatusSettableType status {
-            get {
-                return this.statusField;
-            }
-            set {
-                this.statusField = value;
-                this.RaisePropertyChanged("status");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public enum deviceStatusSettableType {
-        
-        /// <remarks/>
-        ACTIVE,
-        
-        /// <remarks/>
-        OBSOLETE,
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class deleteFailAddonDataType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private deviceIdentifier deviceIdentifierField;
@@ -5168,7 +2173,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class deleteLineItemDataType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private deleteLineItemIdentifier lineItemIdentifierField;
@@ -5200,7 +2205,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class deleteLineItemIdentifier : object, System.ComponentModel.INotifyPropertyChanged {
         
         private string activationIdField;
@@ -5232,7 +2237,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class deleteAddonLineItemsResponseType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private OpsEmbeddedStatusInfoType statusInfoField;
@@ -5294,7 +2299,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class deleteAddonLineItemDataType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private deviceIdentifier deviceIdentifierField;
@@ -5340,7 +2345,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class linkFailAddonDataType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private deviceIdentifier deviceIdentifierField;
@@ -5400,7 +2405,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class linkAddonLineItemsResponseType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private OpsEmbeddedStatusInfoType statusInfoField;
@@ -5462,7 +2467,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class linkAddonLineItemDataType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private deviceIdentifier deviceIdentifierField;
@@ -5508,7 +2513,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class getDeviceCountResponseDataType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private string countField;
@@ -5540,7 +2545,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class getDeviceCountResponseType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private OpsEmbeddedStatusInfoType statusInfoField;
@@ -5600,7 +2605,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class failedGetDevicesDataType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private string reasonField;
@@ -5632,7 +2637,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class getDevicesCountRequestType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private getDevicesParametersType queryParamsField;
@@ -5664,7 +2669,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class getDevicesParametersType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private SimpleQueryType aliasField;
@@ -5720,6 +2725,8 @@ namespace AscomEntitlementHub.ManageDeviceService {
         private DeviceMachineTypeQueryType machineTypeField;
         
         private SimpleQueryType vmNameField;
+        
+        private SimpleQueryType userStringField;
         
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute(Order=0)]
@@ -6047,6 +3054,18 @@ namespace AscomEntitlementHub.ManageDeviceService {
             }
         }
         
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=26)]
+        public SimpleQueryType userString {
+            get {
+                return this.userStringField;
+            }
+            set {
+                this.userStringField = value;
+                this.RaisePropertyChanged("userString");
+            }
+        }
+        
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
         
         protected void RaisePropertyChanged(string propertyName) {
@@ -6062,7 +3081,72 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
+    public partial class SimpleQueryType : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private string valueField;
+        
+        private simpleSearchType searchTypeField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public string value {
+            get {
+                return this.valueField;
+            }
+            set {
+                this.valueField = value;
+                this.RaisePropertyChanged("value");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public simpleSearchType searchType {
+            get {
+                return this.searchTypeField;
+            }
+            set {
+                this.searchTypeField = value;
+                this.RaisePropertyChanged("searchType");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
+    [System.SerializableAttribute()]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
+    public enum simpleSearchType {
+        
+        /// <remarks/>
+        STARTS_WITH,
+        
+        /// <remarks/>
+        CONTAINS,
+        
+        /// <remarks/>
+        ENDS_WITH,
+        
+        /// <remarks/>
+        EQUALS,
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class DeviceIdTypeQueryType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private deviceIdTypeType valueField;
@@ -6106,9 +3190,82 @@ namespace AscomEntitlementHub.ManageDeviceService {
     /// <remarks/>
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
     [System.SerializableAttribute()]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
+    public enum enumSearchType {
+        
+        /// <remarks/>
+        EQUALS,
+        
+        /// <remarks/>
+        NOT_EQUALS,
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
+    [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
+    public partial class PartnerTierQueryType : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private string valueField;
+        
+        private simpleSearchType searchTypeField;
+        
+        private string partnerTierField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public string value {
+            get {
+                return this.valueField;
+            }
+            set {
+                this.valueField = value;
+                this.RaisePropertyChanged("value");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public simpleSearchType searchType {
+            get {
+                return this.searchTypeField;
+            }
+            set {
+                this.searchTypeField = value;
+                this.RaisePropertyChanged("searchType");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=2)]
+        public string partnerTier {
+            get {
+                return this.partnerTierField;
+            }
+            set {
+                this.partnerTierField = value;
+                this.RaisePropertyChanged("partnerTier");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class DeviceStateQueryType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private deviceStatusType valueField;
@@ -6152,11 +3309,8 @@ namespace AscomEntitlementHub.ManageDeviceService {
     /// <remarks/>
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
     [System.SerializableAttribute()]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public enum deviceStatusType {
-        
-        /// <remarks/>
-        UNKNOWN,
         
         /// <remarks/>
         ACTIVE,
@@ -6166,6 +3320,9 @@ namespace AscomEntitlementHub.ManageDeviceService {
         
         /// <remarks/>
         TEST,
+        
+        /// <remarks/>
+        RETURNED,
     }
     
     /// <remarks/>
@@ -6173,7 +3330,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class DeviceServedStateQueryType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private deviceServedStatusType valueField;
@@ -6217,9 +3374,99 @@ namespace AscomEntitlementHub.ManageDeviceService {
     /// <remarks/>
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
     [System.SerializableAttribute()]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
+    public enum deviceServedStatusType {
+        
+        /// <remarks/>
+        NORMAL,
+        
+        /// <remarks/>
+        RETURNED,
+        
+        /// <remarks/>
+        EXPIRED,
+        
+        /// <remarks/>
+        DROPPED,
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
+    [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
+    public partial class NumberQueryType : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private string valueField;
+        
+        private numberSearchType searchTypeField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(DataType="integer", Order=0)]
+        public string value {
+            get {
+                return this.valueField;
+            }
+            set {
+                this.valueField = value;
+                this.RaisePropertyChanged("value");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public numberSearchType searchType {
+            get {
+                return this.searchTypeField;
+            }
+            set {
+                this.searchTypeField = value;
+                this.RaisePropertyChanged("searchType");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
+    [System.SerializableAttribute()]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
+    public enum numberSearchType {
+        
+        /// <remarks/>
+        GREATER_THAN,
+        
+        /// <remarks/>
+        GREATER_THAN_EQUALS,
+        
+        /// <remarks/>
+        LESS_THAN,
+        
+        /// <remarks/>
+        LESS_THAN_EQUALS,
+        
+        /// <remarks/>
+        EQUALS,
+        
+        /// <remarks/>
+        NOT_EQUALS,
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class customAttributeQueryType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private string attributeNameField;
@@ -6321,7 +3568,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class DateQueryType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private System.DateTime valueField;
@@ -6365,9 +3612,277 @@ namespace AscomEntitlementHub.ManageDeviceService {
     /// <remarks/>
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
     [System.SerializableAttribute()]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
+    public enum datedSearchType {
+        
+        /// <remarks/>
+        BEFORE,
+        
+        /// <remarks/>
+        AFTER,
+        
+        /// <remarks/>
+        ON,
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
+    [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
+    public partial class DeviceMachineTypeQueryType : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private machineTypeType valueField;
+        
+        private enumSearchType searchTypeField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public machineTypeType value {
+            get {
+                return this.valueField;
+            }
+            set {
+                this.valueField = value;
+                this.RaisePropertyChanged("value");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public enumSearchType searchType {
+            get {
+                return this.searchTypeField;
+            }
+            set {
+                this.searchTypeField = value;
+                this.RaisePropertyChanged("searchType");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
+    [System.SerializableAttribute()]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
+    public enum machineTypeType {
+        
+        /// <remarks/>
+        UNKNOWN,
+        
+        /// <remarks/>
+        PHYSICAL,
+        
+        /// <remarks/>
+        VIRTUAL,
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
+    public partial class dictionaryEntry : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private string nameField;
+        
+        private string stringValueField;
+        
+        private string numberValueField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public string name {
+            get {
+                return this.nameField;
+            }
+            set {
+                this.nameField = value;
+                this.RaisePropertyChanged("name");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public string stringValue {
+            get {
+                return this.stringValueField;
+            }
+            set {
+                this.stringValueField = value;
+                this.RaisePropertyChanged("stringValue");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(DataType="integer", Order=2)]
+        public string numberValue {
+            get {
+                return this.numberValueField;
+            }
+            set {
+                this.numberValueField = value;
+                this.RaisePropertyChanged("numberValue");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
+    public partial class featureDataDataType : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private string nameField;
+        
+        private string versionField;
+        
+        private string countField;
+        
+        private string overageField;
+        
+        private System.DateTime expirationField;
+        
+        private bool expirationFieldSpecified;
+        
+        private string lineItemUniqueIdField;
+        
+        private string lineItemActivationIdField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public string name {
+            get {
+                return this.nameField;
+            }
+            set {
+                this.nameField = value;
+                this.RaisePropertyChanged("name");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public string version {
+            get {
+                return this.versionField;
+            }
+            set {
+                this.versionField = value;
+                this.RaisePropertyChanged("version");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(DataType="integer", Order=2)]
+        public string count {
+            get {
+                return this.countField;
+            }
+            set {
+                this.countField = value;
+                this.RaisePropertyChanged("count");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(DataType="integer", Order=3)]
+        public string overage {
+            get {
+                return this.overageField;
+            }
+            set {
+                this.overageField = value;
+                this.RaisePropertyChanged("overage");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=4)]
+        public System.DateTime expiration {
+            get {
+                return this.expirationField;
+            }
+            set {
+                this.expirationField = value;
+                this.RaisePropertyChanged("expiration");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlIgnoreAttribute()]
+        public bool expirationSpecified {
+            get {
+                return this.expirationFieldSpecified;
+            }
+            set {
+                this.expirationFieldSpecified = value;
+                this.RaisePropertyChanged("expirationSpecified");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=5)]
+        public string lineItemUniqueId {
+            get {
+                return this.lineItemUniqueIdField;
+            }
+            set {
+                this.lineItemUniqueIdField = value;
+                this.RaisePropertyChanged("lineItemUniqueId");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=6)]
+        public string lineItemActivationId {
+            get {
+                return this.lineItemActivationIdField;
+            }
+            set {
+                this.lineItemActivationIdField = value;
+                this.RaisePropertyChanged("lineItemActivationId");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class entitledProductDataType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private productIdentifierType productField;
@@ -6413,7 +3928,99 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
+    public partial class productIdentifierType : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private string uniqueIdField;
+        
+        private productPKType primaryKeysField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public string uniqueId {
+            get {
+                return this.uniqueIdField;
+            }
+            set {
+                this.uniqueIdField = value;
+                this.RaisePropertyChanged("uniqueId");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public productPKType primaryKeys {
+            get {
+                return this.primaryKeysField;
+            }
+            set {
+                this.primaryKeysField = value;
+                this.RaisePropertyChanged("primaryKeys");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
+    public partial class productPKType : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private string nameField;
+        
+        private string versionField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public string name {
+            get {
+                return this.nameField;
+            }
+            set {
+                this.nameField = value;
+                this.RaisePropertyChanged("name");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public string version {
+            get {
+                return this.versionField;
+            }
+            set {
+                this.versionField = value;
+                this.RaisePropertyChanged("version");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class addonLineItemDataDataType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private string uniqueIdField;
@@ -6528,7 +4135,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     /// <remarks/>
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
     [System.SerializableAttribute()]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public enum licenseStateType {
         
         /// <remarks/>
@@ -6573,7 +4180,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class soldToType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private string displayNameField;
@@ -6633,7 +4240,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class deviceQueryDataType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private deviceIdentifier deviceIdentifierField;
@@ -6689,6 +4296,10 @@ namespace AscomEntitlementHub.ManageDeviceService {
         private dictionaryEntry[] vmInfoField;
         
         private dictionaryEntry[] vendorDictionaryField;
+        
+        private string deviceUserField;
+        
+        private userIdentifierType deviceUserIdentifierField;
         
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute(Order=0)]
@@ -7018,6 +4629,30 @@ namespace AscomEntitlementHub.ManageDeviceService {
             }
         }
         
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=22)]
+        public string deviceUser {
+            get {
+                return this.deviceUserField;
+            }
+            set {
+                this.deviceUserField = value;
+                this.RaisePropertyChanged("deviceUser");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=23)]
+        public userIdentifierType deviceUserIdentifier {
+            get {
+                return this.deviceUserIdentifierField;
+            }
+            set {
+                this.deviceUserIdentifierField = value;
+                this.RaisePropertyChanged("deviceUserIdentifier");
+            }
+        }
+        
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
         
         protected void RaisePropertyChanged(string propertyName) {
@@ -7033,7 +4668,39 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
+    public partial class hostTypeIdentifier : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private string nameField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public string name {
+            get {
+                return this.nameField;
+            }
+            set {
+                this.nameField = value;
+                this.RaisePropertyChanged("name");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class channelPartnerDataType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private string tierNameField;
@@ -7121,7 +4788,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class organizationIdentifierType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private string uniqueIdField;
@@ -7167,7 +4834,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class organizationPKType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private string nameField;
@@ -7199,7 +4866,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class userIdentifierType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private string uniqueIdField;
@@ -7259,7 +4926,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class userPKType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private string firstNameField;
@@ -7333,7 +5000,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class publisherIdentifier : object, System.ComponentModel.INotifyPropertyChanged {
         
         private string nameField;
@@ -7365,7 +5032,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class attributeDescriptorType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private string attributeNameField;
@@ -7495,7 +5162,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class getDevicesResponseType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private OpsEmbeddedStatusInfoType statusInfoField;
@@ -7556,7 +5223,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class customAttributeDescriptorType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private string attributeNameField;
@@ -7588,7 +5255,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class deviceResponseConfigRequestType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private bool aliasField;
@@ -7672,6 +5339,10 @@ namespace AscomEntitlementHub.ManageDeviceService {
         private bool vendorDictionaryField;
         
         private bool vendorDictionaryFieldSpecified;
+        
+        private bool deviceUserField;
+        
+        private bool deviceUserFieldSpecified;
         
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute(Order=0)]
@@ -8166,6 +5837,30 @@ namespace AscomEntitlementHub.ManageDeviceService {
             }
         }
         
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=21)]
+        public bool deviceUser {
+            get {
+                return this.deviceUserField;
+            }
+            set {
+                this.deviceUserField = value;
+                this.RaisePropertyChanged("deviceUser");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlIgnoreAttribute()]
+        public bool deviceUserSpecified {
+            get {
+                return this.deviceUserFieldSpecified;
+            }
+            set {
+                this.deviceUserFieldSpecified = value;
+                this.RaisePropertyChanged("deviceUserSpecified");
+            }
+        }
+        
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
         
         protected void RaisePropertyChanged(string propertyName) {
@@ -8181,7 +5876,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class getDevicesRequestType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private getDevicesParametersType queryParamsField;
@@ -8255,7 +5950,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class failedGeneratePrebuiltLicenseDataType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private deviceIdentifier deviceIdentifierField;
@@ -8301,7 +5996,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class generatePrebuiltLicenseResponseType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private OpsEmbeddedStatusInfoType statusInfoField;
@@ -8363,7 +6058,150 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
+    public partial class DurationType : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private string numDurationField;
+        
+        private DurationUnit durationUnitField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(DataType="integer", Order=0)]
+        public string numDuration {
+            get {
+                return this.numDurationField;
+            }
+            set {
+                this.numDurationField = value;
+                this.RaisePropertyChanged("numDuration");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public DurationUnit durationUnit {
+            get {
+                return this.durationUnitField;
+            }
+            set {
+                this.durationUnitField = value;
+                this.RaisePropertyChanged("durationUnit");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
+    [System.SerializableAttribute()]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
+    public enum DurationUnit {
+        
+        /// <remarks/>
+        DAYS,
+        
+        /// <remarks/>
+        WEEKS,
+        
+        /// <remarks/>
+        MONTHS,
+        
+        /// <remarks/>
+        YEARS,
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
+    public partial class licenseModelPKType : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private string nameField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public string name {
+            get {
+                return this.nameField;
+            }
+            set {
+                this.nameField = value;
+                this.RaisePropertyChanged("name");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
+    public partial class licenseModelIdentifierType : object, System.ComponentModel.INotifyPropertyChanged {
+        
+        private string uniqueIdField;
+        
+        private licenseModelPKType primaryKeysField;
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
+        public string uniqueId {
+            get {
+                return this.uniqueIdField;
+            }
+            set {
+                this.uniqueIdField = value;
+                this.RaisePropertyChanged("uniqueId");
+            }
+        }
+        
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
+        public licenseModelPKType primaryKeys {
+            get {
+                return this.primaryKeysField;
+            }
+            set {
+                this.primaryKeysField = value;
+                this.RaisePropertyChanged("primaryKeys");
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
+    [System.SerializableAttribute()]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class generatePrebuiltLicenseDataType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private deviceIdentifier deviceIdentifierField;
@@ -8536,150 +6374,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public partial class licenseModelIdentifierType : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private string uniqueIdField;
-        
-        private licenseModelPKType primaryKeysField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public string uniqueId {
-            get {
-                return this.uniqueIdField;
-            }
-            set {
-                this.uniqueIdField = value;
-                this.RaisePropertyChanged("uniqueId");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public licenseModelPKType primaryKeys {
-            get {
-                return this.primaryKeysField;
-            }
-            set {
-                this.primaryKeysField = value;
-                this.RaisePropertyChanged("primaryKeys");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public partial class licenseModelPKType : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private string nameField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public string name {
-            get {
-                return this.nameField;
-            }
-            set {
-                this.nameField = value;
-                this.RaisePropertyChanged("name");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public partial class DurationType : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private string numDurationField;
-        
-        private DurationUnit durationUnitField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(DataType="integer", Order=0)]
-        public string numDuration {
-            get {
-                return this.numDurationField;
-            }
-            set {
-                this.numDurationField = value;
-                this.RaisePropertyChanged("numDuration");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public DurationUnit durationUnit {
-            get {
-                return this.durationUnitField;
-            }
-            set {
-                this.durationUnitField = value;
-                this.RaisePropertyChanged("durationUnit");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public enum DurationUnit {
-        
-        /// <remarks/>
-        DAYS,
-        
-        /// <remarks/>
-        WEEKS,
-        
-        /// <remarks/>
-        MONTHS,
-        
-        /// <remarks/>
-        YEARS,
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class failedUpdateDeviceDataType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private updateDevDataType deviceField;
@@ -8725,7 +6420,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class updateDevDataType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private deviceIdentifier deviceIdentifierField;
@@ -8749,6 +6444,8 @@ namespace AscomEntitlementHub.ManageDeviceService {
         private attributeDescriptorType[] customAttributesField;
         
         private string aliasField;
+        
+        private string userField;
         
         /// <remarks/>
         [System.Xml.Serialization.XmlElementAttribute(Order=0)]
@@ -8884,6 +6581,18 @@ namespace AscomEntitlementHub.ManageDeviceService {
             }
         }
         
+        /// <remarks/>
+        [System.Xml.Serialization.XmlElementAttribute(Order=10)]
+        public string user {
+            get {
+                return this.userField;
+            }
+            set {
+                this.userField = value;
+                this.RaisePropertyChanged("user");
+            }
+        }
+        
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
         
         protected void RaisePropertyChanged(string propertyName) {
@@ -8899,7 +6608,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class updateChannelPartnerDataListType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private channelPartnerDataType[] channelPartnersField;
@@ -8944,7 +6653,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     /// <remarks/>
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
     [System.SerializableAttribute()]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public enum CollectionOperationType {
         
         /// <remarks/>
@@ -8962,7 +6671,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class updateDevResponseType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private OpsEmbeddedStatusInfoType statusInfoField;
@@ -9024,7 +6733,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class failedDeleteDevDataType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private deviceIdentifier deviceIdentifierField;
@@ -9070,7 +6779,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class deleteDeviceResponseType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private OpsEmbeddedStatusInfoType statusInfoField;
@@ -9117,7 +6826,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class failedCreateDeviceDataType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private deviceDataType deviceField;
@@ -9163,228 +6872,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.SerializableAttribute()]
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public partial class deviceDataType : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private createDeviceIdentifier deviceIdentifierField;
-        
-        private hostTypeIdentifier hostTypeNameField;
-        
-        private publisherIdentifier publisherIdNameField;
-        
-        private string descriptionField;
-        
-        private channelPartnerDataType[] channelPartnersField;
-        
-        private attributeDescriptorType[] customAttributesField;
-        
-        private string aliasField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public createDeviceIdentifier deviceIdentifier {
-            get {
-                return this.deviceIdentifierField;
-            }
-            set {
-                this.deviceIdentifierField = value;
-                this.RaisePropertyChanged("deviceIdentifier");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public hostTypeIdentifier hostTypeName {
-            get {
-                return this.hostTypeNameField;
-            }
-            set {
-                this.hostTypeNameField = value;
-                this.RaisePropertyChanged("hostTypeName");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=2)]
-        public publisherIdentifier publisherIdName {
-            get {
-                return this.publisherIdNameField;
-            }
-            set {
-                this.publisherIdNameField = value;
-                this.RaisePropertyChanged("publisherIdName");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
-        public string description {
-            get {
-                return this.descriptionField;
-            }
-            set {
-                this.descriptionField = value;
-                this.RaisePropertyChanged("description");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlArrayAttribute(Order=4)]
-        [System.Xml.Serialization.XmlArrayItemAttribute("channelPartner", IsNullable=false)]
-        public channelPartnerDataType[] channelPartners {
-            get {
-                return this.channelPartnersField;
-            }
-            set {
-                this.channelPartnersField = value;
-                this.RaisePropertyChanged("channelPartners");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlArrayAttribute(Order=5)]
-        [System.Xml.Serialization.XmlArrayItemAttribute("attribute", IsNullable=false)]
-        public attributeDescriptorType[] customAttributes {
-            get {
-                return this.customAttributesField;
-            }
-            set {
-                this.customAttributesField = value;
-                this.RaisePropertyChanged("customAttributes");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=6)]
-        public string alias {
-            get {
-                return this.aliasField;
-            }
-            set {
-                this.aliasField = value;
-                this.RaisePropertyChanged("alias");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public partial class createDeviceIdentifier : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private WSDeviceType deviceTypeField;
-        
-        private string deviceIdField;
-        
-        private string[] serverIdsField;
-        
-        private deviceIdTypeType deviceIdTypeField;
-        
-        private bool deviceIdTypeFieldSpecified;
-        
-        private string publisherNameField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public WSDeviceType deviceType {
-            get {
-                return this.deviceTypeField;
-            }
-            set {
-                this.deviceTypeField = value;
-                this.RaisePropertyChanged("deviceType");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public string deviceId {
-            get {
-                return this.deviceIdField;
-            }
-            set {
-                this.deviceIdField = value;
-                this.RaisePropertyChanged("deviceId");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlArrayAttribute(Order=2)]
-        [System.Xml.Serialization.XmlArrayItemAttribute("serverId", IsNullable=false)]
-        public string[] serverIds {
-            get {
-                return this.serverIdsField;
-            }
-            set {
-                this.serverIdsField = value;
-                this.RaisePropertyChanged("serverIds");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=3)]
-        public deviceIdTypeType deviceIdType {
-            get {
-                return this.deviceIdTypeField;
-            }
-            set {
-                this.deviceIdTypeField = value;
-                this.RaisePropertyChanged("deviceIdType");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        public bool deviceIdTypeSpecified {
-            get {
-                return this.deviceIdTypeFieldSpecified;
-            }
-            set {
-                this.deviceIdTypeFieldSpecified = value;
-                this.RaisePropertyChanged("deviceIdTypeSpecified");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=4)]
-        public string publisherName {
-            get {
-                return this.publisherNameField;
-            }
-            set {
-                this.publisherNameField = value;
-                this.RaisePropertyChanged("publisherName");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
     public partial class createDevResponseType : object, System.ComponentModel.INotifyPropertyChanged {
         
         private OpsEmbeddedStatusInfoType statusInfoField;
@@ -9444,214 +6932,14 @@ namespace AscomEntitlementHub.ManageDeviceService {
     /// <remarks/>
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
     [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public partial class failedBaseProductDataType : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private string uniqueIdField;
-        
-        private string reasonField;
+    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com")]
+    public enum deployment {
         
         /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public string uniqueId {
-            get {
-                return this.uniqueIdField;
-            }
-            set {
-                this.uniqueIdField = value;
-                this.RaisePropertyChanged("uniqueId");
-            }
-        }
+        LOCAL,
         
         /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=1)]
-        public string reason {
-            get {
-                return this.reasonField;
-            }
-            set {
-                this.reasonField = value;
-                this.RaisePropertyChanged("reason");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Xml", "4.6.1087.0")]
-    [System.SerializableAttribute()]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    [System.Xml.Serialization.XmlTypeAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded")]
-    public partial class baseProductResponseType : object, System.ComponentModel.INotifyPropertyChanged {
-        
-        private OpsEmbeddedStatusInfoType statusInfoField;
-        
-        private failedBaseProductDataType[] failedDataField;
-        
-        private string[] responseDataField;
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlElementAttribute(Order=0)]
-        public OpsEmbeddedStatusInfoType statusInfo {
-            get {
-                return this.statusInfoField;
-            }
-            set {
-                this.statusInfoField = value;
-                this.RaisePropertyChanged("statusInfo");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlArrayAttribute(Order=1)]
-        [System.Xml.Serialization.XmlArrayItemAttribute("failedBaseProduct", IsNullable=false)]
-        public failedBaseProductDataType[] failedData {
-            get {
-                return this.failedDataField;
-            }
-            set {
-                this.failedDataField = value;
-                this.RaisePropertyChanged("failedData");
-            }
-        }
-        
-        /// <remarks/>
-        [System.Xml.Serialization.XmlArrayAttribute(Order=2)]
-        [System.Xml.Serialization.XmlArrayItemAttribute("uniqueId", IsNullable=false)]
-        public string[] responseData {
-            get {
-                return this.responseDataField;
-            }
-            set {
-                this.responseDataField = value;
-                this.RaisePropertyChanged("responseData");
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
-    public partial class createBaseProductRequest {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="createBaseProductRequest", Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
-        [System.Xml.Serialization.XmlArrayItemAttribute("baseProduct", IsNullable=false)]
-        public AscomEntitlementHub.ManageDeviceService.baseProductDataType[] createBaseProductRequest1;
-        
-        public createBaseProductRequest() {
-        }
-        
-        public createBaseProductRequest(AscomEntitlementHub.ManageDeviceService.baseProductDataType[] createBaseProductRequest1) {
-            this.createBaseProductRequest1 = createBaseProductRequest1;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
-    public partial class createBaseProductResponse {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="createBaseProductResponse", Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
-        public AscomEntitlementHub.ManageDeviceService.baseProductResponseType createBaseProductResponse1;
-        
-        public createBaseProductResponse() {
-        }
-        
-        public createBaseProductResponse(AscomEntitlementHub.ManageDeviceService.baseProductResponseType createBaseProductResponse1) {
-            this.createBaseProductResponse1 = createBaseProductResponse1;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
-    public partial class updateBaseProductRequest {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="updateBaseProductRequest", Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
-        [System.Xml.Serialization.XmlArrayItemAttribute("baseProduct", IsNullable=false)]
-        public AscomEntitlementHub.ManageDeviceService.baseProductDataType[] updateBaseProductRequest1;
-        
-        public updateBaseProductRequest() {
-        }
-        
-        public updateBaseProductRequest(AscomEntitlementHub.ManageDeviceService.baseProductDataType[] updateBaseProductRequest1) {
-            this.updateBaseProductRequest1 = updateBaseProductRequest1;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
-    public partial class updateBaseProductResponse {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="updateBaseProductResponse", Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
-        public AscomEntitlementHub.ManageDeviceService.baseProductResponseType updateBaseProductResponse1;
-        
-        public updateBaseProductResponse() {
-        }
-        
-        public updateBaseProductResponse(AscomEntitlementHub.ManageDeviceService.baseProductResponseType updateBaseProductResponse1) {
-            this.updateBaseProductResponse1 = updateBaseProductResponse1;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
-    public partial class deleteBaseProductRequest {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="deleteBaseProductRequest", Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
-        [System.Xml.Serialization.XmlArrayItemAttribute("uniqueId", IsNullable=false)]
-        public string[] deleteBaseProductRequest1;
-        
-        public deleteBaseProductRequest() {
-        }
-        
-        public deleteBaseProductRequest(string[] deleteBaseProductRequest1) {
-            this.deleteBaseProductRequest1 = deleteBaseProductRequest1;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
-    public partial class deleteBaseProductResponse {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="deleteBaseProductResponse", Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
-        public AscomEntitlementHub.ManageDeviceService.baseProductResponseType deleteBaseProductResponse1;
-        
-        public deleteBaseProductResponse() {
-        }
-        
-        public deleteBaseProductResponse(AscomEntitlementHub.ManageDeviceService.baseProductResponseType deleteBaseProductResponse1) {
-            this.deleteBaseProductResponse1 = deleteBaseProductResponse1;
-        }
+        CLOUD,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -9660,7 +6948,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
     public partial class createDeviceRequest {
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="createDeviceRequest", Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
+        [System.ServiceModel.MessageBodyMemberAttribute(Name="createDeviceRequest", Namespace="urn:v1.fne.webservices.operations.flexnet.com", Order=0)]
         [System.Xml.Serialization.XmlArrayItemAttribute("device", IsNullable=false)]
         public AscomEntitlementHub.ManageDeviceService.deviceDataType[] createDeviceRequest1;
         
@@ -9678,7 +6966,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
     public partial class createDeviceResponse {
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="createDeviceResponse", Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
+        [System.ServiceModel.MessageBodyMemberAttribute(Name="createDeviceResponse", Namespace="urn:v1.fne.webservices.operations.flexnet.com", Order=0)]
         public AscomEntitlementHub.ManageDeviceService.createDevResponseType createDeviceResponse1;
         
         public createDeviceResponse() {
@@ -9693,44 +6981,9 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
     [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
-    public partial class createTestDeviceRequest {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="createTestDeviceRequest", Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
-        [System.Xml.Serialization.XmlArrayItemAttribute("device", IsNullable=false)]
-        public AscomEntitlementHub.ManageDeviceService.deviceDataType[] createTestDeviceRequest1;
-        
-        public createTestDeviceRequest() {
-        }
-        
-        public createTestDeviceRequest(AscomEntitlementHub.ManageDeviceService.deviceDataType[] createTestDeviceRequest1) {
-            this.createTestDeviceRequest1 = createTestDeviceRequest1;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
-    public partial class createTestDeviceResponse {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="createTestDeviceResponse", Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
-        public AscomEntitlementHub.ManageDeviceService.createDevResponseType createTestDeviceResponse1;
-        
-        public createTestDeviceResponse() {
-        }
-        
-        public createTestDeviceResponse(AscomEntitlementHub.ManageDeviceService.createDevResponseType createTestDeviceResponse1) {
-            this.createTestDeviceResponse1 = createTestDeviceResponse1;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
     public partial class deleteDeviceRequest {
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="deleteDeviceRequest", Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
+        [System.ServiceModel.MessageBodyMemberAttribute(Name="deleteDeviceRequest", Namespace="urn:v1.fne.webservices.operations.flexnet.com", Order=0)]
         [System.Xml.Serialization.XmlArrayItemAttribute(IsNullable=false)]
         public AscomEntitlementHub.ManageDeviceService.deviceIdentifier[] deleteDeviceRequest1;
         
@@ -9748,7 +7001,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
     public partial class deleteDeviceResponse {
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="deleteDeviceResponse", Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
+        [System.ServiceModel.MessageBodyMemberAttribute(Name="deleteDeviceResponse", Namespace="urn:v1.fne.webservices.operations.flexnet.com", Order=0)]
         public AscomEntitlementHub.ManageDeviceService.deleteDeviceResponseType deleteDeviceResponse1;
         
         public deleteDeviceResponse() {
@@ -9765,7 +7018,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
     public partial class updateDeviceRequest {
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="updateDeviceRequest", Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
+        [System.ServiceModel.MessageBodyMemberAttribute(Name="updateDeviceRequest", Namespace="urn:v1.fne.webservices.operations.flexnet.com", Order=0)]
         [System.Xml.Serialization.XmlArrayItemAttribute("device", IsNullable=false)]
         public AscomEntitlementHub.ManageDeviceService.updateDevDataType[] updateDeviceRequest1;
         
@@ -9783,7 +7036,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
     public partial class updateDeviceResponse {
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="updateDeviceResponse", Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
+        [System.ServiceModel.MessageBodyMemberAttribute(Name="updateDeviceResponse", Namespace="urn:v1.fne.webservices.operations.flexnet.com", Order=0)]
         public AscomEntitlementHub.ManageDeviceService.updateDevResponseType updateDeviceResponse1;
         
         public updateDeviceResponse() {
@@ -9800,7 +7053,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
     public partial class generatePrebuiltLicenseRequest {
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="generatePrebuiltLicenseRequest", Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
+        [System.ServiceModel.MessageBodyMemberAttribute(Name="generatePrebuiltLicenseRequest", Namespace="urn:v1.fne.webservices.operations.flexnet.com", Order=0)]
         [System.Xml.Serialization.XmlArrayItemAttribute("requestDataList", IsNullable=false)]
         public AscomEntitlementHub.ManageDeviceService.generatePrebuiltLicenseDataType[] generatePrebuiltLicenseRequest1;
         
@@ -9818,7 +7071,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
     public partial class generatePrebuiltLicenseResponse {
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="generatePrebuiltLicenseResponse", Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
+        [System.ServiceModel.MessageBodyMemberAttribute(Name="generatePrebuiltLicenseResponse", Namespace="urn:v1.fne.webservices.operations.flexnet.com", Order=0)]
         public AscomEntitlementHub.ManageDeviceService.generatePrebuiltLicenseResponseType generatePrebuiltLicenseResponse1;
         
         public generatePrebuiltLicenseResponse() {
@@ -9835,7 +7088,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
     public partial class getDevicesQueryRequest {
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com", Order=0)]
         public AscomEntitlementHub.ManageDeviceService.getDevicesRequestType getDevicesRequest;
         
         public getDevicesQueryRequest() {
@@ -9852,7 +7105,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
     public partial class getDevicesQueryResponse {
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com", Order=0)]
         public AscomEntitlementHub.ManageDeviceService.getDevicesResponseType getDevicesResponse;
         
         public getDevicesQueryResponse() {
@@ -9869,7 +7122,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
     public partial class getDeviceCountRequest {
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="getDeviceCountRequest", Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
+        [System.ServiceModel.MessageBodyMemberAttribute(Name="getDeviceCountRequest", Namespace="urn:v1.fne.webservices.operations.flexnet.com", Order=0)]
         public AscomEntitlementHub.ManageDeviceService.getDevicesCountRequestType getDeviceCountRequest1;
         
         public getDeviceCountRequest() {
@@ -9886,7 +7139,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
     public partial class getDeviceCountResponse {
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="getDeviceCountResponse", Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
+        [System.ServiceModel.MessageBodyMemberAttribute(Name="getDeviceCountResponse", Namespace="urn:v1.fne.webservices.operations.flexnet.com", Order=0)]
         public AscomEntitlementHub.ManageDeviceService.getDeviceCountResponseType getDeviceCountResponse1;
         
         public getDeviceCountResponse() {
@@ -9903,7 +7156,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
     public partial class linkAddonLineItemsRequest {
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="linkAddonLineItemsRequest", Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
+        [System.ServiceModel.MessageBodyMemberAttribute(Name="linkAddonLineItemsRequest", Namespace="urn:v1.fne.webservices.operations.flexnet.com", Order=0)]
         [System.Xml.Serialization.XmlArrayItemAttribute("requestList", IsNullable=false)]
         public AscomEntitlementHub.ManageDeviceService.linkAddonLineItemDataType[] linkAddonLineItemsRequest1;
         
@@ -9921,7 +7174,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
     public partial class linkAddonLineItemsResponse {
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="linkAddonLineItemsResponse", Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
+        [System.ServiceModel.MessageBodyMemberAttribute(Name="linkAddonLineItemsResponse", Namespace="urn:v1.fne.webservices.operations.flexnet.com", Order=0)]
         public AscomEntitlementHub.ManageDeviceService.linkAddonLineItemsResponseType linkAddonLineItemsResponse1;
         
         public linkAddonLineItemsResponse() {
@@ -9938,7 +7191,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
     public partial class deleteAddonLineItemsRequest {
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="deleteAddonLineItemsRequest", Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
+        [System.ServiceModel.MessageBodyMemberAttribute(Name="deleteAddonLineItemsRequest", Namespace="urn:v1.fne.webservices.operations.flexnet.com", Order=0)]
         [System.Xml.Serialization.XmlArrayItemAttribute("requestList", IsNullable=false)]
         public AscomEntitlementHub.ManageDeviceService.deleteAddonLineItemDataType[] deleteAddonLineItemsRequest1;
         
@@ -9956,7 +7209,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
     public partial class deleteAddonLineItemsResponse {
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="deleteAddonLineItemsResponse", Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
+        [System.ServiceModel.MessageBodyMemberAttribute(Name="deleteAddonLineItemsResponse", Namespace="urn:v1.fne.webservices.operations.flexnet.com", Order=0)]
         public AscomEntitlementHub.ManageDeviceService.deleteAddonLineItemsResponseType deleteAddonLineItemsResponse1;
         
         public deleteAddonLineItemsResponse() {
@@ -9973,7 +7226,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
     public partial class incrementAddonLineItemsRequest {
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="incrementAddonLineItemsRequest", Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
+        [System.ServiceModel.MessageBodyMemberAttribute(Name="incrementAddonLineItemsRequest", Namespace="urn:v1.fne.webservices.operations.flexnet.com", Order=0)]
         [System.Xml.Serialization.XmlArrayItemAttribute("requestList", IsNullable=false)]
         public AscomEntitlementHub.ManageDeviceService.linkAddonLineItemDataType[] incrementAddonLineItemsRequest1;
         
@@ -9991,7 +7244,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
     public partial class incrementAddonLineItemsResponse {
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="incrementAddonLineItemsResponse", Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
+        [System.ServiceModel.MessageBodyMemberAttribute(Name="incrementAddonLineItemsResponse", Namespace="urn:v1.fne.webservices.operations.flexnet.com", Order=0)]
         public AscomEntitlementHub.ManageDeviceService.linkAddonLineItemsResponseType incrementAddonLineItemsResponse1;
         
         public incrementAddonLineItemsResponse() {
@@ -10008,7 +7261,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
     public partial class decrementAddonLineItemsRequest {
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="decrementAddonLineItemsRequest", Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
+        [System.ServiceModel.MessageBodyMemberAttribute(Name="decrementAddonLineItemsRequest", Namespace="urn:v1.fne.webservices.operations.flexnet.com", Order=0)]
         [System.Xml.Serialization.XmlArrayItemAttribute("requestList", IsNullable=false)]
         public AscomEntitlementHub.ManageDeviceService.linkAddonLineItemDataType[] decrementAddonLineItemsRequest1;
         
@@ -10026,7 +7279,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
     public partial class decrementAddonLineItemsResponse {
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="decrementAddonLineItemsResponse", Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
+        [System.ServiceModel.MessageBodyMemberAttribute(Name="decrementAddonLineItemsResponse", Namespace="urn:v1.fne.webservices.operations.flexnet.com", Order=0)]
         public AscomEntitlementHub.ManageDeviceService.linkAddonLineItemsResponseType decrementAddonLineItemsResponse1;
         
         public decrementAddonLineItemsResponse() {
@@ -10041,44 +7294,9 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
     [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
-    public partial class setDeviceStatusRequest {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="setDeviceStatusRequest", Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
-        [System.Xml.Serialization.XmlArrayItemAttribute("devices", IsNullable=false)]
-        public AscomEntitlementHub.ManageDeviceService.setDeviceStatusType[] setDeviceStatusRequest1;
-        
-        public setDeviceStatusRequest() {
-        }
-        
-        public setDeviceStatusRequest(AscomEntitlementHub.ManageDeviceService.setDeviceStatusType[] setDeviceStatusRequest1) {
-            this.setDeviceStatusRequest1 = setDeviceStatusRequest1;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
-    public partial class setDeviceStatusResponse {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="setDeviceStatusResponse", Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
-        public AscomEntitlementHub.ManageDeviceService.setDeviceStatusResponseType setDeviceStatusResponse1;
-        
-        public setDeviceStatusResponse() {
-        }
-        
-        public setDeviceStatusResponse(AscomEntitlementHub.ManageDeviceService.setDeviceStatusResponseType setDeviceStatusResponse1) {
-            this.setDeviceStatusResponse1 = setDeviceStatusResponse1;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
     public partial class generateCapabilityResponseRequest {
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="generateCapabilityResponseRequest", Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
+        [System.ServiceModel.MessageBodyMemberAttribute(Name="generateCapabilityResponseRequest", Namespace="urn:v1.fne.webservices.operations.flexnet.com", Order=0)]
         public AscomEntitlementHub.ManageDeviceService.generateCapabilityResponseRequestType generateCapabilityResponseRequest1;
         
         public generateCapabilityResponseRequest() {
@@ -10095,7 +7313,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
     public partial class generateCapabilityResponseResponse {
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="generateCapabilityResponseResponse", Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
+        [System.ServiceModel.MessageBodyMemberAttribute(Name="generateCapabilityResponseResponse", Namespace="urn:v1.fne.webservices.operations.flexnet.com", Order=0)]
         public AscomEntitlementHub.ManageDeviceService.generateCapabilityResponseResponseType generateCapabilityResponseResponse1;
         
         public generateCapabilityResponseResponse() {
@@ -10110,145 +7328,9 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
     [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
-    public partial class getUsageSummaryRequest {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="getUsageSummaryRequest", Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
-        public AscomEntitlementHub.ManageDeviceService.getUsageSummaryRequestType getUsageSummaryRequest1;
-        
-        public getUsageSummaryRequest() {
-        }
-        
-        public getUsageSummaryRequest(AscomEntitlementHub.ManageDeviceService.getUsageSummaryRequestType getUsageSummaryRequest1) {
-            this.getUsageSummaryRequest1 = getUsageSummaryRequest1;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
-    public partial class getUsageSummaryResponse {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="getUsageSummaryResponse", Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
-        public AscomEntitlementHub.ManageDeviceService.getUsageSummaryResponseType getUsageSummaryResponse1;
-        
-        public getUsageSummaryResponse() {
-        }
-        
-        public getUsageSummaryResponse(AscomEntitlementHub.ManageDeviceService.getUsageSummaryResponseType getUsageSummaryResponse1) {
-            this.getUsageSummaryResponse1 = getUsageSummaryResponse1;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
-    public partial class getUsageSummaryTimesRequest {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="getUsageSummaryTimesRequest", Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
-        public AscomEntitlementHub.ManageDeviceService.getUsageSummaryTimesRequestType getUsageSummaryTimesRequest1;
-        
-        public getUsageSummaryTimesRequest() {
-        }
-        
-        public getUsageSummaryTimesRequest(AscomEntitlementHub.ManageDeviceService.getUsageSummaryTimesRequestType getUsageSummaryTimesRequest1) {
-            this.getUsageSummaryTimesRequest1 = getUsageSummaryTimesRequest1;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
-    public partial class getUsageSummaryTimesResponse {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="getUsageSummaryTimesResponse", Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
-        public AscomEntitlementHub.ManageDeviceService.getUsageSummaryTimesResponseType getUsageSummaryTimesResponse1;
-        
-        public getUsageSummaryTimesResponse() {
-        }
-        
-        public getUsageSummaryTimesResponse(AscomEntitlementHub.ManageDeviceService.getUsageSummaryTimesResponseType getUsageSummaryTimesResponse1) {
-            this.getUsageSummaryTimesResponse1 = getUsageSummaryTimesResponse1;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
-    public partial class getUsageHistoryRequest {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="getUsageHistoryRequest", Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
-        public AscomEntitlementHub.ManageDeviceService.getUsageHistoryRequestType getUsageHistoryRequest1;
-        
-        public getUsageHistoryRequest() {
-        }
-        
-        public getUsageHistoryRequest(AscomEntitlementHub.ManageDeviceService.getUsageHistoryRequestType getUsageHistoryRequest1) {
-            this.getUsageHistoryRequest1 = getUsageHistoryRequest1;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
-    public partial class getUsageHistoryResponse {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="getUsageHistoryResponse", Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
-        public AscomEntitlementHub.ManageDeviceService.getUsageHistoryResponseType getUsageHistoryResponse1;
-        
-        public getUsageHistoryResponse() {
-        }
-        
-        public getUsageHistoryResponse(AscomEntitlementHub.ManageDeviceService.getUsageHistoryResponseType getUsageHistoryResponse1) {
-            this.getUsageHistoryResponse1 = getUsageHistoryResponse1;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
-    public partial class deleteUsageHistoryRequest {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="deleteUsageHistoryRequest", Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
-        public AscomEntitlementHub.ManageDeviceService.deleteUsageHistoryRequestType deleteUsageHistoryRequest1;
-        
-        public deleteUsageHistoryRequest() {
-        }
-        
-        public deleteUsageHistoryRequest(AscomEntitlementHub.ManageDeviceService.deleteUsageHistoryRequestType deleteUsageHistoryRequest1) {
-            this.deleteUsageHistoryRequest1 = deleteUsageHistoryRequest1;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
-    public partial class deleteUsageHistoryResponse {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="deleteUsageHistoryResponse", Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
-        public AscomEntitlementHub.ManageDeviceService.deleteUsageHistoryResponseType deleteUsageHistoryResponse1;
-        
-        public deleteUsageHistoryResponse() {
-        }
-        
-        public deleteUsageHistoryResponse(AscomEntitlementHub.ManageDeviceService.deleteUsageHistoryResponseType deleteUsageHistoryResponse1) {
-            this.deleteUsageHistoryResponse1 = deleteUsageHistoryResponse1;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
     public partial class moveDeviceRequest {
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="moveDeviceRequest", Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
+        [System.ServiceModel.MessageBodyMemberAttribute(Name="moveDeviceRequest", Namespace="urn:v1.fne.webservices.operations.flexnet.com", Order=0)]
         public AscomEntitlementHub.ManageDeviceService.moveDeviceRequestType moveDeviceRequest1;
         
         public moveDeviceRequest() {
@@ -10265,7 +7347,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
     public partial class moveDeviceResponse {
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="moveDeviceResponse", Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
+        [System.ServiceModel.MessageBodyMemberAttribute(Name="moveDeviceResponse", Namespace="urn:v1.fne.webservices.operations.flexnet.com", Order=0)]
         public AscomEntitlementHub.ManageDeviceService.moveDeviceResponseType moveDeviceResponse1;
         
         public moveDeviceResponse() {
@@ -10282,7 +7364,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
     public partial class returnHostRequest {
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="returnHostRequest", Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
+        [System.ServiceModel.MessageBodyMemberAttribute(Name="returnHostRequest", Namespace="urn:v1.fne.webservices.operations.flexnet.com", Order=0)]
         [System.Xml.Serialization.XmlArrayItemAttribute("returnHosts", IsNullable=false)]
         public AscomEntitlementHub.ManageDeviceService.returnHostType[] returnHostRequest1;
         
@@ -10300,7 +7382,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
     public partial class returnHostResponse {
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="returnHostResponse", Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
+        [System.ServiceModel.MessageBodyMemberAttribute(Name="returnHostResponse", Namespace="urn:v1.fne.webservices.operations.flexnet.com", Order=0)]
         public AscomEntitlementHub.ManageDeviceService.returnHostResponseType returnHostResponse1;
         
         public returnHostResponse() {
@@ -10317,7 +7399,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
     public partial class obsoleteHostRequest {
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="obsoleteHostRequest", Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
+        [System.ServiceModel.MessageBodyMemberAttribute(Name="obsoleteHostRequest", Namespace="urn:v1.fne.webservices.operations.flexnet.com", Order=0)]
         [System.Xml.Serialization.XmlArrayItemAttribute("host", IsNullable=false)]
         public AscomEntitlementHub.ManageDeviceService.obsoleteHostType[] obsoleteHostRequest1;
         
@@ -10335,7 +7417,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
     public partial class obsoleteHostResponse {
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="obsoleteHostResponse", Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
+        [System.ServiceModel.MessageBodyMemberAttribute(Name="obsoleteHostResponse", Namespace="urn:v1.fne.webservices.operations.flexnet.com", Order=0)]
         public AscomEntitlementHub.ManageDeviceService.obsoleteHostResponseType obsoleteHostResponse1;
         
         public obsoleteHostResponse() {
@@ -10350,77 +7432,9 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
     [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
-    public partial class getDeletedSyncRequest {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="getDeletedSyncRequest", Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
-        public AscomEntitlementHub.ManageDeviceService.getDeletedSyncRequestType getDeletedSyncRequest1;
-        
-        public getDeletedSyncRequest() {
-        }
-        
-        public getDeletedSyncRequest(AscomEntitlementHub.ManageDeviceService.getDeletedSyncRequestType getDeletedSyncRequest1) {
-            this.getDeletedSyncRequest1 = getDeletedSyncRequest1;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
-    public partial class getDeletedSyncResponse {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="getDeletedSyncResponse", Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
-        public AscomEntitlementHub.ManageDeviceService.getDeletedSyncResponseType getDeletedSyncResponse1;
-        
-        public getDeletedSyncResponse() {
-        }
-        
-        public getDeletedSyncResponse(AscomEntitlementHub.ManageDeviceService.getDeletedSyncResponseType getDeletedSyncResponse1) {
-            this.getDeletedSyncResponse1 = getDeletedSyncResponse1;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
-    public partial class restoreServedClientRequest {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="restoreServedClientRequest", Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
-        public AscomEntitlementHub.ManageDeviceService.restoreServedClientRequestType restoreServedClientRequest1;
-        
-        public restoreServedClientRequest() {
-        }
-        
-        public restoreServedClientRequest(AscomEntitlementHub.ManageDeviceService.restoreServedClientRequestType restoreServedClientRequest1) {
-            this.restoreServedClientRequest1 = restoreServedClientRequest1;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
-    public partial class restoreServedClientResponse {
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Name="restoreServedClientResponse", Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
-        public AscomEntitlementHub.ManageDeviceService.restoreServedClientResponseType restoreServedClientResponse1;
-        
-        public restoreServedClientResponse() {
-        }
-        
-        public restoreServedClientResponse(AscomEntitlementHub.ManageDeviceService.restoreServedClientResponseType restoreServedClientResponse1) {
-            this.restoreServedClientResponse1 = restoreServedClientResponse1;
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-    [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
     public partial class getAutoProvisionedServerRequest1 {
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com", Order=0)]
         public AscomEntitlementHub.ManageDeviceService.getAutoProvisionedServerRequest getAutoProvisionedServerRequest;
         
         public getAutoProvisionedServerRequest1() {
@@ -10437,7 +7451,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
     public partial class getAutoProvisionedServerResponse1 {
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com", Order=0)]
         public AscomEntitlementHub.ManageDeviceService.getAutoProvisionedServerResponse getAutoProvisionedServerResponse;
         
         public getAutoProvisionedServerResponse1() {
@@ -10454,7 +7468,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
     public partial class generateCloneDetectionReportRequest1 {
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com", Order=0)]
         public AscomEntitlementHub.ManageDeviceService.generateCloneDetectionReportRequest generateCloneDetectionReportRequest;
         
         public generateCloneDetectionReportRequest1() {
@@ -10471,7 +7485,7 @@ namespace AscomEntitlementHub.ManageDeviceService {
     [System.ServiceModel.MessageContractAttribute(IsWrapped=false)]
     public partial class generateCloneDetectionReportResponse1 {
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="urn:com.macrovision:flexnet/opsembedded", Order=0)]
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="urn:v1.fne.webservices.operations.flexnet.com", Order=0)]
         public AscomEntitlementHub.ManageDeviceService.generateCloneDetectionReportResponse generateCloneDetectionReportResponse;
         
         public generateCloneDetectionReportResponse1() {
@@ -10483,353 +7497,221 @@ namespace AscomEntitlementHub.ManageDeviceService {
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    public interface ManageDeviceServiceInterfaceChannel : AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface, System.ServiceModel.IClientChannel {
+    public interface ManageDeviceServiceInterfaceV1Channel : AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterfaceV1, System.ServiceModel.IClientChannel {
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    public partial class ManageDeviceServiceInterfaceClient : System.ServiceModel.ClientBase<AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface>, AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface {
+    public partial class ManageDeviceServiceInterfaceV1Client : System.ServiceModel.ClientBase<AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterfaceV1>, AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterfaceV1 {
         
-        public ManageDeviceServiceInterfaceClient() {
+        public ManageDeviceServiceInterfaceV1Client() {
         }
         
-        public ManageDeviceServiceInterfaceClient(string endpointConfigurationName) : 
+        public ManageDeviceServiceInterfaceV1Client(string endpointConfigurationName) : 
                 base(endpointConfigurationName) {
         }
         
-        public ManageDeviceServiceInterfaceClient(string endpointConfigurationName, string remoteAddress) : 
+        public ManageDeviceServiceInterfaceV1Client(string endpointConfigurationName, string remoteAddress) : 
                 base(endpointConfigurationName, remoteAddress) {
         }
         
-        public ManageDeviceServiceInterfaceClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
+        public ManageDeviceServiceInterfaceV1Client(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
                 base(endpointConfigurationName, remoteAddress) {
         }
         
-        public ManageDeviceServiceInterfaceClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
+        public ManageDeviceServiceInterfaceV1Client(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
                 base(binding, remoteAddress) {
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        AscomEntitlementHub.ManageDeviceService.createBaseProductResponse AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface.createBaseProduct(AscomEntitlementHub.ManageDeviceService.createBaseProductRequest request) {
-            return base.Channel.createBaseProduct(request);
-        }
-        
-        public AscomEntitlementHub.ManageDeviceService.baseProductResponseType createBaseProduct(AscomEntitlementHub.ManageDeviceService.baseProductDataType[] createBaseProductRequest1) {
-            AscomEntitlementHub.ManageDeviceService.createBaseProductRequest inValue = new AscomEntitlementHub.ManageDeviceService.createBaseProductRequest();
-            inValue.createBaseProductRequest1 = createBaseProductRequest1;
-            AscomEntitlementHub.ManageDeviceService.createBaseProductResponse retVal = ((AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface)(this)).createBaseProduct(inValue);
-            return retVal.createBaseProductResponse1;
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        AscomEntitlementHub.ManageDeviceService.updateBaseProductResponse AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface.updateBaseProduct(AscomEntitlementHub.ManageDeviceService.updateBaseProductRequest request) {
-            return base.Channel.updateBaseProduct(request);
-        }
-        
-        public AscomEntitlementHub.ManageDeviceService.baseProductResponseType updateBaseProduct(AscomEntitlementHub.ManageDeviceService.baseProductDataType[] updateBaseProductRequest1) {
-            AscomEntitlementHub.ManageDeviceService.updateBaseProductRequest inValue = new AscomEntitlementHub.ManageDeviceService.updateBaseProductRequest();
-            inValue.updateBaseProductRequest1 = updateBaseProductRequest1;
-            AscomEntitlementHub.ManageDeviceService.updateBaseProductResponse retVal = ((AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface)(this)).updateBaseProduct(inValue);
-            return retVal.updateBaseProductResponse1;
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        AscomEntitlementHub.ManageDeviceService.deleteBaseProductResponse AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface.deleteBaseProduct(AscomEntitlementHub.ManageDeviceService.deleteBaseProductRequest request) {
-            return base.Channel.deleteBaseProduct(request);
-        }
-        
-        public AscomEntitlementHub.ManageDeviceService.baseProductResponseType deleteBaseProduct(string[] deleteBaseProductRequest1) {
-            AscomEntitlementHub.ManageDeviceService.deleteBaseProductRequest inValue = new AscomEntitlementHub.ManageDeviceService.deleteBaseProductRequest();
-            inValue.deleteBaseProductRequest1 = deleteBaseProductRequest1;
-            AscomEntitlementHub.ManageDeviceService.deleteBaseProductResponse retVal = ((AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface)(this)).deleteBaseProduct(inValue);
-            return retVal.deleteBaseProductResponse1;
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        AscomEntitlementHub.ManageDeviceService.createDeviceResponse AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface.createDevice(AscomEntitlementHub.ManageDeviceService.createDeviceRequest request) {
+        AscomEntitlementHub.ManageDeviceService.createDeviceResponse AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterfaceV1.createDevice(AscomEntitlementHub.ManageDeviceService.createDeviceRequest request) {
             return base.Channel.createDevice(request);
         }
         
         public AscomEntitlementHub.ManageDeviceService.createDevResponseType createDevice(AscomEntitlementHub.ManageDeviceService.deviceDataType[] createDeviceRequest1) {
             AscomEntitlementHub.ManageDeviceService.createDeviceRequest inValue = new AscomEntitlementHub.ManageDeviceService.createDeviceRequest();
             inValue.createDeviceRequest1 = createDeviceRequest1;
-            AscomEntitlementHub.ManageDeviceService.createDeviceResponse retVal = ((AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface)(this)).createDevice(inValue);
+            AscomEntitlementHub.ManageDeviceService.createDeviceResponse retVal = ((AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterfaceV1)(this)).createDevice(inValue);
             return retVal.createDeviceResponse1;
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        AscomEntitlementHub.ManageDeviceService.createTestDeviceResponse AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface.createTestDevice(AscomEntitlementHub.ManageDeviceService.createTestDeviceRequest request) {
-            return base.Channel.createTestDevice(request);
-        }
-        
-        public AscomEntitlementHub.ManageDeviceService.createDevResponseType createTestDevice(AscomEntitlementHub.ManageDeviceService.deviceDataType[] createTestDeviceRequest1) {
-            AscomEntitlementHub.ManageDeviceService.createTestDeviceRequest inValue = new AscomEntitlementHub.ManageDeviceService.createTestDeviceRequest();
-            inValue.createTestDeviceRequest1 = createTestDeviceRequest1;
-            AscomEntitlementHub.ManageDeviceService.createTestDeviceResponse retVal = ((AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface)(this)).createTestDevice(inValue);
-            return retVal.createTestDeviceResponse1;
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        AscomEntitlementHub.ManageDeviceService.deleteDeviceResponse AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface.deleteDevice(AscomEntitlementHub.ManageDeviceService.deleteDeviceRequest request) {
+        AscomEntitlementHub.ManageDeviceService.deleteDeviceResponse AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterfaceV1.deleteDevice(AscomEntitlementHub.ManageDeviceService.deleteDeviceRequest request) {
             return base.Channel.deleteDevice(request);
         }
         
         public AscomEntitlementHub.ManageDeviceService.deleteDeviceResponseType deleteDevice(AscomEntitlementHub.ManageDeviceService.deviceIdentifier[] deleteDeviceRequest1) {
             AscomEntitlementHub.ManageDeviceService.deleteDeviceRequest inValue = new AscomEntitlementHub.ManageDeviceService.deleteDeviceRequest();
             inValue.deleteDeviceRequest1 = deleteDeviceRequest1;
-            AscomEntitlementHub.ManageDeviceService.deleteDeviceResponse retVal = ((AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface)(this)).deleteDevice(inValue);
+            AscomEntitlementHub.ManageDeviceService.deleteDeviceResponse retVal = ((AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterfaceV1)(this)).deleteDevice(inValue);
             return retVal.deleteDeviceResponse1;
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        AscomEntitlementHub.ManageDeviceService.updateDeviceResponse AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface.updateDevice(AscomEntitlementHub.ManageDeviceService.updateDeviceRequest request) {
+        AscomEntitlementHub.ManageDeviceService.updateDeviceResponse AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterfaceV1.updateDevice(AscomEntitlementHub.ManageDeviceService.updateDeviceRequest request) {
             return base.Channel.updateDevice(request);
         }
         
         public AscomEntitlementHub.ManageDeviceService.updateDevResponseType updateDevice(AscomEntitlementHub.ManageDeviceService.updateDevDataType[] updateDeviceRequest1) {
             AscomEntitlementHub.ManageDeviceService.updateDeviceRequest inValue = new AscomEntitlementHub.ManageDeviceService.updateDeviceRequest();
             inValue.updateDeviceRequest1 = updateDeviceRequest1;
-            AscomEntitlementHub.ManageDeviceService.updateDeviceResponse retVal = ((AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface)(this)).updateDevice(inValue);
+            AscomEntitlementHub.ManageDeviceService.updateDeviceResponse retVal = ((AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterfaceV1)(this)).updateDevice(inValue);
             return retVal.updateDeviceResponse1;
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        AscomEntitlementHub.ManageDeviceService.generatePrebuiltLicenseResponse AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface.generatePrebuiltLicense(AscomEntitlementHub.ManageDeviceService.generatePrebuiltLicenseRequest request) {
+        AscomEntitlementHub.ManageDeviceService.generatePrebuiltLicenseResponse AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterfaceV1.generatePrebuiltLicense(AscomEntitlementHub.ManageDeviceService.generatePrebuiltLicenseRequest request) {
             return base.Channel.generatePrebuiltLicense(request);
         }
         
         public AscomEntitlementHub.ManageDeviceService.generatePrebuiltLicenseResponseType generatePrebuiltLicense(AscomEntitlementHub.ManageDeviceService.generatePrebuiltLicenseDataType[] generatePrebuiltLicenseRequest1) {
             AscomEntitlementHub.ManageDeviceService.generatePrebuiltLicenseRequest inValue = new AscomEntitlementHub.ManageDeviceService.generatePrebuiltLicenseRequest();
             inValue.generatePrebuiltLicenseRequest1 = generatePrebuiltLicenseRequest1;
-            AscomEntitlementHub.ManageDeviceService.generatePrebuiltLicenseResponse retVal = ((AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface)(this)).generatePrebuiltLicense(inValue);
+            AscomEntitlementHub.ManageDeviceService.generatePrebuiltLicenseResponse retVal = ((AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterfaceV1)(this)).generatePrebuiltLicense(inValue);
             return retVal.generatePrebuiltLicenseResponse1;
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        AscomEntitlementHub.ManageDeviceService.getDevicesQueryResponse AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface.getDevicesQuery(AscomEntitlementHub.ManageDeviceService.getDevicesQueryRequest request) {
+        AscomEntitlementHub.ManageDeviceService.getDevicesQueryResponse AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterfaceV1.getDevicesQuery(AscomEntitlementHub.ManageDeviceService.getDevicesQueryRequest request) {
             return base.Channel.getDevicesQuery(request);
         }
         
         public AscomEntitlementHub.ManageDeviceService.getDevicesResponseType getDevicesQuery(AscomEntitlementHub.ManageDeviceService.getDevicesRequestType getDevicesRequest) {
             AscomEntitlementHub.ManageDeviceService.getDevicesQueryRequest inValue = new AscomEntitlementHub.ManageDeviceService.getDevicesQueryRequest();
             inValue.getDevicesRequest = getDevicesRequest;
-            AscomEntitlementHub.ManageDeviceService.getDevicesQueryResponse retVal = ((AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface)(this)).getDevicesQuery(inValue);
+            AscomEntitlementHub.ManageDeviceService.getDevicesQueryResponse retVal = ((AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterfaceV1)(this)).getDevicesQuery(inValue);
             return retVal.getDevicesResponse;
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        AscomEntitlementHub.ManageDeviceService.getDeviceCountResponse AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface.getDeviceCount(AscomEntitlementHub.ManageDeviceService.getDeviceCountRequest request) {
+        AscomEntitlementHub.ManageDeviceService.getDeviceCountResponse AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterfaceV1.getDeviceCount(AscomEntitlementHub.ManageDeviceService.getDeviceCountRequest request) {
             return base.Channel.getDeviceCount(request);
         }
         
         public AscomEntitlementHub.ManageDeviceService.getDeviceCountResponseType getDeviceCount(AscomEntitlementHub.ManageDeviceService.getDevicesCountRequestType getDeviceCountRequest1) {
             AscomEntitlementHub.ManageDeviceService.getDeviceCountRequest inValue = new AscomEntitlementHub.ManageDeviceService.getDeviceCountRequest();
             inValue.getDeviceCountRequest1 = getDeviceCountRequest1;
-            AscomEntitlementHub.ManageDeviceService.getDeviceCountResponse retVal = ((AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface)(this)).getDeviceCount(inValue);
+            AscomEntitlementHub.ManageDeviceService.getDeviceCountResponse retVal = ((AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterfaceV1)(this)).getDeviceCount(inValue);
             return retVal.getDeviceCountResponse1;
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        AscomEntitlementHub.ManageDeviceService.linkAddonLineItemsResponse AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface.linkAddonLineItems(AscomEntitlementHub.ManageDeviceService.linkAddonLineItemsRequest request) {
+        AscomEntitlementHub.ManageDeviceService.linkAddonLineItemsResponse AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterfaceV1.linkAddonLineItems(AscomEntitlementHub.ManageDeviceService.linkAddonLineItemsRequest request) {
             return base.Channel.linkAddonLineItems(request);
         }
         
         public AscomEntitlementHub.ManageDeviceService.linkAddonLineItemsResponseType linkAddonLineItems(AscomEntitlementHub.ManageDeviceService.linkAddonLineItemDataType[] linkAddonLineItemsRequest1) {
             AscomEntitlementHub.ManageDeviceService.linkAddonLineItemsRequest inValue = new AscomEntitlementHub.ManageDeviceService.linkAddonLineItemsRequest();
             inValue.linkAddonLineItemsRequest1 = linkAddonLineItemsRequest1;
-            AscomEntitlementHub.ManageDeviceService.linkAddonLineItemsResponse retVal = ((AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface)(this)).linkAddonLineItems(inValue);
+            AscomEntitlementHub.ManageDeviceService.linkAddonLineItemsResponse retVal = ((AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterfaceV1)(this)).linkAddonLineItems(inValue);
             return retVal.linkAddonLineItemsResponse1;
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        AscomEntitlementHub.ManageDeviceService.deleteAddonLineItemsResponse AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface.deleteAddonLineItems(AscomEntitlementHub.ManageDeviceService.deleteAddonLineItemsRequest request) {
+        AscomEntitlementHub.ManageDeviceService.deleteAddonLineItemsResponse AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterfaceV1.deleteAddonLineItems(AscomEntitlementHub.ManageDeviceService.deleteAddonLineItemsRequest request) {
             return base.Channel.deleteAddonLineItems(request);
         }
         
         public AscomEntitlementHub.ManageDeviceService.deleteAddonLineItemsResponseType deleteAddonLineItems(AscomEntitlementHub.ManageDeviceService.deleteAddonLineItemDataType[] deleteAddonLineItemsRequest1) {
             AscomEntitlementHub.ManageDeviceService.deleteAddonLineItemsRequest inValue = new AscomEntitlementHub.ManageDeviceService.deleteAddonLineItemsRequest();
             inValue.deleteAddonLineItemsRequest1 = deleteAddonLineItemsRequest1;
-            AscomEntitlementHub.ManageDeviceService.deleteAddonLineItemsResponse retVal = ((AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface)(this)).deleteAddonLineItems(inValue);
+            AscomEntitlementHub.ManageDeviceService.deleteAddonLineItemsResponse retVal = ((AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterfaceV1)(this)).deleteAddonLineItems(inValue);
             return retVal.deleteAddonLineItemsResponse1;
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        AscomEntitlementHub.ManageDeviceService.incrementAddonLineItemsResponse AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface.incrementAddonLineItems(AscomEntitlementHub.ManageDeviceService.incrementAddonLineItemsRequest request) {
+        AscomEntitlementHub.ManageDeviceService.incrementAddonLineItemsResponse AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterfaceV1.incrementAddonLineItems(AscomEntitlementHub.ManageDeviceService.incrementAddonLineItemsRequest request) {
             return base.Channel.incrementAddonLineItems(request);
         }
         
         public AscomEntitlementHub.ManageDeviceService.linkAddonLineItemsResponseType incrementAddonLineItems(AscomEntitlementHub.ManageDeviceService.linkAddonLineItemDataType[] incrementAddonLineItemsRequest1) {
             AscomEntitlementHub.ManageDeviceService.incrementAddonLineItemsRequest inValue = new AscomEntitlementHub.ManageDeviceService.incrementAddonLineItemsRequest();
             inValue.incrementAddonLineItemsRequest1 = incrementAddonLineItemsRequest1;
-            AscomEntitlementHub.ManageDeviceService.incrementAddonLineItemsResponse retVal = ((AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface)(this)).incrementAddonLineItems(inValue);
+            AscomEntitlementHub.ManageDeviceService.incrementAddonLineItemsResponse retVal = ((AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterfaceV1)(this)).incrementAddonLineItems(inValue);
             return retVal.incrementAddonLineItemsResponse1;
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        AscomEntitlementHub.ManageDeviceService.decrementAddonLineItemsResponse AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface.decrementAddonLineItems(AscomEntitlementHub.ManageDeviceService.decrementAddonLineItemsRequest request) {
+        AscomEntitlementHub.ManageDeviceService.decrementAddonLineItemsResponse AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterfaceV1.decrementAddonLineItems(AscomEntitlementHub.ManageDeviceService.decrementAddonLineItemsRequest request) {
             return base.Channel.decrementAddonLineItems(request);
         }
         
         public AscomEntitlementHub.ManageDeviceService.linkAddonLineItemsResponseType decrementAddonLineItems(AscomEntitlementHub.ManageDeviceService.linkAddonLineItemDataType[] decrementAddonLineItemsRequest1) {
             AscomEntitlementHub.ManageDeviceService.decrementAddonLineItemsRequest inValue = new AscomEntitlementHub.ManageDeviceService.decrementAddonLineItemsRequest();
             inValue.decrementAddonLineItemsRequest1 = decrementAddonLineItemsRequest1;
-            AscomEntitlementHub.ManageDeviceService.decrementAddonLineItemsResponse retVal = ((AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface)(this)).decrementAddonLineItems(inValue);
+            AscomEntitlementHub.ManageDeviceService.decrementAddonLineItemsResponse retVal = ((AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterfaceV1)(this)).decrementAddonLineItems(inValue);
             return retVal.decrementAddonLineItemsResponse1;
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        AscomEntitlementHub.ManageDeviceService.setDeviceStatusResponse AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface.setDeviceStatus(AscomEntitlementHub.ManageDeviceService.setDeviceStatusRequest request) {
-            return base.Channel.setDeviceStatus(request);
-        }
-        
-        public AscomEntitlementHub.ManageDeviceService.setDeviceStatusResponseType setDeviceStatus(AscomEntitlementHub.ManageDeviceService.setDeviceStatusType[] setDeviceStatusRequest1) {
-            AscomEntitlementHub.ManageDeviceService.setDeviceStatusRequest inValue = new AscomEntitlementHub.ManageDeviceService.setDeviceStatusRequest();
-            inValue.setDeviceStatusRequest1 = setDeviceStatusRequest1;
-            AscomEntitlementHub.ManageDeviceService.setDeviceStatusResponse retVal = ((AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface)(this)).setDeviceStatus(inValue);
-            return retVal.setDeviceStatusResponse1;
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        AscomEntitlementHub.ManageDeviceService.generateCapabilityResponseResponse AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface.generateCapabilityResponse(AscomEntitlementHub.ManageDeviceService.generateCapabilityResponseRequest request) {
+        AscomEntitlementHub.ManageDeviceService.generateCapabilityResponseResponse AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterfaceV1.generateCapabilityResponse(AscomEntitlementHub.ManageDeviceService.generateCapabilityResponseRequest request) {
             return base.Channel.generateCapabilityResponse(request);
         }
         
         public AscomEntitlementHub.ManageDeviceService.generateCapabilityResponseResponseType generateCapabilityResponse(AscomEntitlementHub.ManageDeviceService.generateCapabilityResponseRequestType generateCapabilityResponseRequest1) {
             AscomEntitlementHub.ManageDeviceService.generateCapabilityResponseRequest inValue = new AscomEntitlementHub.ManageDeviceService.generateCapabilityResponseRequest();
             inValue.generateCapabilityResponseRequest1 = generateCapabilityResponseRequest1;
-            AscomEntitlementHub.ManageDeviceService.generateCapabilityResponseResponse retVal = ((AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface)(this)).generateCapabilityResponse(inValue);
+            AscomEntitlementHub.ManageDeviceService.generateCapabilityResponseResponse retVal = ((AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterfaceV1)(this)).generateCapabilityResponse(inValue);
             return retVal.generateCapabilityResponseResponse1;
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        AscomEntitlementHub.ManageDeviceService.getUsageSummaryResponse AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface.getUsageSummary(AscomEntitlementHub.ManageDeviceService.getUsageSummaryRequest request) {
-            return base.Channel.getUsageSummary(request);
-        }
-        
-        public AscomEntitlementHub.ManageDeviceService.getUsageSummaryResponseType getUsageSummary(AscomEntitlementHub.ManageDeviceService.getUsageSummaryRequestType getUsageSummaryRequest1) {
-            AscomEntitlementHub.ManageDeviceService.getUsageSummaryRequest inValue = new AscomEntitlementHub.ManageDeviceService.getUsageSummaryRequest();
-            inValue.getUsageSummaryRequest1 = getUsageSummaryRequest1;
-            AscomEntitlementHub.ManageDeviceService.getUsageSummaryResponse retVal = ((AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface)(this)).getUsageSummary(inValue);
-            return retVal.getUsageSummaryResponse1;
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        AscomEntitlementHub.ManageDeviceService.getUsageSummaryTimesResponse AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface.getUsageSummaryTimes(AscomEntitlementHub.ManageDeviceService.getUsageSummaryTimesRequest request) {
-            return base.Channel.getUsageSummaryTimes(request);
-        }
-        
-        public AscomEntitlementHub.ManageDeviceService.getUsageSummaryTimesResponseType getUsageSummaryTimes(AscomEntitlementHub.ManageDeviceService.getUsageSummaryTimesRequestType getUsageSummaryTimesRequest1) {
-            AscomEntitlementHub.ManageDeviceService.getUsageSummaryTimesRequest inValue = new AscomEntitlementHub.ManageDeviceService.getUsageSummaryTimesRequest();
-            inValue.getUsageSummaryTimesRequest1 = getUsageSummaryTimesRequest1;
-            AscomEntitlementHub.ManageDeviceService.getUsageSummaryTimesResponse retVal = ((AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface)(this)).getUsageSummaryTimes(inValue);
-            return retVal.getUsageSummaryTimesResponse1;
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        AscomEntitlementHub.ManageDeviceService.getUsageHistoryResponse AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface.getUsageHistory(AscomEntitlementHub.ManageDeviceService.getUsageHistoryRequest request) {
-            return base.Channel.getUsageHistory(request);
-        }
-        
-        public AscomEntitlementHub.ManageDeviceService.getUsageHistoryResponseType getUsageHistory(AscomEntitlementHub.ManageDeviceService.getUsageHistoryRequestType getUsageHistoryRequest1) {
-            AscomEntitlementHub.ManageDeviceService.getUsageHistoryRequest inValue = new AscomEntitlementHub.ManageDeviceService.getUsageHistoryRequest();
-            inValue.getUsageHistoryRequest1 = getUsageHistoryRequest1;
-            AscomEntitlementHub.ManageDeviceService.getUsageHistoryResponse retVal = ((AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface)(this)).getUsageHistory(inValue);
-            return retVal.getUsageHistoryResponse1;
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        AscomEntitlementHub.ManageDeviceService.deleteUsageHistoryResponse AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface.deleteUsageHistory(AscomEntitlementHub.ManageDeviceService.deleteUsageHistoryRequest request) {
-            return base.Channel.deleteUsageHistory(request);
-        }
-        
-        public AscomEntitlementHub.ManageDeviceService.deleteUsageHistoryResponseType deleteUsageHistory(AscomEntitlementHub.ManageDeviceService.deleteUsageHistoryRequestType deleteUsageHistoryRequest1) {
-            AscomEntitlementHub.ManageDeviceService.deleteUsageHistoryRequest inValue = new AscomEntitlementHub.ManageDeviceService.deleteUsageHistoryRequest();
-            inValue.deleteUsageHistoryRequest1 = deleteUsageHistoryRequest1;
-            AscomEntitlementHub.ManageDeviceService.deleteUsageHistoryResponse retVal = ((AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface)(this)).deleteUsageHistory(inValue);
-            return retVal.deleteUsageHistoryResponse1;
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        AscomEntitlementHub.ManageDeviceService.moveDeviceResponse AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface.moveDevice(AscomEntitlementHub.ManageDeviceService.moveDeviceRequest request) {
+        AscomEntitlementHub.ManageDeviceService.moveDeviceResponse AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterfaceV1.moveDevice(AscomEntitlementHub.ManageDeviceService.moveDeviceRequest request) {
             return base.Channel.moveDevice(request);
         }
         
         public AscomEntitlementHub.ManageDeviceService.moveDeviceResponseType moveDevice(AscomEntitlementHub.ManageDeviceService.moveDeviceRequestType moveDeviceRequest1) {
             AscomEntitlementHub.ManageDeviceService.moveDeviceRequest inValue = new AscomEntitlementHub.ManageDeviceService.moveDeviceRequest();
             inValue.moveDeviceRequest1 = moveDeviceRequest1;
-            AscomEntitlementHub.ManageDeviceService.moveDeviceResponse retVal = ((AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface)(this)).moveDevice(inValue);
+            AscomEntitlementHub.ManageDeviceService.moveDeviceResponse retVal = ((AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterfaceV1)(this)).moveDevice(inValue);
             return retVal.moveDeviceResponse1;
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        AscomEntitlementHub.ManageDeviceService.returnHostResponse AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface.returnHost(AscomEntitlementHub.ManageDeviceService.returnHostRequest request) {
+        AscomEntitlementHub.ManageDeviceService.returnHostResponse AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterfaceV1.returnHost(AscomEntitlementHub.ManageDeviceService.returnHostRequest request) {
             return base.Channel.returnHost(request);
         }
         
         public AscomEntitlementHub.ManageDeviceService.returnHostResponseType returnHost(AscomEntitlementHub.ManageDeviceService.returnHostType[] returnHostRequest1) {
             AscomEntitlementHub.ManageDeviceService.returnHostRequest inValue = new AscomEntitlementHub.ManageDeviceService.returnHostRequest();
             inValue.returnHostRequest1 = returnHostRequest1;
-            AscomEntitlementHub.ManageDeviceService.returnHostResponse retVal = ((AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface)(this)).returnHost(inValue);
+            AscomEntitlementHub.ManageDeviceService.returnHostResponse retVal = ((AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterfaceV1)(this)).returnHost(inValue);
             return retVal.returnHostResponse1;
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        AscomEntitlementHub.ManageDeviceService.obsoleteHostResponse AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface.obsoleteHost(AscomEntitlementHub.ManageDeviceService.obsoleteHostRequest request) {
+        AscomEntitlementHub.ManageDeviceService.obsoleteHostResponse AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterfaceV1.obsoleteHost(AscomEntitlementHub.ManageDeviceService.obsoleteHostRequest request) {
             return base.Channel.obsoleteHost(request);
         }
         
         public AscomEntitlementHub.ManageDeviceService.obsoleteHostResponseType obsoleteHost(AscomEntitlementHub.ManageDeviceService.obsoleteHostType[] obsoleteHostRequest1) {
             AscomEntitlementHub.ManageDeviceService.obsoleteHostRequest inValue = new AscomEntitlementHub.ManageDeviceService.obsoleteHostRequest();
             inValue.obsoleteHostRequest1 = obsoleteHostRequest1;
-            AscomEntitlementHub.ManageDeviceService.obsoleteHostResponse retVal = ((AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface)(this)).obsoleteHost(inValue);
+            AscomEntitlementHub.ManageDeviceService.obsoleteHostResponse retVal = ((AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterfaceV1)(this)).obsoleteHost(inValue);
             return retVal.obsoleteHostResponse1;
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        AscomEntitlementHub.ManageDeviceService.getDeletedSyncResponse AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface.getDeletedSync(AscomEntitlementHub.ManageDeviceService.getDeletedSyncRequest request) {
-            return base.Channel.getDeletedSync(request);
-        }
-        
-        public AscomEntitlementHub.ManageDeviceService.getDeletedSyncResponseType getDeletedSync(AscomEntitlementHub.ManageDeviceService.getDeletedSyncRequestType getDeletedSyncRequest1) {
-            AscomEntitlementHub.ManageDeviceService.getDeletedSyncRequest inValue = new AscomEntitlementHub.ManageDeviceService.getDeletedSyncRequest();
-            inValue.getDeletedSyncRequest1 = getDeletedSyncRequest1;
-            AscomEntitlementHub.ManageDeviceService.getDeletedSyncResponse retVal = ((AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface)(this)).getDeletedSync(inValue);
-            return retVal.getDeletedSyncResponse1;
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        AscomEntitlementHub.ManageDeviceService.restoreServedClientResponse AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface.restoreServedClient(AscomEntitlementHub.ManageDeviceService.restoreServedClientRequest request) {
-            return base.Channel.restoreServedClient(request);
-        }
-        
-        public AscomEntitlementHub.ManageDeviceService.restoreServedClientResponseType restoreServedClient(AscomEntitlementHub.ManageDeviceService.restoreServedClientRequestType restoreServedClientRequest1) {
-            AscomEntitlementHub.ManageDeviceService.restoreServedClientRequest inValue = new AscomEntitlementHub.ManageDeviceService.restoreServedClientRequest();
-            inValue.restoreServedClientRequest1 = restoreServedClientRequest1;
-            AscomEntitlementHub.ManageDeviceService.restoreServedClientResponse retVal = ((AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface)(this)).restoreServedClient(inValue);
-            return retVal.restoreServedClientResponse1;
-        }
-        
-        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        AscomEntitlementHub.ManageDeviceService.getAutoProvisionedServerResponse1 AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface.getAutoProvisionedServer(AscomEntitlementHub.ManageDeviceService.getAutoProvisionedServerRequest1 request) {
+        AscomEntitlementHub.ManageDeviceService.getAutoProvisionedServerResponse1 AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterfaceV1.getAutoProvisionedServer(AscomEntitlementHub.ManageDeviceService.getAutoProvisionedServerRequest1 request) {
             return base.Channel.getAutoProvisionedServer(request);
         }
         
         public AscomEntitlementHub.ManageDeviceService.getAutoProvisionedServerResponse getAutoProvisionedServer(AscomEntitlementHub.ManageDeviceService.getAutoProvisionedServerRequest getAutoProvisionedServerRequest) {
             AscomEntitlementHub.ManageDeviceService.getAutoProvisionedServerRequest1 inValue = new AscomEntitlementHub.ManageDeviceService.getAutoProvisionedServerRequest1();
             inValue.getAutoProvisionedServerRequest = getAutoProvisionedServerRequest;
-            AscomEntitlementHub.ManageDeviceService.getAutoProvisionedServerResponse1 retVal = ((AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface)(this)).getAutoProvisionedServer(inValue);
+            AscomEntitlementHub.ManageDeviceService.getAutoProvisionedServerResponse1 retVal = ((AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterfaceV1)(this)).getAutoProvisionedServer(inValue);
             return retVal.getAutoProvisionedServerResponse;
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
-        AscomEntitlementHub.ManageDeviceService.generateCloneDetectionReportResponse1 AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface.generateCloneDetectionReport(AscomEntitlementHub.ManageDeviceService.generateCloneDetectionReportRequest1 request) {
+        AscomEntitlementHub.ManageDeviceService.generateCloneDetectionReportResponse1 AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterfaceV1.generateCloneDetectionReport(AscomEntitlementHub.ManageDeviceService.generateCloneDetectionReportRequest1 request) {
             return base.Channel.generateCloneDetectionReport(request);
         }
         
         public AscomEntitlementHub.ManageDeviceService.generateCloneDetectionReportResponse generateCloneDetectionReport(AscomEntitlementHub.ManageDeviceService.generateCloneDetectionReportRequest generateCloneDetectionReportRequest) {
             AscomEntitlementHub.ManageDeviceService.generateCloneDetectionReportRequest1 inValue = new AscomEntitlementHub.ManageDeviceService.generateCloneDetectionReportRequest1();
             inValue.generateCloneDetectionReportRequest = generateCloneDetectionReportRequest;
-            AscomEntitlementHub.ManageDeviceService.generateCloneDetectionReportResponse1 retVal = ((AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterface)(this)).generateCloneDetectionReport(inValue);
+            AscomEntitlementHub.ManageDeviceService.generateCloneDetectionReportResponse1 retVal = ((AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterfaceV1)(this)).generateCloneDetectionReport(inValue);
             return retVal.generateCloneDetectionReportResponse;
         }
     }

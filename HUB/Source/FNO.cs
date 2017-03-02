@@ -127,14 +127,14 @@ namespace FNO
             SSL = ssl;
         }
 
-        public AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterfaceClient getManageDeviceService()
+        public AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterfaceV1Client getManageDeviceService()
         {
             var endpointName = "ManageDeviceService";
             if (SSL)
             {
                 endpointName += "_Secure";
             }
-            var service = new AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterfaceClient(endpointName);
+            var service = new AscomEntitlementHub.ManageDeviceService.ManageDeviceServiceInterfaceV1Client(endpointName);
 
             m_fno.initialize(service.ClientCredentials, service.Endpoint);
 

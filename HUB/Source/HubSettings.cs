@@ -307,7 +307,20 @@ namespace AscomEntitlementHub
                 return false;
             }
         }
+        public Boolean WSIncludeSubOrgs
+        {
+            get
+            {
+                bool value;
 
+                if (Boolean.TryParse(ConfigurationManager.AppSettings["hub.ws.include-suborgs"], out value))
+                {
+                    return value;
+                }
+
+                return false;
+            }
+        }
         public Boolean DumpEnabled
         {
             get

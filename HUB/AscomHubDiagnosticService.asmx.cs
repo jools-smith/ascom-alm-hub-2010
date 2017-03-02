@@ -32,6 +32,7 @@ namespace AscomEntitlementHub
                 settings.Add(new HubSetting { Key = "FnoDomain", Value = Global.Settings.FnoDomain });
                 settings.Add(new HubSetting { Key = "FnoUseSsl", Value = Global.Settings.FnoUseSsl.ToString() });
                 settings.Add(new HubSetting { Key = "UserId", Value = Global.Settings.UserId });
+                settings.Add(new HubSetting { Key = "WSIncludeSubOrgs", Value = Global.Settings.WSIncludeSubOrgs.ToString() });
 
                 settings.Add(new HubSetting { Key = "DumpEnabled", Value = Global.Settings.DumpEnabled.ToString() });
                 settings.Add(new HubSetting { Key = "DumpFilename", Value = Global.Settings.DumpFilename });
