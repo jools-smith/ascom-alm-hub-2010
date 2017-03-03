@@ -34,6 +34,9 @@ namespace AscomEntitlementHub
             public String Name { get; set; }
             public String DisplayName { get; set; }
         }
+
+
+
         [WebMethod]
         public FNOODResponse GetAvailableLicenseServers(String memberEmail, String memberPassword)
         {
@@ -64,6 +67,7 @@ namespace AscomEntitlementHub
                     return transaction.complete(responseManager.createFailureResponse("Member '" + memberEmail + "' cannot be found", RegistrationResultCode.Fail_MemberInvalid));
                 }
 
+                var orgs = new HashSet<String>();
                 var candidates = new HashSet<String>();
 
                 //get ORGS where member is active
@@ -98,7 +102,7 @@ namespace AscomEntitlementHub
                 }
 
                 // include sub-orgs in the processing...
-                if (Global.Settings.WSIncludeSubOrgs)
+                if (Global.Settings.GetAvailableServersIncludeSuborgs)
                 {
                     while (candidates.Count() > 0)
                     {
@@ -132,21 +136,23 @@ namespace AscomEntitlementHub
 
                 var generator = new ResponseGenerator();
 
-                foreach (var soldTo in organizations)
+                if (Global.Settings.GetAvailableServersUseFilter)
                 {
-                    var response = services.getServers(transaction, soldTo.Value);
+                    var response = services.getAllCloudServers(transaction);
 
                     if (response.statusInfo.status != ManageDeviceService.OpsEmbeddedStatusType.SUCCESS)
                     {
                         return transaction.complete(responseManager.createFailureResponse(response));
                     }
 
-                    var filtered = response.responseData.
-                        Where(x => x != null).
-                        Where(x => x.soldTo != null).
-                        Where(x => x.deviceIdentifier != null).
-                        Where(x => x.deviceIdentifier.deviceIdType == ManageDeviceService.deviceIdTypeType.STRING).
-                        Where(x => x.deviceStatus == ManageDeviceService.deviceStatusType.ACTIVE);
+                    /** now apply filter */
+                    var filtered = response.responseData   
+                        .Where(x => x != null &&
+                                    x.deviceIdentifier != null &&
+                                    x.deviceIdentifier.deviceIdType == ManageDeviceService.deviceIdTypeType.STRING &&
+                                    x.deviceStatus == ManageDeviceService.deviceStatusType.ACTIVE &&
+                                    x.soldTo != null && 
+                                    organizations.ContainsKey(x.soldTo.id));
 
                     /** select active devices of type string */
                     foreach (var item in filtered)
@@ -162,6 +168,41 @@ namespace AscomEntitlementHub
                             HostTypeName = item.hostTypeName.name
                         },
                         Formatting.None);
+                    }
+                }
+                else
+                {
+                    foreach (var soldTo in organizations)
+                    {
+                        var response = services.getServers(transaction, soldTo.Value);
+
+                        if (response.statusInfo.status != ManageDeviceService.OpsEmbeddedStatusType.SUCCESS)
+                        {
+                            return transaction.complete(responseManager.createFailureResponse(response));
+                        }
+
+                        var filtered = response.responseData.
+                            Where(x => x != null).
+                            Where(x => x.soldTo != null).
+                            Where(x => x.deviceIdentifier != null).
+                            Where(x => x.deviceIdentifier.deviceIdType == ManageDeviceService.deviceIdTypeType.STRING).
+                            Where(x => x.deviceStatus == ManageDeviceService.deviceStatusType.ACTIVE);
+
+                        /** select active devices of type string */
+                        foreach (var item in filtered)
+                        {
+                            generator.Cargo[item.deviceIdentifier.deviceId] = Global.serialize(new OrgResponse
+                            {
+                                DeviceId = item.deviceIdentifier.deviceId,
+                                Description = item.description,
+                                Alias = item.alias,
+                                OrgId = item.soldTo.id,
+                                OrgName = item.soldTo.name,                       // looks like a bug here!
+                                OrgDisplayName = item.soldTo.displayName,
+                                HostTypeName = item.hostTypeName.name
+                            },
+                            Formatting.None);
+                        }
                     }
                 }
 

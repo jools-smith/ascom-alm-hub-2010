@@ -307,13 +307,27 @@ namespace AscomEntitlementHub
                 return false;
             }
         }
-        public Boolean WSIncludeSubOrgs
+        public Boolean GetAvailableServersIncludeSuborgs
         {
             get
             {
                 bool value;
 
-                if (Boolean.TryParse(ConfigurationManager.AppSettings["hub.ws.include-suborgs"], out value))
+                if (Boolean.TryParse(ConfigurationManager.AppSettings["hub.getAvailableServers.includeSuborgs"], out value))
+                {
+                    return value;
+                }
+
+                return false;
+            }
+        }
+        public Boolean GetAvailableServersUseFilter
+        {
+            get
+            {
+                bool value;
+
+                if (Boolean.TryParse(ConfigurationManager.AppSettings["hub.getAvailableServers.useFilter"], out value))
                 {
                     return value;
                 }

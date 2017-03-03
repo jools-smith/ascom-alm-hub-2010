@@ -762,7 +762,7 @@ namespace AscomEntitlementHub
         }
 
 
-        public ManageDeviceService.getDevicesResponseType getAllServers(Transaction transaction)
+        public ManageDeviceService.getDevicesResponseType getAllCloudServers(Transaction transaction)
         {
             var content = new List<ManageDeviceService.deviceQueryDataType>();
             var actualResponse = new ManageDeviceService.getDevicesResponseType();
@@ -778,8 +778,6 @@ namespace AscomEntitlementHub
                             searchType = ManageDeviceService.simpleSearchType.EQUALS,
                             value = ManageDeviceService.deviceStatusType.ACTIVE
                         },
-                        isServer = true,
-                        isServerSpecified = true,
                         deviceIdType = new ManageDeviceService.DeviceIdTypeQueryType
                         {
                             searchType = ManageDeviceService.enumSearchType.EQUALS,
