@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Text;
+using AscomEntitlementHub.Properties;
 
 
 namespace AscomEntitlementHub
@@ -26,22 +27,43 @@ namespace AscomEntitlementHub
         //DEBUG ONLY remove later
         public ProductPackagingService.getFeaturesQueryResponseType queryFeatures(Transaction transaction)
         {
-            var request = new ProductPackagingService.getFeaturesQueryRequestType
+
+            var content = new List<ProductPackagingService.featureQueryDataType>();
+            var actualResponse = new ProductPackagingService.getFeaturesQueryResponseType();
+
+            for (int pageNumber = 1; ; pageNumber++)
             {
-                batchSize = "25",
-                pageNumber = "1",
-                queryParams = new ProductPackagingService.featureQueryParametersType
+                var request = new ProductPackagingService.getFeaturesQueryRequestType
                 {
+                    queryParams = new ProductPackagingService.featureQueryParametersType
+                    {
+                    },
+                    batchSize = Global.Settings.HubBatchSize.ToString(),
+                    pageNumber = pageNumber.ToString()
+                };
+                transaction.append("query features request - page:" + pageNumber, request);
+
+                var response = m_fno.getProductPackagingService().getFeaturesQuery(request);
+                transaction.append("query features response", response);
+
+                actualResponse.statusInfo = response.statusInfo;
+
+                if (response.statusInfo.status != ProductPackagingService.StatusType.SUCCESS || response.responseData == null)
+                {
+                    break;
                 }
-            };
 
-            transaction.append("query features request", request);
+                content.AddRange(response.responseData);
 
-            var response = m_fno.getProductPackagingService().getFeaturesQuery(request);
+                if (response.responseData.Length < Global.Settings.HubBatchSize)
+                {
+                    break;
+                }
+            }
 
-            transaction.append("query features response", response);
-
-            return response;
+            // construct response object;
+            actualResponse.responseData = content.ToArray();
+            return actualResponse;
         }
 
         public EntitlementOrderService.createSimpleEntitlementResponseType createUpdateEntitlement(Transaction transaction, FNOODEntitlement order, Boolean createOnly)
@@ -58,7 +80,7 @@ namespace AscomEntitlementHub
                  {
                      new EntitlementOrderService.createSimpleEntitlementDataType
                      {
-                         description = String.IsNullOrWhiteSpace(order.Notes) ? "created by ALM HUB " + Global.Settings.ZuluTime : order.Notes,
+                         description = Global.Settings.MakeDescription(order.Notes),
                          allowPortalLogin = true,
                          allowPortalLoginSpecified = true,
 
@@ -130,7 +152,7 @@ namespace AscomEntitlementHub
             {
                 var line = new EntitlementOrderService.createEntitlementLineItemDataType
                 {
-                    description = "created by ALM HUB " + Global.Settings.ZuluTime
+                    description = Global.Settings.MakeDescription(order.Notes)
                 };
 
                 if (order.PurchaseOrderId != null)
@@ -158,6 +180,13 @@ namespace AscomEntitlementHub
                 {
                     line.expirationDate = orderLine.ExpirationDate.Value;
                     line.expirationDateSpecified = true;
+                }
+                else
+                {
+                    //JPS specific request from Ascom - if the expiraion date is not specified -> PERMANENT
+                    line.isPermanent = true;
+                    line.isPermanentSpecified = true;
+                    transaction.append("no expiration date (UDF) specifed - defaulting to permanent", line.isPermanent);
                 }
 
                 if (orderLine.SKU != null)
@@ -327,7 +356,9 @@ namespace AscomEntitlementHub
                         displayName = member.FirstName + " " + member.LastName,
                         city = member.City,
                         emailAddress = member.Email,
-                        userName = member.MemberId,
+                        //* JPS 2017-03-01 this is incorrect, should have the email address!
+                        //* userName = member.MemberId,
+                        userName = member.Email,
                         phoneNumber = member.Phone,
                         faxNumber = member.FAX,
                         state = member.State,
@@ -347,7 +378,11 @@ namespace AscomEntitlementHub
                                     }
                                 }
                             }
-                        }
+                        },
+                        // JPS 2017-02-03 - seems like a dropoff!
+                        status = member.Status == FNOODStatus.ACTIVE ? 
+                            UserOrgHierarchyService.UserStatusType.Active :
+                            UserOrgHierarchyService.UserStatusType.Inactive
                     }
                 }
             };
@@ -424,78 +459,139 @@ namespace AscomEntitlementHub
 
         public UserOrgHierarchyService.getUsersQueryResponseType getUsers(Transaction transaction, String emailAddress)
         {
-            var request = new UserOrgHierarchyService.getUsersQueryRequestType
+            var content = new List<UserOrgHierarchyService.userDetailDataType>();
+            var actualResponse = new UserOrgHierarchyService.getUsersQueryResponseType();
+
+            for (int pageNumber = 1; ; pageNumber++)
             {
-                queryParams = new UserOrgHierarchyService.userQueryParametersType
+                var request = new UserOrgHierarchyService.getUsersQueryRequestType
                 {
-                    userName = new UserOrgHierarchyService.SimpleQueryType
+                    queryParams = new UserOrgHierarchyService.userQueryParametersType
                     {
-                        searchType = UserOrgHierarchyService.simpleSearchType.EQUALS,
-                        value = emailAddress
+                        userName = new UserOrgHierarchyService.SimpleQueryType
+                        {
+                            searchType = UserOrgHierarchyService.simpleSearchType.EQUALS,
+                            value = emailAddress
+                        },
+                        orgType = UserOrgHierarchyService.OrgType.CUSTOMER,
+                        orgTypeSpecified = true
                     },
-                    orgType = UserOrgHierarchyService.OrgType.CUSTOMER,
-                    orgTypeSpecified = true
-                },
-                batchSize = "25",
-                pageNumber = "1"
-            };
+                    batchSize = Global.Settings.HubBatchSize.ToString(),
+                    pageNumber = pageNumber.ToString()
+                };
+                transaction.append("query user request - page:" + pageNumber, request);
 
-            transaction.append("query user request", request);
+                var response = m_fno.getUserOrgHierarchyService().getUsersQuery(request);
+                transaction.append("query user response - page:" + pageNumber, response);
 
-            var response = m_fno.getUserOrgHierarchyService().getUsersQuery(request);
+                actualResponse.statusInfo = response.statusInfo;
 
-            transaction.append("query user response", response);
+                if (response.statusInfo.status != UserOrgHierarchyService.StatusType.SUCCESS || response.responseData == null)
+                {
+                    break;
+                }
 
-            return response;
+                content.AddRange(response.responseData);
+
+                if (response.responseData.Length < Global.Settings.HubBatchSize)
+                {
+                    break;
+                }
+            }
+
+            // construct response object;
+            actualResponse.responseData = content.ToArray();
+            return actualResponse;
         }
 
         public UserOrgHierarchyService.getOrganizationsQueryResponseType getOrganizationFromDisplayName(Transaction transaction, String displayName)
         {
-            var request = new UserOrgHierarchyService.getOrganizationsQueryRequestType
+            var content = new List<UserOrgHierarchyService.organizationDetailDataType>();
+            var actualResponse = new UserOrgHierarchyService.getOrganizationsQueryResponseType();
+
+            for (int pageNumber = 1; ; pageNumber++)
             {
-                queryParams = new UserOrgHierarchyService.organizationQueryParametersType
+                var request = new UserOrgHierarchyService.getOrganizationsQueryRequestType
                 {
-                    orgDisplayName = new UserOrgHierarchyService.SimpleQueryType
+                    queryParams = new UserOrgHierarchyService.organizationQueryParametersType
                     {
-                        searchType = UserOrgHierarchyService.simpleSearchType.EQUALS,
-                        value = displayName
-                    }
-                },
-                batchSize = "25",
-                pageNumber = "1"
-            };
+                        orgDisplayName = new UserOrgHierarchyService.SimpleQueryType
+                        {
+                            searchType = UserOrgHierarchyService.simpleSearchType.EQUALS,
+                            value = displayName
+                        }
+                    },
+                    batchSize = Global.Settings.HubBatchSize.ToString(),
+                    pageNumber = pageNumber.ToString()
+                };
+                transaction.append("query organization from display name request - page:" + pageNumber, request);
 
-            transaction.append("query organization from display name request", request);
+                var response = m_fno.getUserOrgHierarchyService().getOrganizationsQuery(request);
+                transaction.append("query organization from display name response - page:" + pageNumber, response);
 
-            var response = m_fno.getUserOrgHierarchyService().getOrganizationsQuery(request);
+                actualResponse.statusInfo = response.statusInfo;
 
-            transaction.append("query organization from display name response", response);
+                if (response.statusInfo.status != UserOrgHierarchyService.StatusType.SUCCESS || response.responseData == null)
+                {
+                    break;
+                }
 
-            return response;
+                content.AddRange(response.responseData);
+
+                if (response.responseData.Length < Global.Settings.HubBatchSize)
+                {
+                    break;
+                }
+            }
+
+            // construct response object;
+            actualResponse.responseData = content.ToArray();
+            return actualResponse;
         }
+
         public UserOrgHierarchyService.getOrganizationsQueryResponseType getOrganization(Transaction transaction, String soldToName)
         {
-            var request = new UserOrgHierarchyService.getOrganizationsQueryRequestType
+            var content = new List<UserOrgHierarchyService.organizationDetailDataType>();
+            var actualResponse = new UserOrgHierarchyService.getOrganizationsQueryResponseType();
+
+            for (int pageNumber = 1; ; pageNumber++)
             {
-                queryParams = new UserOrgHierarchyService.organizationQueryParametersType
+                var request = new UserOrgHierarchyService.getOrganizationsQueryRequestType
                 {
-                    orgName = new UserOrgHierarchyService.SimpleQueryType
+                    queryParams = new UserOrgHierarchyService.organizationQueryParametersType
                     {
-                        searchType = UserOrgHierarchyService.simpleSearchType.EQUALS,
-                        value = soldToName
-                    }
-                },
-                batchSize = "25",
-                pageNumber = "1"
-            };
+                        orgName = new UserOrgHierarchyService.SimpleQueryType
+                        {
+                            searchType = UserOrgHierarchyService.simpleSearchType.EQUALS,
+                            value = soldToName
+                        }
+                    },
+                    batchSize = Global.Settings.HubBatchSize.ToString(),
+                    pageNumber = pageNumber.ToString()
+                };
+                transaction.append("query organization request - page:" + pageNumber, request);
 
-            transaction.append("query organization request", request);
+                var response = m_fno.getUserOrgHierarchyService().getOrganizationsQuery(request);
+                transaction.append("query organization response - page:" + pageNumber, response);
 
-            var response = m_fno.getUserOrgHierarchyService().getOrganizationsQuery(request);
+                actualResponse.statusInfo = response.statusInfo;
 
-            transaction.append("query organization response", response);
+                if (response.statusInfo.status != UserOrgHierarchyService.StatusType.SUCCESS || response.responseData == null)
+                {
+                    break;
+                }
 
-            return response;
+                content.AddRange(response.responseData);
+
+                if (response.responseData.Length < Global.Settings.HubBatchSize)
+                {
+                    break;
+                }
+            }
+
+            // construct response object;
+            actualResponse.responseData = content.ToArray();
+            return actualResponse;
         }
 
         public UserOrgHierarchyService.getSubOrganizationsResponseType getSubOrganizations(Transaction transaction, String soldToName)
@@ -524,7 +620,7 @@ namespace AscomEntitlementHub
         {
             var request = new ManageDeviceService.deviceDataType
             {
-                description = "created by Ascom Hub " + Global.Settings.ZuluTime,
+                description = Global.Settings.MakeDescription(),
                 hostTypeName = new ManageDeviceService.hostTypeIdentifier
                 {
                     name = deviceModelName
@@ -588,49 +684,156 @@ namespace AscomEntitlementHub
 
         public ManageDeviceService.getDevicesResponseType getServers(Transaction transaction, String soldToName)
         {
-            var request = new ManageDeviceService.getDevicesRequestType
+            var content = new List<ManageDeviceService.deviceQueryDataType>();
+            var actualResponse = new ManageDeviceService.getDevicesResponseType();
+
+            for (int pageNumber = 1; ; pageNumber++)
             {
-                queryParams = new ManageDeviceService.getDevicesParametersType
+                var request = new ManageDeviceService.getDevicesRequestType
                 {
-                    soldTo = new ManageDeviceService.SimpleQueryType
+                    queryParams = new ManageDeviceService.getDevicesParametersType
                     {
-                        searchType = ManageDeviceService.simpleSearchType.EQUALS,
-                        value = soldToName
+                        soldTo = new ManageDeviceService.SimpleQueryType
+                        {
+                            searchType = ManageDeviceService.simpleSearchType.EQUALS,
+                            value = soldToName
+                        },
+                        status = new ManageDeviceService.DeviceStateQueryType
+                        {
+                            searchType = ManageDeviceService.simpleSearchType.EQUALS,
+                            value = ManageDeviceService.deviceStatusType.ACTIVE
+                        },
+                        isServer = true,
+                        isServerSpecified = true,
+                        deviceIdType = new ManageDeviceService.DeviceIdTypeQueryType
+                        {
+                            searchType = ManageDeviceService.enumSearchType.EQUALS,
+                            value = ManageDeviceService.deviceIdTypeType.STRING
+                        },
+                        deviceTypes = new ManageDeviceService.WSDeviceType[]
+                        {
+                            ManageDeviceService.WSDeviceType.SERVER
+                        }
                     },
-                    status = new ManageDeviceService.DeviceStateQueryType
+                    deviceResponseConfig = new ManageDeviceService.deviceResponseConfigRequestType
                     {
-                        searchType = ManageDeviceService.simpleSearchType.EQUALS,
-                        value = ManageDeviceService.deviceStatusType.ACTIVE
+                        alias = true,
+                        aliasSpecified = true,
+                        description = true,
+                        descriptionSpecified = true,
+                        machineType = true,
+                        machineTypeSpecified = true,
+                        soldTo = true,
+                        soldToSpecified = true,
+                        hostTypeName = true,
+                        hostTypeNameSpecified = true,
+                        status = true,
+                        statusSpecified = true
                     },
-                    isServer = true,
-                    isServerSpecified = true
-                },
-                deviceResponseConfig = new ManageDeviceService.deviceResponseConfigRequestType
+                    batchSize = Global.Settings.HubBatchSize.ToString(),
+                    pageNumber = pageNumber.ToString()
+                };
+                transaction.append("get servers request - page:" + pageNumber, request);
+
+                var response = m_fno.getManageDeviceService().getDevicesQuery(request);
+                transaction.append("get servers response - page:" + pageNumber, response);
+
+                actualResponse.statusInfo = response.statusInfo;
+
+                if (response.statusInfo.status != ManageDeviceService.OpsEmbeddedStatusType.SUCCESS || response.responseData == null)
                 {
-                    alias = true,
-                    aliasSpecified = true,
-                    description = true,
-                    descriptionSpecified = true,
-                    machineType = true,
-                    machineTypeSpecified = true,
-                    soldTo = true,
-                    soldToSpecified = true,
-                    hostTypeName = true,
-                    hostTypeNameSpecified = true,
-                    status = true,
-                    statusSpecified = true
-                },
-                batchSize = "1024",
-                pageNumber = "1"
-            };
+                    break;
+                }
 
-            transaction.append("get servers request", request);
+                content.AddRange(response.responseData);
 
-            var response = m_fno.getManageDeviceService().getDevicesQuery(request);
+                if (response.responseData.Length < Global.Settings.HubBatchSize)
+                {
+                    break;
+                }
+            }
 
-            transaction.append("get servers response", response);
+            // construct response object;
+            actualResponse.responseData = content.ToArray();
 
-            return response;
+            //transaction.append("get servers combined response", actualResponse);
+
+            return actualResponse;
+        }
+
+
+        public ManageDeviceService.getDevicesResponseType getAllCloudServers(Transaction transaction)
+        {
+            var content = new List<ManageDeviceService.deviceQueryDataType>();
+            var actualResponse = new ManageDeviceService.getDevicesResponseType();
+
+            for (int pageNumber = 1; ; pageNumber++)
+            {
+                var request = new ManageDeviceService.getDevicesRequestType
+                {
+                    queryParams = new ManageDeviceService.getDevicesParametersType
+                    {
+                        status = new ManageDeviceService.DeviceStateQueryType
+                        {
+                            searchType = ManageDeviceService.simpleSearchType.EQUALS,
+                            value = ManageDeviceService.deviceStatusType.ACTIVE
+                        },
+                        deviceIdType = new ManageDeviceService.DeviceIdTypeQueryType
+                        {
+                            searchType = ManageDeviceService.enumSearchType.EQUALS,
+                            value = ManageDeviceService.deviceIdTypeType.STRING
+                        },
+                        deviceTypes = new ManageDeviceService.WSDeviceType[]
+                        {
+                            ManageDeviceService.WSDeviceType.SERVER
+                        }
+                    },
+                    deviceResponseConfig = new ManageDeviceService.deviceResponseConfigRequestType
+                    {
+                        alias = true,
+                        aliasSpecified = true,
+                        description = true,
+                        descriptionSpecified = true,
+                        machineType = true,
+                        machineTypeSpecified = true,
+                        soldTo = true,
+                        soldToSpecified = true,
+                        hostTypeName = true,
+                        hostTypeNameSpecified = true,
+                        status = true,
+                        statusSpecified = true
+                    },
+                    batchSize = Global.Settings.HubBatchSize.ToString(),
+                    pageNumber = pageNumber.ToString()
+                };
+                transaction.append("get all servers request - page:" + pageNumber, request);
+
+                var response = m_fno.getManageDeviceService().getDevicesQuery(request);
+                transaction.append("get all servers response - page:" + pageNumber, response);
+
+                actualResponse.statusInfo = response.statusInfo;
+
+                if (response.statusInfo.status != ManageDeviceService.OpsEmbeddedStatusType.SUCCESS || response.responseData == null)
+                {
+                    break;
+                }
+
+                content.AddRange(response.responseData);
+
+                if (response.responseData.Length < Global.Settings.HubBatchSize)
+                {
+                    break;
+                }
+            }
+
+            // construct response object;
+            actualResponse.responseData = content.ToArray();
+
+            //transaction.append("get servers combined response", actualResponse);
+
+            return actualResponse;
         }
     }
 }
+
+      

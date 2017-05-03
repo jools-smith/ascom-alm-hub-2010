@@ -6,7 +6,7 @@ using System.Web.Services;
 using AscomEntitlementHub.Interface;
 
 namespace AscomEntitlementHub
-{
+{        
     /// <summary>
     /// Summary description for AscomHubExternalService
     /// </summary>

@@ -26,6 +26,7 @@ namespace AscomEntitlementHub
             public String OrgId { get; set; }
             public String OrgName { get; set; }
             public String OrgDisplayName { get; set; }
+            public String HostTypeName { get; set; }
         }
 
         public class OrgDetails
@@ -33,6 +34,9 @@ namespace AscomEntitlementHub
             public String Name { get; set; }
             public String DisplayName { get; set; }
         }
+
+
+
         [WebMethod]
         public FNOODResponse GetAvailableLicenseServers(String memberEmail, String memberPassword)
         {
@@ -45,7 +49,7 @@ namespace AscomEntitlementHub
                 }
 
                 var services = new WebServices();
-
+                    
                 var authenticationResponse = authenticateUser(transaction, services, memberEmail, memberPassword);
                 if (authenticationResponse.Status != FNOODResponseType.SUCCESS)
                 {
@@ -63,6 +67,7 @@ namespace AscomEntitlementHub
                     return transaction.complete(responseManager.createFailureResponse("Member '" + memberEmail + "' cannot be found", RegistrationResultCode.Fail_MemberInvalid));
                 }
 
+                var orgs = new HashSet<String>();
                 var candidates = new HashSet<String>();
 
                 //get ORGS where member is active
@@ -91,55 +96,66 @@ namespace AscomEntitlementHub
                     {
                         return transaction.complete(responseManager.createFailureResponse(response));
                     }
+                    //using the org id does not seem to work!!!
+                    //organizations[response.responseData[0].organization.primaryKeys.name] = response.responseData[0].organization.primaryKeys.name;
                     organizations[response.responseData[0].organization.primaryKeys.name] = response.responseData[0].displayName;
                 }
 
-                while (candidates.Count() > 0)
+                // include sub-orgs in the processing...
+                if (Global.Settings.GetAvailableServersIncludeSuborgs)
                 {
-                    var org = candidates.First();
-
-                    var response = services.getSubOrganizations(transaction, org);
-
-                    if (response.statusInfo.status != UserOrgHierarchyService.StatusType.SUCCESS)
+                    while (candidates.Count() > 0)
                     {
-                        return transaction.complete(responseManager.createFailureResponse(response));
-                    }
+                        var org = candidates.First();
 
-                    if (response.responseData != null)
-                    {
-                        foreach (var soldTo in response.responseData)
+                        var response = services.getSubOrganizations(transaction, org);
+
+                        if (response.statusInfo.status != UserOrgHierarchyService.StatusType.SUCCESS)
                         {
-                            if (!organizations.ContainsKey(soldTo.organization.primaryKeys.name))
-                            {
-                                candidates.Add(soldTo.organization.primaryKeys.name);
+                            return transaction.complete(responseManager.createFailureResponse(response));
+                        }
 
-                                organizations[soldTo.organization.primaryKeys.name] = soldTo.displayName;
+                        if (response.responseData != null)
+                        {
+                            foreach (var soldTo in response.responseData)
+                            {
+                                if (!organizations.ContainsKey(soldTo.organization.primaryKeys.name))
+                                {
+                                    candidates.Add(soldTo.organization.primaryKeys.name);
+
+                                    organizations[soldTo.organization.primaryKeys.name] = soldTo.displayName;
+                                }
                             }
                         }
-                    }
 
-                    candidates.Remove(org);
+                        candidates.Remove(org);
+                    }
                 }
 
                 transaction.append("organization list", organizations.ToArray());
 
                 var generator = new ResponseGenerator();
 
-                foreach (var soldTo in organizations)
+                if (Global.Settings.GetAvailableServersUseFilter)
                 {
-                    var response = services.getServers(transaction, soldTo.Value);
+                    var response = services.getAllCloudServers(transaction);
 
                     if (response.statusInfo.status != ManageDeviceService.OpsEmbeddedStatusType.SUCCESS)
                     {
                         return transaction.complete(responseManager.createFailureResponse(response));
                     }
+
+                    /** now apply filter */
+                    var filtered = response.responseData   
+                        .Where(x => x != null &&
+                                    x.deviceIdentifier != null &&
+                                    x.deviceIdentifier.deviceIdType == ManageDeviceService.deviceIdTypeType.STRING &&
+                                    x.deviceStatus == ManageDeviceService.deviceStatusType.ACTIVE &&
+                                    x.soldTo != null && 
+                                    organizations.ContainsKey(x.soldTo.id));
+
                     /** select active devices of type string */
-                    foreach (var item in response.responseData.
-                        Where(x => x != null).
-                        Where(x => x.soldTo != null).
-                        Where(x => x.deviceIdentifier != null).
-                        Where(x => x.deviceIdentifier.deviceIdType == ManageDeviceService.deviceIdTypeType.STRING).
-                        Where(x => x.deviceStatus == ManageDeviceService.deviceStatusType.ACTIVE))
+                    foreach (var item in filtered)
                     {
                         generator.Cargo[item.deviceIdentifier.deviceId] = Global.serialize(new OrgResponse
                         {
@@ -148,9 +164,45 @@ namespace AscomEntitlementHub
                             Alias = item.alias,
                             OrgId = item.soldTo.id,
                             OrgName = item.soldTo.name,                       // looks like a bug here!
-                            OrgDisplayName = item.soldTo.displayName
+                            OrgDisplayName = item.soldTo.displayName,
+                            HostTypeName = item.hostTypeName.name
                         },
                         Formatting.None);
+                    }
+                }
+                else
+                {
+                    foreach (var soldTo in organizations)
+                    {
+                        var response = services.getServers(transaction, soldTo.Value);
+
+                        if (response.statusInfo.status != ManageDeviceService.OpsEmbeddedStatusType.SUCCESS)
+                        {
+                            return transaction.complete(responseManager.createFailureResponse(response));
+                        }
+
+                        var filtered = response.responseData.
+                            Where(x => x != null).
+                            Where(x => x.soldTo != null).
+                            Where(x => x.deviceIdentifier != null).
+                            Where(x => x.deviceIdentifier.deviceIdType == ManageDeviceService.deviceIdTypeType.STRING).
+                            Where(x => x.deviceStatus == ManageDeviceService.deviceStatusType.ACTIVE);
+
+                        /** select active devices of type string */
+                        foreach (var item in filtered)
+                        {
+                            generator.Cargo[item.deviceIdentifier.deviceId] = Global.serialize(new OrgResponse
+                            {
+                                DeviceId = item.deviceIdentifier.deviceId,
+                                Description = item.description,
+                                Alias = item.alias,
+                                OrgId = item.soldTo.id,
+                                OrgName = item.soldTo.name,                       // looks like a bug here!
+                                OrgDisplayName = item.soldTo.displayName,
+                                HostTypeName = item.hostTypeName.name
+                            },
+                            Formatting.None);
+                        }
                     }
                 }
 

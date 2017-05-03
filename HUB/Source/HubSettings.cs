@@ -145,6 +145,7 @@ namespace AscomEntitlementHub
             return buffer;
         }
     }
+
     public class HubSettings
     {
         public HashSet<String> HiddenKeys
@@ -154,14 +155,35 @@ namespace AscomEntitlementHub
                 return new HashSet<String>(ConfigurationManager.AppSettings["hub.hidden"].Split(','));
             }
         }
+
+        public String MakeDescription(String notes = null)
+        {
+            var bfr = new StringBuilder();
+
+            if (!String.IsNullOrWhiteSpace(notes))
+            {
+                bfr.AppendFormat("{0} ", notes.Trim());
+            }    
+
+            var version = Assembly.GetExecutingAssembly().GetName().Version;
+
+            bfr.AppendFormat("Editied by Ascom Hub v{0}.{1}.{2}.{3} - UTC:{4}",
+                version.Major,
+                version.Minor,
+                version.Build,
+                version.MinorRevision,
+                ZuluTime);
+
+            return bfr.ToString();
+        }
+
         public String ZuluTime
         {
             get
             {
-                return DateTime.Now.ToString("yyyy'-'MM'-'dd'T'HH':'mm':'ss'.'fffK");
+                return DateTime.UtcNow.ToString("yyyy'-'MM'-'dd'T'HH':'mm':'ss");
             }
         }
-
         public String Encode(String plaintext)
         {
             return Convert.ToBase64String(
@@ -285,7 +307,34 @@ namespace AscomEntitlementHub
                 return false;
             }
         }
+        public Boolean GetAvailableServersIncludeSuborgs
+        {
+            get
+            {
+                bool value;
 
+                if (Boolean.TryParse(ConfigurationManager.AppSettings["hub.getAvailableServers.includeSuborgs"], out value))
+                {
+                    return value;
+                }
+
+                return false;
+            }
+        }
+        public Boolean GetAvailableServersUseFilter
+        {
+            get
+            {
+                bool value;
+
+                if (Boolean.TryParse(ConfigurationManager.AppSettings["hub.getAvailableServers.useFilter"], out value))
+                {
+                    return value;
+                }
+
+                return false;
+            }
+        }
         public Boolean DumpEnabled
         {
             get
@@ -384,6 +433,22 @@ namespace AscomEntitlementHub
                 }
 
                 return threshold;
+            }
+        }
+        public Int32 HubBatchSize
+        {
+            get
+            {
+                Int32 batchSize = 25;
+
+                if (Int32.TryParse(ConfigurationManager.AppSettings["hub.batchSize"], out batchSize))
+                {
+                    return batchSize;
+                }
+                else
+                {
+                    return 50;
+                }
             }
         }
         public String MemberPrivilegeDefault

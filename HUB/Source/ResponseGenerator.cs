@@ -2,7 +2,7 @@
 using AscomEntitlementHub.Interface;
 using System.Collections.Generic;
 using System;
-
+                   
 namespace AscomEntitlementHub
 {
     public class ResponseGenerator

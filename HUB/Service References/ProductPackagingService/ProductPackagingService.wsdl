@@ -2935,7 +2935,7 @@
   </wsdl:binding>
   <wsdl:service name="v1/ProductPackagingService">
     <wsdl:port name="v1/ProductPackagingService" binding="impl:v1/ProductPackagingServiceSoapBinding">
-      <wsdlsoap:address location="http://flex1163-fno.flexnetoperations.com/flexnet/services/v1/ProductPackagingService" />
+      <wsdlsoap:address location="http://flex1142-fno.flexnetoperations.com/flexnet/services/v1/ProductPackagingService" />
     </wsdl:port>
   </wsdl:service>
 </wsdl:definitions>

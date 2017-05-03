@@ -1,5 +1,5 @@
 ﻿using System;
-
+      
 namespace AscomEntitlementHub.Interface
 {
     public class FNOODEntitlement : FNOODOrder

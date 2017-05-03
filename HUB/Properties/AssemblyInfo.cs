@@ -8,9 +8,9 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyTitle("HUB")]
 [assembly: AssemblyDescription("FlexNet Operations™ Cloud - Device Registration & AX Integration Middleware")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("Ascom Network Testing AB")]
-[assembly: AssemblyProduct("Ascom Entitlement Hub")]
-[assembly: AssemblyCopyright("Copyright © Flexera Software 2016")]
+[assembly: AssemblyCompany("TEMS™ @ InfoVista")]
+[assembly: AssemblyProduct("TEMS™ Entitlement Hub")]
+[assembly: AssemblyCopyright("Copyright © Flexera Software 2017")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
@@ -31,5 +31,5 @@ using System.Runtime.InteropServices;
 //
 // You can specify all the values or you can default the Revision and Build Numbers 
 // by using the '*' as shown below:
-[assembly: AssemblyVersion("3.1.*")]
+[assembly: AssemblyVersion("3.3.*")]
 //[assembly: AssemblyFileVersion("1.0.*")]

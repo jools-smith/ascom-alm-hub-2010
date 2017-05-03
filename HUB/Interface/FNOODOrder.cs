@@ -1,7 +1,7 @@
 ﻿using System;
 
 namespace AscomEntitlementHub.Interface
-{
+{          
     public class FNOODOrder : FNOODEntity
     {
         public String AccountId;

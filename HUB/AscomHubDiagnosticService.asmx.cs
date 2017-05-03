@@ -17,7 +17,7 @@ namespace AscomEntitlementHub
     [System.Web.Script.Services.ScriptService]
     public class AscomHubDiagnosticService : ServiceBase
     {
-
+            
         [WebMethod]
         public HubConfiguration GetHubConfiguration()
         {
@@ -27,12 +27,13 @@ namespace AscomEntitlementHub
                 var settings = new List<HubSetting>();
 
                 settings.Add(new HubSetting { Key = "ZuluTime", Value = Global.Settings.ZuluTime });
-
                 settings.Add(new HubSetting { Key = "FnoHost", Value = Global.Settings.FnoHost });
                 settings.Add(new HubSetting { Key = "FnoPort", Value = Global.Settings.FnoPort });
                 settings.Add(new HubSetting { Key = "FnoDomain", Value = Global.Settings.FnoDomain });
                 settings.Add(new HubSetting { Key = "FnoUseSsl", Value = Global.Settings.FnoUseSsl.ToString() });
                 settings.Add(new HubSetting { Key = "UserId", Value = Global.Settings.UserId });
+                settings.Add(new HubSetting { Key = "GetAvailableServersIncludeSuborgs", Value = Global.Settings.GetAvailableServersIncludeSuborgs.ToString() });
+                settings.Add(new HubSetting { Key = "GetAvailableServersUseFilter", Value = Global.Settings.GetAvailableServersUseFilter.ToString() });
 
                 settings.Add(new HubSetting { Key = "DumpEnabled", Value = Global.Settings.DumpEnabled.ToString() });
                 settings.Add(new HubSetting { Key = "DumpFilename", Value = Global.Settings.DumpFilename });

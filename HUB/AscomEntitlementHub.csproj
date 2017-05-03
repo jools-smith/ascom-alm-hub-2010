@@ -234,9 +234,6 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\EntitlementOrderService\EntitlementOrderService.wsdl" />
-    <None Include="Service References\ManageDeviceService\AscomEntitlementHub.ManageDeviceService.baseProductResponseType.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\ManageDeviceService\AscomEntitlementHub.ManageDeviceService.createDevResponseType.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -244,9 +241,6 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ManageDeviceService\AscomEntitlementHub.ManageDeviceService.deleteDeviceResponseType.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\ManageDeviceService\AscomEntitlementHub.ManageDeviceService.deleteUsageHistoryResponseType.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ManageDeviceService\AscomEntitlementHub.ManageDeviceService.generateCapabilityResponseResponseType.datasource">
@@ -261,22 +255,10 @@
     <None Include="Service References\ManageDeviceService\AscomEntitlementHub.ManageDeviceService.getAutoProvisionedServerResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ManageDeviceService\AscomEntitlementHub.ManageDeviceService.getDeletedSyncResponseType.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\ManageDeviceService\AscomEntitlementHub.ManageDeviceService.getDeviceCountResponseType.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ManageDeviceService\AscomEntitlementHub.ManageDeviceService.getDevicesResponseType.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\ManageDeviceService\AscomEntitlementHub.ManageDeviceService.getUsageHistoryResponseType.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\ManageDeviceService\AscomEntitlementHub.ManageDeviceService.getUsageSummaryResponseType.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\ManageDeviceService\AscomEntitlementHub.ManageDeviceService.getUsageSummaryTimesResponseType.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ManageDeviceService\AscomEntitlementHub.ManageDeviceService.linkAddonLineItemsResponseType.datasource">
@@ -288,19 +270,32 @@
     <None Include="Service References\ManageDeviceService\AscomEntitlementHub.ManageDeviceService.obsoleteHostResponseType.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ManageDeviceService\AscomEntitlementHub.ManageDeviceService.restoreServedClientResponseType.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\ManageDeviceService\AscomEntitlementHub.ManageDeviceService.returnHostResponseType.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\ManageDeviceService\AscomEntitlementHub.ManageDeviceService.setDeviceStatusResponseType.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ManageDeviceService\AscomEntitlementHub.ManageDeviceService.updateDevResponseType.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ManageDeviceService\ManageDeviceService.wsdl" />
+    <Content Include="Global.asax" />
+    <None Include="Service References\ManageDeviceService\configuration91.svcinfo" />
+    <None Include="Service References\ManageDeviceService\configuration.svcinfo" />
+    <None Include="Service References\ManageDeviceService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\AuthenticationService\configuration91.svcinfo" />
+    <None Include="Service References\AuthenticationService\configuration.svcinfo" />
+    <None Include="Service References\AuthenticationService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\EntitlementOrderService\configuration91.svcinfo" />
+    <None Include="Service References\EntitlementOrderService\configuration.svcinfo" />
+    <None Include="Service References\EntitlementOrderService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
     <None Include="Service References\ProductPackagingService\AscomEntitlementHub.ProductPackagingService.createFeatureBundleResponseType.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -500,31 +495,12 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
-    <None Include="Service References\AuthenticationService\configuration91.svcinfo" />
-    <None Include="Service References\AuthenticationService\configuration.svcinfo" />
-    <None Include="Service References\AuthenticationService\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
     <None Include="Service References\ProductPackagingService\configuration91.svcinfo" />
     <None Include="Service References\ProductPackagingService\configuration.svcinfo" />
     <None Include="Service References\ProductPackagingService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
-    <None Include="Service References\ManageDeviceService\configuration91.svcinfo" />
-    <None Include="Service References\ManageDeviceService\configuration.svcinfo" />
-    <None Include="Service References\ManageDeviceService\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
-    <None Include="Service References\EntitlementOrderService\configuration91.svcinfo" />
-    <None Include="Service References\EntitlementOrderService\configuration.svcinfo" />
-    <None Include="Service References\EntitlementOrderService\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
-    <Content Include="Global.asax" />
     <Content Include="Web.config">
       <SubType>Designer</SubType>
     </Content>
@@ -534,6 +510,7 @@
     <Content Include="Web.Release.config">
       <DependentUpon>Web.config</DependentUpon>
     </Content>
+    <None Include="Service References\UserOrgHierarchyService\UserOrgHierarchyService.wsdl" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AscomHubDiagnosticServiceV1.asmx.cs">
@@ -640,7 +617,6 @@
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
-    <None Include="Service References\UserOrgHierarchyService\UserOrgHierarchyService.wsdl" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Resources.resx">
