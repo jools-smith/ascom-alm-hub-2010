@@ -9,10 +9,11 @@ namespace AscomEntitlementHub
     {
         public String Action { get; private set; }
         public DateTime Time { get; private set; }
+        public Double Elapse { get; private set; }
         public String Type { get; private set; }
         public Object Cargo { get; private set; }
 
-        public TransactionElement(String action, Object cargo)
+        public TransactionElement(String action, Object cargo, Double elaspse)
         {
             Time = DateTime.Now;
             Action = action;
@@ -21,8 +22,8 @@ namespace AscomEntitlementHub
                 Cargo = cargo;
                 Type = cargo.GetType().Name;
             }
+            Elapse = elaspse;
         }
-
     }
 
     public class Transaction
@@ -31,13 +32,16 @@ namespace AscomEntitlementHub
         public Guid Id { get; private set; }
         public DateTime Start { get; private set; }
         public DateTime Stop { get; private set; }
-        public List<TransactionElement> Actions { get; private set; }
+        public Double Elapse { get; private set; }
         public QueueType Endpoint { get; set; }
+        public List<TransactionElement> Actions { get; private set; }
+
+        private DateTime lastAppendTime;
 
         public Transaction()
         {
             Id = Guid.NewGuid();
-            Start = DateTime.Now;
+            Start = lastAppendTime = DateTime.Now;
             Actions = new List<TransactionElement>();
         }
 
@@ -61,7 +65,11 @@ namespace AscomEntitlementHub
 
         public Transaction append(String action, Object cargo)
         {
-            Actions.Add(new TransactionElement(action, cargo));
+            var now = DateTime.Now;
+
+            Actions.Add(new TransactionElement(action, cargo, (now - lastAppendTime).TotalSeconds));
+
+            lastAppendTime = now;
 
             return this;
         }
@@ -96,6 +104,7 @@ namespace AscomEntitlementHub
         {
             Stop = DateTime.Now; //getTime();
 
+            Elapse = (Stop - Start).TotalSeconds;
             Global.Queues.post(Endpoint, new Label(Start, Context["context"]), this);
         }
 
