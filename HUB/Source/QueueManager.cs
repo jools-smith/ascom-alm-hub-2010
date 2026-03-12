@@ -64,15 +64,6 @@ namespace AscomEntitlementHub {
 
     public List<String> GetMessageLabels(QueueType key) {
       lock (m_lock) {
-        //var response = new List<String>();
-
-        //foreach (var queue in m_queues[key]) {
-        //  var messages = queue.getMessageLabels();
-        //  if (messages != null) {
-        //    response.AddRange(messages);
-        //  }
-        //}
-        //return response;
         return m_queues[key].SelectMany(q => q.getMessageLabels()).ToList();
       }
     }
@@ -80,17 +71,7 @@ namespace AscomEntitlementHub {
     public String getMessage(String label) {
       lock (m_lock) {
         return m_queues.SelectMany(q => q.Value).Select(q => q.getMessage(label)).FirstOrDefault(m => m != null);
-
-        //foreach (var queue in m_queues) {
-        //  foreach (var q in queue.Value) {
-        //    var content = q.getMessage(label);
-        //    if (content != null) {
-        //      return content;
-        //    }
-        //  }
-        //}
       }
-      //return null;
     }
 
     public List<String> purgeAllQueues(DateTime threshold) {
