@@ -5,44 +5,6 @@ using System.Linq;
 using System.Threading.Tasks;
 
 namespace AscomEntitlementHub {
-  public enum QueueType {
-    SUCCESS, FAIL, ERROR, INFO, DEBUG
-  }
-
-  public interface ILabel {
-    String make();
-  }
-
-  public interface IQueue {
-    void post(ILabel label, Object cargo);
-
-    List<String> getMessageLabels();
-
-    String getMessage(String id);
-
-    Dictionary<String, String> purgeMessages(DateTime threshold);
-
-    Boolean archiveEnabled();
-  }
-
-  public class Label : ILabel {
-    public DateTime Timestamp { get; private set; }
-    public Object Text { get; private set; }
-
-    public Label(Object label) {
-      Timestamp = DateTime.Now;
-      Text = label;
-    }
-
-    public Label(DateTime start, Object label) {
-      Timestamp = start;
-      Text = label;
-    }
-
-    public String make() {
-      return Timestamp.ToString("yyyy-MM-dd HH:mm:ss.fff") + " " + Text.ToString();
-    }
-  }
 
   public class QueueManager {
     readonly Object m_lock = new object();
@@ -94,32 +56,41 @@ namespace AscomEntitlementHub {
       }
     }
 
+    public List<QueueType> GetQueueTypes() {
+      lock (m_lock) {
+        return m_queues.Keys.ToList();
+      }
+    }
+
     public List<String> GetMessageLabels(QueueType key) {
       lock (m_lock) {
-        var response = new List<String>();
+        //var response = new List<String>();
 
-        foreach (var queue in m_queues[key]) {
-          var messages = queue.getMessageLabels();
-          if (messages != null) {
-            response.AddRange(messages);
-          }
-        }
-        return response;
+        //foreach (var queue in m_queues[key]) {
+        //  var messages = queue.getMessageLabels();
+        //  if (messages != null) {
+        //    response.AddRange(messages);
+        //  }
+        //}
+        //return response;
+        return m_queues[key].SelectMany(q => q.getMessageLabels()).ToList();
       }
     }
 
     public String getMessage(String label) {
       lock (m_lock) {
-        foreach (var queue in m_queues) {
-          foreach (var q in queue.Value) {
-            var content = q.getMessage(label);
-            if (content != null) {
-              return content;
-            }
-          }
-        }
+        return m_queues.SelectMany(q => q.Value).Select(q => q.getMessage(label)).FirstOrDefault(m => m != null);
+
+        //foreach (var queue in m_queues) {
+        //  foreach (var q in queue.Value) {
+        //    var content = q.getMessage(label);
+        //    if (content != null) {
+        //      return content;
+        //    }
+        //  }
+        //}
       }
-      return null;
+      //return null;
     }
 
     public List<String> purgeAllQueues(DateTime threshold) {

@@ -1,11 +1,10 @@
-﻿using System;
+﻿using AscomEntitlementHub.Interface;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
 using System.Reflection;
 using System.Web.Services;
-using AscomEntitlementHub.Interface;
-using Newtonsoft.Json;
 
 namespace AscomEntitlementHub {
   /// <summary>
@@ -23,16 +22,23 @@ namespace AscomEntitlementHub {
 
     [WebMethod]
     public List<MessageQueueDetails> ListMessages() {
-      var details = new List<MessageQueueDetails>();
+      return Global.Queues.GetQueueTypes().Select(type => new MessageQueueDetails {
+        Type = type,
+        Labels = Global.Queues.GetMessageLabels(type)
+      }).ToList();
 
-      foreach (var type in Enum.GetValues(typeof(QueueType)).Cast<QueueType>()) {
-        details.Add(new MessageQueueDetails {
-          Type = type,
-          Labels = Global.Queues.GetMessageLabels(type)
-        });
-      }
+//      var details = new List<MessageQueueDetails>();
 
-      return details;
+//;
+
+//      foreach (var type in Enum.GetValues(typeof(QueueType)).Cast<QueueType>()) {
+//        details.Add(new MessageQueueDetails {
+//          Type = type,
+//          Labels = Global.Queues.GetMessageLabels(type)
+//        });
+//      }
+
+//      return details;
     }
 
 

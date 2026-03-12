@@ -607,8 +607,12 @@
     </Compile>
     <Compile Include="Source\FNO.cs" />
     <Compile Include="Source\HubSettings.cs" />
+    <Compile Include="Source\ILabel.cs" />
+    <Compile Include="Source\IQueue.cs" />
+    <Compile Include="Source\Label.cs" />
     <Compile Include="Source\MessageQueueImpl.cs" />
     <Compile Include="Source\QueueManager.cs" />
+    <Compile Include="Source\QueueType.cs" />
     <Compile Include="Source\ResponseGenerator.cs" />
     <Compile Include="Source\ResponseManager.cs" />
     <Compile Include="Source\Transaction.cs" />
