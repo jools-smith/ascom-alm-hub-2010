@@ -142,7 +142,7 @@ namespace AscomEntitlementHub
         #endregion
 
         #region DeviceRegistration
-        // TODO remove this a s a web method for production
+     
         [WebMethod]
         public FNOODResponse RegisterDeviceInternal(string deviceHostId, string deviceModelId, string providedAccountId)
         {

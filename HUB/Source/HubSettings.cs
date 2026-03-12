@@ -528,7 +528,7 @@ namespace AscomEntitlementHub
                         ConfigurationManager.AppSettings["message.queue.debug.label"],
                         Boolean.Parse(ConfigurationManager.AppSettings["message.queue.debug.archive"]));
             }
-            // TODO
+     
             throw new NotSupportedException(MethodBase.GetCurrentMethod().Name);
         }
     }

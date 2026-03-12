@@ -14,7 +14,7 @@ namespace AscomEntitlementHub
 
         static ResponseManager()
         {
-            // TODO read this from config
+      
             m_errors["BackOfficeError_flxBotErr.duplicateHostId: "] = RegistrationResultCode.Fail_AlreadyRegistered;
             m_errors["LFSError_PUBLISHER_NOT_FOUND:"] = RegistrationResultCode.Fail_PublisherNotFound;
             m_errors["LFSError_HOST_TYPE_NOT_FOUND:"] = RegistrationResultCode.Fail_ModelDoesNotExist;
@@ -47,8 +47,6 @@ namespace AscomEntitlementHub
                     return;
                 }
             }
-
-            // TODO - ue regex to decode nnnn: to error code
 
             var tokens = reason.Split(m_tokens);
             if (tokens.Length == 2)
@@ -114,7 +112,6 @@ namespace AscomEntitlementHub
 
             if (response.responseData != null && response.responseData.Length > 0)
             {
-                // TODO
                 throw new NotSupportedException(MethodBase.GetCurrentMethod().Name);
             }
             else

@@ -159,7 +159,7 @@ namespace AscomEntitlementHub
                         generator.Reason = "The Account provided is not valid";
                     }
 
-                    // TODO retrieve display names...
+                    // retrieve display names...
                     foreach (var item in roleOrgs)
                     {
                         generator.Cargo[item.Key] = item.Value;

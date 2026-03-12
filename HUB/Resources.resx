@@ -121,7 +121,7 @@
     <value>ASCM</value>
   </data>
   <data name="FnoodPassworda" xml:space="preserve">
-    <value>flexera123</value>
+    <value>********</value>
   </data>
   <data name="FnoodUrla" xml:space="preserve">
     <value>https://manageruat.flexnetoperations.com/service/snetmgr/services/SubscribeNet</value>
@@ -151,7 +151,7 @@
     <value>ascom.hub@gmail.com</value>
   </data>
   <data name="SmtpAccountPassworda" xml:space="preserve">
-    <value>flexera123</value>
+    <value>********</value>
   </data>
   <data name="SmtpEnableSSLa" xml:space="preserve">
     <value>true</value>
@@ -172,7 +172,7 @@
     <value>julian.smith@flexerasoftware.com</value>
   </data>
   <data name="SnetPassworda" xml:space="preserve">
-    <value>flexera123</value>
+    <value>*******</value>
   </data>
   <data name="SnetPortalUrla" xml:space="preserve">
     <value>https://ascomuat.flexnetoperations.com/control/ascm/index</value>

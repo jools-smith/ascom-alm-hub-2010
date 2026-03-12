@@ -632,9 +632,9 @@ namespace AscomEntitlementHub
                 deviceIdentifier = new ManageDeviceService.createDeviceIdentifier
                 {
                     deviceId = deviceId,
-                    deviceIdType = ManageDeviceService.deviceIdTypeType.STRING,     // TODO this has to be gotten from config?
+                    deviceIdType = ManageDeviceService.deviceIdTypeType.STRING,     
                     deviceIdTypeSpecified = true,
-                    deviceType = ManageDeviceService.WSDeviceType.CLIENT,           // TODO this has to be gotten from config?
+                    deviceType = ManageDeviceService.WSDeviceType.CLIENT,      
                     publisherName = Global.Settings.FnePublisher
                 }
             };
@@ -664,9 +664,9 @@ namespace AscomEntitlementHub
                     new ManageDeviceService.deviceIdentifier
                     {
                         deviceId = deviceId,
-                        deviceIdType = ManageDeviceService.deviceIdTypeType.STRING,     // TODO this has to be gotten from config?
+                        deviceIdType = ManageDeviceService.deviceIdTypeType.STRING,     
                         deviceIdTypeSpecified = true,
-                        deviceType = ManageDeviceService.WSDeviceType.CLIENT,           // TODO this has to be gotten from config?
+                        deviceType = ManageDeviceService.WSDeviceType.CLIENT,           
                         publisherName = Global.Settings.FnePublisher
                     }
                 },
