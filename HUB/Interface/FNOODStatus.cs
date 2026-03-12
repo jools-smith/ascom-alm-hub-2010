@@ -1,8 +1,6 @@
 ﻿
-namespace AscomEntitlementHub.Interface
-{     
-    public enum FNOODStatus
-    {
-        ACTIVE, INACTIVE
-    }
+namespace AscomEntitlementHub.Interface {
+  public enum FNOODStatus {
+    ACTIVE, INACTIVE
+  }
 }

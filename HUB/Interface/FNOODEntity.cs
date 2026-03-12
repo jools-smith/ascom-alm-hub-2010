@@ -1,10 +1,5 @@
-﻿ 
+﻿namespace AscomEntitlementHub.Interface {
+  public abstract class FNOODEntity {
 
-using System;
-namespace AscomEntitlementHub.Interface
-{
-    public abstract class FNOODEntity
-    {
-
-    }
+  }
 }
