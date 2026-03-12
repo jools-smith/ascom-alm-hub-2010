@@ -1,10 +1,11 @@
-﻿using AscomEntitlementHub.Interface;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
 using System.Reflection;
 using System.Web.Services;
+using AscomEntitlementHub.Interface;
+using Newtonsoft.Json;
 
 namespace AscomEntitlementHub {
   /// <summary>
@@ -14,11 +15,7 @@ namespace AscomEntitlementHub {
   [WebServiceBinding(ConformsTo = WsiProfiles.BasicProfile1_1)]
   [System.ComponentModel.ToolboxItem(false)]
   [System.Web.Script.Services.ScriptService]
-  public class AscomHubDiagnosticServiceV1 : AscomHubDiagnosticService {
-    public class MessageQueueDetails {
-      public QueueType Type { get; set; }
-      public List<String> Labels { get; set; }
-    }
+  public partial class AscomHubDiagnosticServiceV1 : AscomHubDiagnosticService {
 
     [WebMethod]
     public List<MessageQueueDetails> ListMessages() {
@@ -26,24 +23,11 @@ namespace AscomEntitlementHub {
         Type = type,
         Labels = Global.Queues.GetMessageLabels(type)
       }).ToList();
-
-//      var details = new List<MessageQueueDetails>();
-
-//;
-
-//      foreach (var type in Enum.GetValues(typeof(QueueType)).Cast<QueueType>()) {
-//        details.Add(new MessageQueueDetails {
-//          Type = type,
-//          Labels = Global.Queues.GetMessageLabels(type)
-//        });
-//      }
-
-//      return details;
     }
 
 
     [WebMethod]
-    public String PeekMessage(String label) {
+    public String PeekMessage(string label) {
       var transaction = new Transaction(MethodBase.GetCurrentMethod());
       try {
         return transaction.complete(Global.Queues.getMessage(label));

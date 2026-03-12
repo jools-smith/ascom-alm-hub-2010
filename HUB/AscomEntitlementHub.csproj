@@ -566,6 +566,9 @@
     <Compile Include="Interface\FNOOD_UDF.cs" />
     <Compile Include="Interface\HubData.cs" />
     <Compile Include="Interface\RegistrationResultCode.cs" />
+    <Compile Include="MessageQueueDetails.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Properties\Settings.Designer.cs">
       <AutoGen>True</AutoGen>
